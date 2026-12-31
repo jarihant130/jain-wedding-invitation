@@ -9,29 +9,29 @@ A serene, luxury static wedding invitation website inspired by **Jain religious 
 - **Navkar Mantra & Family Blessings:** Full sacred *Navkar Mantra* in Devanagari with transliteration, translation, and family invitation text.
 - **The Couple & Jain Guiding Values:** Custom watercolor portrait illustration, *Ratnatraya* (Right Faith, Knowledge, Conduct), and *Parasparopagraho Jivanam*.
 - **Interactive Ashtamangala Gallery:** All eight auspicious Jain symbols (*Swastika*, *Shrivatsa*, *Nandyavarta*, *Vardhamanaka*, *Bhadrasana*, *Kalasha*, *Minayugala*, *Darpana*) rendered in antique gold line-art SVG with click-to-read blessings.
-- **Ceremonies Timeline & Calendar Invites:** Filterable by day (`All`, `Day 1`, `Day 2`) with `.ics` calendar file download buttons.
-- **Sattvic Jain Hospitality:** Highlights 100% pure Jain vegetarian dining (zero onion, garlic, or root vegetables), early sunset (*Chauvihar*) 5:30 PM seating, and *Upvas* arrangements.
+- **Ceremonies Timeline & Google Calendar:** Filterable by day (`All`, `Day 1`, `Day 2`) with one-click **+ Save to Google Calendar** links (IST timezone) plus `.ics` downloads for Apple/Outlook.
+- **Google Maps & Auto-Synced Sattvic Hospitality:** Embedded Google Maps pin, **Open in Google Maps / Get Directions** links, pure Jain vegetarian dining (zero onion, garlic, or root vegetables), early sunset (*Chauvihar*) 5:30 PM seating, *Upvas* care, and **Travel & Attire Notes** that update automatically whenever `venueName` or `venueAddress` changes.
 - **Single-Host WhatsApp RSVP (Read-Only Invitation):** Guests cannot edit any invitation details. Submitting the RSVP form generates a reference code, updates the local *Ashirwad* wall, previews the formatted message, and provides a one-tap **Send RSVP on WhatsApp** button (`https://wa.me/...`) plus a **Copy Message** fallback.
 
 ## Files
 
 - `index.html` — Main web page
 - `styles.css` — Responsive design system, animations, and print stylesheet
-- `script.js` — Fixed invitation config, `HOST_WHATSAPP_NUMBER`, animations, audio engine, and WhatsApp RSVP logic
+- `script.js` — Fixed invitation config, `HOST_WHATSAPP_NUMBER`, animations, audio engine, dynamic Travel/Maps sync, Google Calendar URLs, and WhatsApp RSVP logic
 - `assets/` — Custom generated temple archway, lotus crest, couple watercolor, and mandap venue artwork
 - `standalone-invite.html` — Single self-contained HTML file with CSS, JS, and images inlined as base64
 - `firebase.json`, `.firebaserc` — Firebase Hosting configuration and project ID placeholder
 - `.github/workflows/` — GitHub Actions workflows for automatic live deploys on `main` and PR preview URLs
 
-## How to Set Your Own WhatsApp Number
+## How to Change Host WhatsApp Number or Venue Address
 
-Open `script.js` and replace `HOST_WHATSAPP_NUMBER` near the top with your country code + phone number (digits only):
+Open `script.js` near the top:
 
 ```js
-const HOST_WHATSAPP_NUMBER = '919800000000';
+const HOST_WHATSAPP_NUMBER = '919685790871';
 ```
 
-To customize the couple's names, parents, dates, or venue, update `INVITATION_CONFIG` right below it in `script.js` and the matching text in `index.html`.
+Changing `venueName` or `venueAddress` inside `INVITATION_CONFIG` right below it automatically updates the Hero location line, **Google Maps embed & Directions links**, **Copy Address**, **Google Calendar locations**, and the **Travel & Attire Notes (By Air / By Rail)** section. Leave `airportNote` and `railNote` blank (`''`) for automatic city detection, or enter custom text to override them.
 
 ## Auto-Deploy to Firebase Hosting (Free Spark Plan)
 

@@ -6,10 +6,12 @@
   'use strict';
 
   // Replace with the host's WhatsApp number (country code + number, digits only recommended)
-  const HOST_WHATSAPP_NUMBER = '919800000000';
+  const HOST_WHATSAPP_NUMBER = '919685790871';
   const STORAGE_KEY_BLESSINGS = 'jain_wedding_blessings_v1';
 
   // Fixed invitation details (guests cannot edit these)
+  // Changing venueName or venueAddress automatically updates Hero city, Google Maps,
+  // Directions links, Copy Address, Calendar locations, and Travel & Attire Notes.
   const INVITATION_CONFIG = Object.freeze({
     groomFirst: 'Aarav',
     groomFull: 'Aarav Doshi',
@@ -20,10 +22,11 @@
     groomParents: 'Son of Smt. Meera & Shri Rajesh Doshi\nAhmedabad & Mumbai',
     brideParents: 'Daughter of Smt. Sunita & Shri Vikram Kothari\nUdaipur, Rajasthan',
     dateRange: 'February 19 – 20, 2027',
-    dateCity: 'Feb 19–20, 2027 · Udaipur',
     venueName: 'Shree Padmavati Marble Haveli',
-    venueCity: 'Shree Padmavati Marble Haveli · Udaipur, Rajasthan',
     venueAddress: 'Fateh Sagar Lake Road, Udaipur, Rajasthan 313001',
+    // Leave blank ('') to auto-generate By Air / By Rail notes from venueAddress
+    airportNote: '',
+    railNote: '',
     muhuratISO: '2027-02-20T16:30',
     hindiSubtitle: 'आरव एवं अनन्या का पावन परिणय उत्सव',
     footerParivar: 'With Love & Best Compliments — Doshi & Kothari Parivar'
@@ -307,11 +310,129 @@
     }[m]));
   }
 
+  const TRAVEL_PRESETS = {
+    udaipur: {
+      air: 'Maharana Pratap Airport, Udaipur (UDR) is approximately 35 minutes away; complimentary shuttle transfers are arranged for arriving guests.',
+      rail: 'Udaipur City Railway Station is approximately 20 minutes from the venue.'
+    },
+    jaipur: {
+      air: 'Jaipur International Airport (JAI) serves the city with convenient cab and shuttle access to the venue.',
+      rail: 'Jaipur Junction Railway Station connects directly to major cities across India.'
+    },
+    jodhpur: {
+      air: 'Jodhpur Airport (JDH) offers direct flights from major hubs; local taxis are readily available.',
+      rail: 'Jodhpur Junction Railway Station is the closest major rail hub to the venue.'
+    },
+    ahmedabad: {
+      air: 'Sardar Vallabhbhai Patel International Airport (AMD) serves Ahmedabad with convenient transfers.',
+      rail: 'Ahmedabad Junction (Kalupur) Railway Station offers frequent national rail connections.'
+    },
+    mumbai: {
+      air: 'Chhatrapati Shivaji Maharaj International Airport (BOM) serves Mumbai with 24/7 taxi and cab access.',
+      rail: 'Mumbai Central, Dadar, and CSMT stations connect seamlessly across the city.'
+    },
+    delhi: {
+      air: 'Indira Gandhi International Airport (DEL) serves Delhi NCR with Airport Express and cab transfers.',
+      rail: 'New Delhi (NDLS) and Hazrat Nizamuddin (NZM) stations connect directly to the city.'
+    },
+    'new delhi': {
+      air: 'Indira Gandhi International Airport (DEL) serves Delhi NCR with Airport Express and cab transfers.',
+      rail: 'New Delhi (NDLS) and Hazrat Nizamuddin (NZM) stations connect directly to the city.'
+    },
+    indore: {
+      air: 'Devi Ahilya Bai Holkar Airport (IDR) serves Indore with convenient city transfers to the venue.',
+      rail: 'Indore Junction Railway Station is centrally located with easy cab access.'
+    },
+    bhopal: {
+      air: 'Raja Bhoj Airport (BHO) serves Bhopal with convenient taxi transfers to the venue.',
+      rail: 'Bhopal Junction and Rani Kamalapati stations offer frequent rail connectivity.'
+    },
+    surat: {
+      air: 'Surat International Airport (STV) connects to major Indian cities with cab access to the venue.',
+      rail: 'Surat Railway Station is centrally located with easy transfers to the venue.'
+    },
+    pune: {
+      air: 'Pune International Airport (PNQ) offers convenient transfers across the city.',
+      rail: 'Pune Junction Railway Station connects directly to Mumbai and major cities.'
+    },
+    bengaluru: {
+      air: 'Kempegowda International Airport (BLR) connects Bengaluru globally with cab and bus transfers.',
+      rail: 'KSR Bengaluru City Junction (SBC) and Yesvantpur Junction serve the city.'
+    },
+    bangalore: {
+      air: 'Kempegowda International Airport (BLR) connects Bengaluru globally with cab and bus transfers.',
+      rail: 'KSR Bengaluru City Junction (SBC) and Yesvantpur Junction serve the city.'
+    },
+    hyderabad: {
+      air: 'Rajiv Gandhi International Airport (HYD) serves Hyderabad with Outer Ring Road cab access.',
+      rail: 'Secunderabad Junction and Hyderabad Deccan (Nampally) stations serve the city.'
+    },
+    chennai: {
+      air: 'Chennai International Airport (MAA) connects smoothly via metro and cabs to the venue.',
+      rail: 'MGR Chennai Central and Egmore stations are the primary rail gateways.'
+    },
+    kolkata: {
+      air: 'Netaji Subhas Chandra Bose International Airport (CCU) serves Kolkata with easy transfers.',
+      rail: 'Howrah Junction and Sealdah stations connect the city nationwide.'
+    },
+    vadodara: {
+      air: 'Vadodara Airport (BDQ) offers quick transfers across the city to the venue.',
+      rail: 'Vadodara Junction is centrally located with direct trains from major hubs.'
+    },
+    rajkot: {
+      air: 'Rajkot International Airport (HSR) serves the region with convenient road transfers.',
+      rail: 'Rajkot Junction Railway Station is the closest rail hub to the venue.'
+    },
+    nagpur: {
+      air: 'Dr. Babasaheb Ambedkar International Airport (NAG) connects Nagpur with easy transfers.',
+      rail: 'Nagpur Junction Railway Station is centrally located near major city roads.'
+    }
+  };
+
+  function extractCityFromAddress(address) {
+    const parts = String(address || '')
+      .split(',')
+      .map((s) => s.replace(/\b\d{5,6}\b/g, '').trim())
+      .filter(Boolean);
+    if (parts.length >= 3) return parts[parts.length - 2];
+    if (parts.length === 2) return parts[0];
+    return parts[0] || 'the city';
+  }
+
+  function extractCityState(address) {
+    const parts = String(address || '')
+      .split(',')
+      .map((s) => s.replace(/\b\d{5,6}\b/g, '').trim())
+      .filter(Boolean);
+    if (parts.length >= 2) return parts.slice(-2).join(', ');
+    return parts[0] || '';
+  }
+
+  function getFullVenueLine() {
+    return [config.venueName, config.venueAddress].filter(Boolean).join(', ');
+  }
+
+  function buildGoogleMapsURL(query) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  function buildGoogleMapsEmbedURL(query) {
+    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
+  }
+
   function applyConfigToDOM() {
     const initials = `${(config.groomFirst || 'A').charAt(0).toUpperCase()} & ${(config.brideFirst || 'A').charAt(0).toUpperCase()}`;
+    const fullVenueLine = getFullVenueLine();
+    const city = extractCityFromAddress(config.venueAddress);
+    const cityState = extractCityState(config.venueAddress);
+    const shortDate = String(config.dateRange || '').replace('February', 'Feb').replace('September', 'Sep');
+
     const map = {
       ...config,
-      monogram: initials
+      monogram: initials,
+      dateCity: city ? `${shortDate} · ${city}` : shortDate,
+      venueCity: cityState ? `${config.venueName} · ${cityState}` : config.venueName,
+      venueFullLine: fullVenueLine
     };
 
     $$('[data-bind]').forEach((el) => {
@@ -324,6 +445,33 @@
         }
       }
     });
+
+    // Sync Google Maps links & embedded map pin
+    const mapsURL = buildGoogleMapsURL(fullVenueLine);
+    const embedURL = buildGoogleMapsEmbedURL(fullVenueLine);
+    ['#google-maps-btn', '#google-maps-directions-link', '#travel-maps-link'].forEach((sel) => {
+      const link = $(sel);
+      if (link) link.setAttribute('href', mapsURL);
+    });
+    const mapFrame = $('#venue-map-iframe');
+    if (mapFrame && mapFrame.getAttribute('src') !== embedURL) {
+      mapFrame.setAttribute('src', embedURL);
+    }
+
+    // Automatically derive Travel & Attire Notes (By Air / By Rail) from venueAddress
+    const preset = TRAVEL_PRESETS[city.toLowerCase()];
+    const airEl = $('#travel-air-note');
+    const railEl = $('#travel-rail-note');
+    if (airEl) {
+      airEl.textContent = config.airportNote
+        || (preset && preset.air)
+        || `Nearest airport serving ${city} — please contact our family for arrival pickup and shuttle coordination to ${config.venueName}.`;
+    }
+    if (railEl) {
+      railEl.textContent = config.railNote
+        || (preset && preset.rail)
+        || `Nearest railway station in ${city} — local cabs and transfers are readily available to ${config.venueName}.`;
+    }
 
     document.title = `${config.groomFirst} & ${config.brideFirst} — Jain Wedding Invitation | जय जिनेन्द्र`;
     updateCountdown();
@@ -521,13 +669,30 @@
     showToast(`Calendar invite downloaded for ${eventItem.title}`);
   }
 
+  function buildGoogleCalendarURL(eventItem) {
+    const title = `${config.groomFirst} & ${config.brideFirst} — ${eventItem.title}`;
+    const location = `${eventItem.venue}, ${config.venueName}, ${config.venueAddress}`;
+    const details = `${eventItem.desc}\n\nAttire: ${eventItem.attire}\nJai Jinendra — Pure Jain Sattvic Hospitality.`;
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${eventItem.startISO}/${eventItem.endISO}`,
+      details,
+      location,
+      ctz: 'Asia/Kolkata'
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
   function renderEvents() {
     const container = $('#events-timeline');
     const filtered = currentFilter === 'all'
       ? EVENTS
       : EVENTS.filter((ev) => ev.day === currentFilter);
 
-    container.innerHTML = filtered.map((ev) => `
+    container.innerHTML = filtered.map((ev) => {
+      const gcalURL = buildGoogleCalendarURL(ev);
+      return `
       <article class="timeline-item ${ev.featured ? 'is-featured' : ''}">
         <span class="timeline-dot" aria-hidden="true"></span>
         <div class="event-top">
@@ -548,10 +713,20 @@
               ${escapeHTML(ev.attire)}
             </span>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" data-ics-id="${ev.id}">+ Save to Calendar</button>
+          <div class="event-calendar-actions">
+            <a
+              href="${escapeHTML(gcalURL)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm"
+              data-gcal-id="${ev.id}"
+            >+ Save to Google Calendar</a>
+            <button type="button" class="btn btn-outline btn-sm" data-ics-id="${ev.id}" title="Download .ics file for Apple or Outlook Calendar">.ics</button>
+          </div>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     $$('[data-ics-id]').forEach((btn) => {
       btn.addEventListener('click', () => {

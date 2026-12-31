@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body class="gate-locked">
   <!-- Top scroll progress thread -->
@@ -381,9 +381,46 @@
               <h3 data-bind="venueName">Shree Padmavati Marble Haveli</h3>
               <p data-bind="venueAddress">Fateh Sagar Lake Road, Udaipur, Rajasthan 313001</p>
             </div>
-            <button id="copy-address-btn" class="btn btn-outline btn-sm" type="button">Copy Venue Address</button>
+            <div class="venue-actions">
+              <a
+                id="google-maps-btn"
+                class="btn btn-primary btn-sm"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Open in Google Maps</span>
+              </a>
+              <button id="copy-address-btn" class="btn btn-outline btn-sm" type="button">Copy Address</button>
+            </div>
           </figcaption>
         </figure>
+
+        <div class="venue-map-card reveal">
+          <div class="venue-map-header">
+            <span class="eyebrow" style="margin:0;">Venue Location Map</span>
+            <a
+              id="google-maps-directions-link"
+              class="map-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Get Directions →</a>
+          </div>
+          <iframe
+            id="venue-map-iframe"
+            class="venue-map-iframe"
+            title="Wedding venue location on Google Maps"
+            src="https://maps.google.com/maps?q=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001&amp;z=14&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
 
         <div class="hospitality-grid reveal">
           <div class="info-panel">
@@ -414,11 +451,14 @@
             <p class="panel-deva deva">अतिथि देवो भव · स्वागत एवं परिधान</p>
             <ul class="info-list">
               <li>
-                <strong>By Air:</strong> Maharana Pratap Airport, Udaipur (UDR) is approximately 35 minutes
-                away; complimentary shuttle transfers are arranged for arriving guests.
+                <strong>Venue Address:</strong> <span data-bind="venueFullLine">Shree Padmavati Marble Haveli, Fateh Sagar Lake Road, Udaipur, Rajasthan 313001</span>
+                — <a id="travel-maps-link" class="inline-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
               </li>
               <li>
-                <strong>By Rail:</strong> Udaipur City Railway Station is 20 minutes from the venue.
+                <strong>By Air:</strong> <span id="travel-air-note">Maharana Pratap Airport, Udaipur (UDR) is approximately 35 minutes away; complimentary shuttle transfers are arranged for arriving guests.</span>
+              </li>
+              <li>
+                <strong>By Rail:</strong> <span id="travel-rail-note">Udaipur City Railway Station is approximately 20 minutes from the venue.</span>
               </li>
               <li>
                 <strong>Temple Etiquette:</strong> For Saturday morning’s <em>Snatra Pooja</em> at the
@@ -546,7 +586,7 @@
                 <a
                   id="whatsapp-rsvp-link"
                   class="btn btn-whatsapp"
-                  href="https://wa.me/919800000000"
+                  href="https://wa.me/919685790871"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -603,6 +643,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
