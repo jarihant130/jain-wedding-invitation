@@ -1,5 +1,7 @@
 /* =========================================================================
-   Jain Wedding Invitation — Interactive Experience & Personalization
+   Jain Wedding Invitation — Interactive Experience
+   3D Flip Book · Pull-to-Reveal Scroll · 3D Festivities Coverflow ·
+   Dynamic Travel & Google Maps · Direct Google Calendar · WhatsApp RSVP
    ========================================================================= */
 
 (function () {
@@ -10,25 +12,24 @@
   const STORAGE_KEY_BLESSINGS = 'jain_wedding_blessings_v1';
 
   // Fixed invitation details (guests cannot edit these)
-  // Changing venueName or venueAddress automatically updates Hero city, Google Maps,
-  // Directions links, Copy Address, Calendar locations, and Travel & Attire Notes.
+  // Changing venueName or venueAddress automatically updates Hero, Scroll, Reception,
+  // Google Maps links & embed, Copy Address, Google Calendar locations, and Travel notes.
   const INVITATION_CONFIG = Object.freeze({
     groomFirst: 'Aarav',
     groomFull: 'Aarav Doshi',
     brideFirst: 'Ananya',
     brideFull: 'Ananya Kothari',
-    hostParents: 'Smt. Meera & Shri Rajesh Doshi',
+    groomParentsLine: 'Smt. Meera & Shri Rajesh Doshi',
+    brideParentsLine: 'Smt. Sunita & Shri Vikram Kothari',
     grandparents: 'With the eternal blessings of Late Shri Chandrakantbhai & Smt. Shantaben Doshi',
-    groomParents: 'Son of Smt. Meera & Shri Rajesh Doshi\nAhmedabad & Mumbai',
-    brideParents: 'Daughter of Smt. Sunita & Shri Vikram Kothari\nUdaipur, Rajasthan',
     dateRange: 'February 19 – 20, 2027',
+    muhuratDateLabel: 'Saturday, 20 February 2027',
     venueName: 'Shree Padmavati Marble Haveli',
     venueAddress: 'Fateh Sagar Lake Road, Udaipur, Rajasthan 313001',
     // Leave blank ('') to auto-generate By Air / By Rail notes from venueAddress
     airportNote: '',
     railNote: '',
     muhuratISO: '2027-02-20T16:30',
-    hindiSubtitle: 'आरव एवं अनन्या का पावन परिणय उत्सव',
     footerParivar: 'With Love & Best Compliments — Doshi & Kothari Parivar'
   });
 
@@ -50,266 +51,7 @@
     }
   ];
 
-  // Authentic Ashtamangala (Eight Auspicious Symbols of Jainism)
-  const ASHTAMANGALA = [
-    {
-      id: 'swastika',
-      name: 'Swastika',
-      deva: 'स्वस्तिक एवं सिद्धशिला',
-      blessing: 'Signifies well-being and peace across the four states of existence (gatis), crowned by the three dots of Ratnatraya (Right Faith, Knowledge, Conduct) and the crescent Siddhashila—the abode of liberated souls.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="6.5" r="1.8" fill="currentColor" stroke="none"/>
-              <path d="M23 11.5c2.6 2.8 5.6 4 9 4s6.4-1.2 9-4"/>
-              <circle cx="25.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/>
-              <circle cx="32" cy="19.5" r="1.7" fill="currentColor" stroke="none"/>
-              <circle cx="38.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/>
-              <path d="M20 27h12v28h12"/>
-              <path d="M44 27v12H16v12"/>
-              <path d="M32 27v-3"/>
-              <circle cx="25" cy="33" r="1.6" fill="currentColor" stroke="none"/>
-              <circle cx="39" cy="33" r="1.6" fill="currentColor" stroke="none"/>
-              <circle cx="25" cy="45" r="1.6" fill="currentColor" stroke="none"/>
-              <circle cx="39" cy="45" r="1.6" fill="currentColor" stroke="none"/>
-            </svg>`
-    },
-    {
-      id: 'shrivatsa',
-      name: 'Shrivatsa',
-      deva: 'श्रीवत्स',
-      blessing: 'The sacred auspicious mark adorning the heart of the Tirthankara, symbolizing infinite pure knowledge (Keval Jnana), radiant compassion, and inner purity for the newlyweds.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32 10l9 14-9 8-9-8 9-14Z"/>
-              <path d="M23 24c-6-4-12 2-9 9 2 4 8 6 18 17 10-11 16-13 18-17 3-7-3-13-9-9"/>
-              <path d="M32 32v18"/>
-              <path d="M20 52h24"/>
-              <circle cx="32" cy="23" r="2.2" fill="currentColor" stroke="none"/>
-            </svg>`
-    },
-    {
-      id: 'nandyavarta',
-      name: 'Nandyavarta',
-      deva: 'नन्द्यावर्त',
-      blessing: 'An intricate nine-cornered labyrinth emblem symbolizing auspicious continuity, spiritual stability, and boundless joy in every direction of a shared home.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 18h14v14H46v14"/>
-              <path d="M46 18v14H32v14H18"/>
-              <path d="M14 14h22v6M50 14v22h-6M50 50H28v-6M14 50V28h6"/>
-              <circle cx="32" cy="32" r="2" fill="currentColor" stroke="none"/>
-            </svg>`
-    },
-    {
-      id: 'vardhamanaka',
-      name: 'Vardhamanaka',
-      deva: 'वर्धमानक',
-      blessing: 'A ceremonial earthen vessel or plate whose upper dome rests over the lower, representing steady growth of virtues, family goodwill, and spiritual wealth.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 32c0 10 7.2 18 16 18s16-8 16-18H16Z"/>
-              <path d="M18 32c1-7 6.8-12 14-12s13 5 14 12"/>
-              <path d="M27 20c0-3 2.2-5 5-5s5 2 5 5"/>
-              <path d="M22 54h20"/>
-              <path d="M19 37h26"/>
-            </svg>`
-    },
-    {
-      id: 'bhadrasana',
-      name: 'Bhadrasana',
-      deva: 'भद्रासन',
-      blessing: 'The noble lion-throne and seat of equanimity, honoring dignified grace, mutual respect, and steadfast serenity within the household.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 26h36l-3 14H17l-3-14Z"/>
-              <path d="M20 26v-6c0-4 5.4-7 12-7s12 3 12 7v6"/>
-              <path d="M12 40h40"/>
-              <path d="M18 40v11M46 40v11M14 51h36"/>
-              <circle cx="32" cy="33" r="2.2"/>
-            </svg>`
-    },
-    {
-      id: 'kalasha',
-      name: 'Kalasha',
-      deva: 'पूर्ण कलश',
-      blessing: 'The sacred water vessel crowned with tender leaves and a coconut, symbolizing auspicious abundance, purity of heart, and the welcoming warmth of both families.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M24 25c-6 3-10 9-10 15 0 7.5 7 13 18 13s18-5.5 18-13c0-6-4-12-10-15"/>
-              <path d="M23 25h18l-2-5H25l-2 5Z"/>
-              <path d="M32 10c-4 3-5 6-5 10h10c0-4-1-7-5-10Z"/>
-              <path d="M25 20c-5-2-9-1-11 2 4 1 7 2 10 3"/>
-              <path d="M39 20c5-2 9-1 11 2-4 1-7 2-10 3"/>
-              <path d="M24 53h16"/>
-            </svg>`
-    },
-    {
-      id: 'minayugala',
-      name: 'Minayugala',
-      deva: 'मीनयुगल',
-      blessing: 'The pair of graceful fishes swimming effortlessly in serene waters, signifying harmony between two souls, adaptability, and victory over inner turmoil.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M24 14c-8 10-8 24 0 36 4-8 6-14 6-18s-2-10-6-18Z"/>
-              <path d="M40 14c8 10 8 24 0 36-4-8-6-14-6-18s2-10 6-18Z"/>
-              <path d="M20 48l-4 6 8-2M44 48l4 6-8-2"/>
-              <circle cx="22.5" cy="24" r="1.4" fill="currentColor" stroke="none"/>
-              <circle cx="41.5" cy="24" r="1.4" fill="currentColor" stroke="none"/>
-            </svg>`
-    },
-    {
-      id: 'darpana',
-      name: 'Darpana',
-      deva: 'दर्पण',
-      blessing: 'The polished mirror that reflects truth clearly without distortion, reminding the couple to cherish honesty, self-reflection, and pure love.',
-      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="26" r="16"/>
-              <circle cx="32" cy="26" r="11.5"/>
-              <path d="M26 21c2-2.5 5-3.5 8-3"/>
-              <path d="M28 42h8l-2 12h-4l-2-12Z"/>
-              <path d="M25 54h14"/>
-            </svg>`
-    }
-  ];
-
-  // Wedding Ceremonies Schedule
-  const EVENTS = [
-    {
-      id: 'vinayak-vidhan',
-      day: 'day1',
-      dateLabel: 'Friday, Feb 19, 2027',
-      time: '9:30 AM – 11:30 AM',
-      startISO: '20270219T093000',
-      endISO: '20270219T113000',
-      title: 'Vinayak Sthapana & Manglik Vidhan',
-      deva: 'विनायक स्थापना एवं मांगलिक विधान',
-      venue: 'Marble Courtyard Mandapam',
-      attire: 'Ivory & Pastel Traditional',
-      desc: 'Auspicious inauguration of the wedding festivities with Navkar Mantra chanting, Jinendra invocation, and blessings from elders for a peaceful celebration.',
-      featured: false
-    },
-    {
-      id: 'lagan-mehendi',
-      day: 'day1',
-      dateLabel: 'Friday, Feb 19, 2027',
-      time: '2:00 PM – 5:00 PM',
-      startISO: '20270219T140000',
-      endISO: '20270219T170000',
-      title: 'Lagana Lekhan & Mehendi Utsav',
-      deva: 'लग्न लेखन एवं मेहंदी उत्सव',
-      venue: 'Jharokha Garden Terrace',
-      attire: 'Sage, Pistachio & Floral Hues',
-      desc: 'Formal signing of the sacred wedding scroll accompanied by joyous henna artistry, folk songs, and wholesome sattvic afternoon refreshments.',
-      featured: false
-    },
-    {
-      id: 'bhakti-sandhya',
-      day: 'day1',
-      dateLabel: 'Friday, Feb 19, 2027',
-      time: '6:45 PM – 9:30 PM',
-      startISO: '20270219T184500',
-      endISO: '20270219T213000',
-      title: 'Bhakti Sandhya & Sangeet',
-      deva: 'भक्ति संध्या एवं संगीत उत्सव',
-      venue: 'Lakeview Durbar Hall',
-      attire: 'Antique Gold & Festive Silk',
-      desc: 'A soulful evening uniting classical Jain stavan melodies, gentle devotional music, and joyful family performances. Early Chauvihar dinner seating at 5:30 PM.',
-      featured: false
-    },
-    {
-      id: 'snatra-pooja',
-      day: 'day2',
-      dateLabel: 'Saturday, Feb 20, 2027',
-      time: '8:00 AM – 10:00 AM',
-      startISO: '20270220T080000',
-      endISO: '20270220T100000',
-      title: 'Shantidhara & Snatra Pooja',
-      deva: 'शांतिधारा, अभिषेक एवं स्नात्र पूजा',
-      venue: 'Shree Parshwanath Derasar Wing',
-      attire: 'Modest Traditional (Pooja Attire)',
-      desc: 'A tranquil morning ceremony offering prayers of universal peace, harmony, and well-being for all living creatures before the union.',
-      featured: false
-    },
-    {
-      id: 'haldi-bhaat',
-      day: 'day2',
-      dateLabel: 'Saturday, Feb 20, 2027',
-      time: '11:00 AM – 1:00 PM',
-      startISO: '20270220T110000',
-      endISO: '20270220T130000',
-      title: 'Pithi (Haldi) & Bhaat / Mayra',
-      deva: 'पीठी (हल्दी) एवं मामेरा / मायरा',
-      venue: 'Lotus Pavilion Lawn',
-      attire: 'Kesariya, Marigold & Cream',
-      desc: 'Sunlit turmeric blessings bestowed by loved ones followed by the cherished maternal family ritual honoring love, kinship, and heritage.',
-      featured: false
-    },
-    {
-      id: 'vivah-sanskar',
-      day: 'day2',
-      dateLabel: 'Saturday, Feb 20, 2027',
-      time: '4:30 PM (Shubh Muhurat)',
-      startISO: '20270220T163000',
-      endISO: '20270220T183000',
-      title: 'Jain Vivah Sanskar & Pheras',
-      deva: 'पावन जैन विवाह संस्कार एवं शुभ मुहूर्त',
-      venue: 'Central Reflection Pool Mandap',
-      attire: 'Royal Heritage (Crimson / Gold / Ivory)',
-      desc: 'The sacred wedding ceremony including Varmala, Kanyadaan, Hastamelap, and sacred vows anchored in Ahimsa, trust, and mutual reverence as the sun sets softly over the marble domes.',
-      featured: true
-    },
-    {
-      id: 'swamivatsalya',
-      day: 'day2',
-      dateLabel: 'Saturday, Feb 20, 2027',
-      time: '5:30 PM Early · 7:30 PM Reception',
-      startISO: '20270220T193000',
-      endISO: '20270220T220000',
-      title: 'Swamivatsalya & Ashirwad Samaroh',
-      deva: 'स्वामीवात्सल्य एवं आशीर्वाद समारोह',
-      venue: 'Grand Courtyard Banquets',
-      attire: 'Formal Ethnic',
-      desc: 'A pure sattvic Jain celebratory feast (zero onion, garlic, or root vegetables). Traditional Chauvihar sunset dining is lovingly served from 5:30 PM onwards.',
-      featured: false
-    }
-  ];
-
-  // State
-  const config = INVITATION_CONFIG;
-  let blessings = loadBlessings();
-  let selectedSymbolId = ASHTAMANGALA[0].id;
-  let currentFilter = 'all';
-  let lastWhatsAppMessage = '';
-
-  // DOM helpers
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-  function showToast(msg) {
-    const toast = $('#toast');
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('is-show');
-    window.clearTimeout(showToast._timer);
-    showToast._timer = window.setTimeout(() => toast.classList.remove('is-show'), 3000);
-  }
-
-  function loadBlessings() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_BLESSINGS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-      }
-    } catch (_) { /* ignore storage errors */ }
-    return [...DEFAULT_BLESSINGS];
-  }
-
-  function saveBlessings() {
-    try {
-      localStorage.setItem(STORAGE_KEY_BLESSINGS, JSON.stringify(blessings));
-    } catch (_) { /* ignore storage errors */ }
-  }
-
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, (m) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
-
+  // Auto-matched Travel presets for major Indian cities
   const TRAVEL_PRESETS = {
     udaipur: {
       air: 'Maharana Pratap Airport, Udaipur (UDR) is approximately 35 minutes away; complimentary shuttle transfers are arranged for arriving guests.',
@@ -389,6 +131,219 @@
     }
   };
 
+  // Authentic Ashtamangala (Eight Auspicious Jain Symbols)
+  const ASHTAMANGALA = [
+    {
+      id: 'swastika',
+      name: 'Swastika',
+      deva: 'स्वस्तिक एवं सिद्धशिला',
+      blessing: 'Signifies well-being across the four states of existence (gatis), crowned by the three dots of Ratnatraya and the crescent Siddhashila.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><path d="M23 11.5c2.6 2.8 5.6 4 9 4s6.4-1.2 9-4"/><circle cx="25.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="32" cy="19.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="38.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/><path d="M20 27h12v28h12"/><path d="M44 27v12H16v12"/><path d="M32 27v-3"/><circle cx="25" cy="33" r="1.6" fill="currentColor" stroke="none"/><circle cx="39" cy="33" r="1.6" fill="currentColor" stroke="none"/><circle cx="25" cy="45" r="1.6" fill="currentColor" stroke="none"/><circle cx="39" cy="45" r="1.6" fill="currentColor" stroke="none"/></svg>`
+    },
+    {
+      id: 'shrivatsa',
+      name: 'Shrivatsa',
+      deva: 'श्रीवत्स',
+      blessing: 'The sacred auspicious mark on the Tirthankara’s heart symbolizing pure knowledge (Keval Jnana), radiant compassion, and inner purity.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10l9 14-9 8-9-8 9-14Z"/><path d="M23 24c-6-4-12 2-9 9 2 4 8 6 18 17 10-11 16-13 18-17 3-7-3-13-9-9"/><path d="M32 32v18"/><path d="M20 52h24"/><circle cx="32" cy="23" r="2.2" fill="currentColor" stroke="none"/></svg>`
+    },
+    {
+      id: 'nandyavarta',
+      name: 'Nandyavarta',
+      deva: 'नन्द्यावर्त',
+      blessing: 'A nine-cornered auspicious emblem symbolizing continuity, spiritual stability, and boundless peace in every corner of the home.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18h14v14H46v14"/><path d="M46 18v14H32v14H18"/><path d="M14 14h22v6M50 14v22h-6M50 50H28v-6M14 50V28h6"/><circle cx="32" cy="32" r="2" fill="currentColor" stroke="none"/></svg>`
+    },
+    {
+      id: 'vardhamanaka',
+      name: 'Vardhamanaka',
+      deva: 'वर्धमानक',
+      blessing: 'A ceremonial earthen vessel symbolizing steady growth of virtues, family goodwill, and spiritual wealth.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 32c0 10 7.2 18 16 18s16-8 16-18H16Z"/><path d="M18 32c1-7 6.8-12 14-12s13 5 14 12"/><path d="M27 20c0-3 2.2-5 5-5s5 2 5 5"/><path d="M22 54h20"/><path d="M19 37h26"/></svg>`
+    },
+    {
+      id: 'bhadrasana',
+      name: 'Bhadrasana',
+      deva: 'भद्रासन',
+      blessing: 'The noble seat of equanimity, honoring dignity, mutual respect, and steadfast serenity within the household.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26h36l-3 14H17l-3-14Z"/><path d="M20 26v-6c0-4 5.4-7 12-7s12 3 12 7v6"/><path d="M12 40h40"/><path d="M18 40v11M46 40v11M14 51h36"/><circle cx="32" cy="33" r="2.2"/></svg>`
+    },
+    {
+      id: 'kalasha',
+      name: 'Kalasha',
+      deva: 'पूर्ण कलश',
+      blessing: 'The sacred water vessel crowned with leaves and coconut, symbolizing abundance, purity of heart, and the welcoming warmth of both families.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M24 25c-6 3-10 9-10 15 0 7.5 7 13 18 13s18-5.5 18-13c0-6-4-12-10-15"/><path d="M23 25h18l-2-5H25l-2 5Z"/><path d="M32 10c-4 3-5 6-5 10h10c0-4-1-7-5-10Z"/><path d="M25 20c-5-2-9-1-11 2 4 1 7 2 10 3"/><path d="M39 20c5-2 9-1 11 2-4 1-7 2-10 3"/><path d="M24 53h16"/></svg>`
+    },
+    {
+      id: 'minayugala',
+      name: 'Minayugala',
+      deva: 'मीनयुगल',
+      blessing: 'The pair of graceful fishes swimming in serene waters, signifying harmony between two souls and victory over inner turmoil.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14c-8 10-8 24 0 36 4-8 6-14 6-18s-2-10-6-18Z"/><path d="M40 14c8 10 8 24 0 36-4-8-6-14-6-18s2-10 6-18Z"/><path d="M20 48l-4 6 8-2M44 48l4 6-8-2"/><circle cx="22.5" cy="24" r="1.4" fill="currentColor" stroke="none"/><circle cx="41.5" cy="24" r="1.4" fill="currentColor" stroke="none"/></svg>`
+    },
+    {
+      id: 'darpana',
+      name: 'Darpana',
+      deva: 'दर्पण',
+      blessing: 'The polished mirror that reflects truth clearly, reminding the couple to cherish honesty, self-reflection, and pure love.',
+      svg: `<svg class="symbol-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="26" r="16"/><circle cx="32" cy="26" r="11.5"/><path d="M26 21c2-2.5 5-3.5 8-3"/><path d="M28 42h8l-2 12h-4l-2-12Z"/><path d="M25 54h14"/></svg>`
+    }
+  ];
+
+  // Carousel Ceremonies (Vibrant Color-Coded Jain Functions)
+  const CAROUSEL_EVENTS = [
+    {
+      id: 'vinayak-vidhan',
+      theme: 'theme-beige',
+      swatch: '#e8d4b0',
+      dateLabel: 'Friday, Feb 19, 2027',
+      time: '9:30 AM – 11:30 AM',
+      startISO: '20270219T093000',
+      endISO: '20270219T113000',
+      title: 'Vinayak Sthapana & Manglik',
+      deva: 'विनायक स्थापना एवं मांगलिक विधान',
+      venue: 'Marble Courtyard Mandapam',
+      attire: 'Traditional · Ivory & Beige',
+      desc: 'Auspicious opening with Navkar Mantra chanting, Jinendra invocation, and blessings from elders.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4c2.4 3.4 3.5 6.4 3.5 9.2 0 3.2-1.5 5.6-3.5 7-2-1.4-3.5-3.8-3.5-7 0-2.8 1.1-5.8 3.5-9.2Z"/><path d="M6 16c2 2.4 5 4 8 4s6-1.6 8-4"/><circle cx="14" cy="23" r="1.4" fill="currentColor" stroke="none"/></svg>`
+    },
+    {
+      id: 'lagan-mehendi',
+      theme: 'theme-mehendi',
+      swatch: '#6fa46a',
+      dateLabel: 'Friday, Feb 19, 2027',
+      time: '2:00 PM – 5:00 PM',
+      startISO: '20270219T140000',
+      endISO: '20270219T170000',
+      title: 'Lagana Lekhan & Mehendi',
+      deva: 'लग्न लेखन एवं मेहंदी उत्सव',
+      venue: 'Jharokha Garden Terrace',
+      attire: 'Wear Green · Sage & Floral',
+      desc: 'Writing of the sacred wedding scroll accompanied by joyous henna artistry and sattvic refreshments.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4c-5 5-8 9.5-8 14a8 8 0 0 0 16 0c0-4.5-3-9-8-14Z"/><path d="M14 11v11M14 15l-3.5-2M14 18l3.5-2"/></svg>`
+    },
+    {
+      id: 'bhakti-sandhya',
+      theme: 'theme-sangeet',
+      swatch: '#d978a6',
+      dateLabel: 'Friday, Feb 19, 2027',
+      time: '6:45 PM – 9:30 PM',
+      startISO: '20270219T184500',
+      endISO: '20270219T213000',
+      title: 'Bhakti Sandhya & Sangeet',
+      deva: 'भक्ति संध्या एवं संगीत उत्सव',
+      venue: 'Lakeview Durbar Hall',
+      attire: 'Festive Plum, Pink & Gold',
+      desc: 'Soulful Jain stavan melodies, gentle devotional music, and joyful family celebrations. Chauvihar at 5:30 PM.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 20V7l12-2.5v13"/><circle cx="7.5" cy="20" r="2.8"/><circle cx="19.5" cy="17.5" r="2.8"/></svg>`
+    },
+    {
+      id: 'snatra-pooja',
+      theme: 'theme-pooja',
+      swatch: '#e88b4b',
+      dateLabel: 'Saturday, Feb 20, 2027',
+      time: '8:00 AM – 10:00 AM',
+      startISO: '20270220T080000',
+      endISO: '20270220T100000',
+      title: 'Shantidhara & Snatra Pooja',
+      deva: 'शांतिधारा एवं स्नात्र पूजा',
+      venue: 'Shree Parshwanath Derasar Wing',
+      attire: 'Modest Pooja · Saffron & Peach',
+      desc: 'Serene morning prayers for universal peace, harmony, and well-being for all living creatures.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 11c-3 2-4.5 4.5-4.5 7.5 0 3.8 3.5 6.5 8.5 6.5s8.5-2.7 8.5-6.5c0-3-1.5-5.5-4.5-7.5"/><path d="M9.5 11h9l-1-3h-7l-1 3Z"/><path d="M14 3.5c-1.8 1.5-2.2 3-2.2 4.5h4.4c0-1.5-.4-3-2.2-4.5Z"/></svg>`
+    },
+    {
+      id: 'haldi-bhaat',
+      theme: 'theme-haldi',
+      swatch: '#f0b929',
+      dateLabel: 'Saturday, Feb 20, 2027',
+      time: '11:00 AM – 1:00 PM',
+      startISO: '20270220T110000',
+      endISO: '20270220T130000',
+      title: 'Pithi (Haldi) & Mayra',
+      deva: 'पीठी (हल्दी) एवं मामेरा',
+      venue: 'Lotus Pavilion Lawn',
+      attire: 'Wear Yellow · Marigold & Cream',
+      desc: 'Sunlit turmeric blessings followed by the cherished maternal family ritual honoring love and kinship.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="14" cy="14" r="6"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M21.8 6.2l-2.1 2.1M8.3 19.7l-2.1 2.1"/></svg>`
+    },
+    {
+      id: 'vivah-sanskar',
+      theme: 'theme-vivah',
+      swatch: '#d9a441',
+      dateLabel: 'Saturday, Feb 20, 2027',
+      time: '4:30 PM · Shubh Muhurat',
+      startISO: '20270220T163000',
+      endISO: '20270220T183000',
+      title: 'Vivah Sanskar & Pheras',
+      deva: 'पावन जैन विवाह संस्कार',
+      venue: 'Central Reflection Pool Mandap',
+      attire: 'Festive · Crimson, Red & Gold',
+      desc: 'Varmala, Kanyadaan, Hastamelap, and sacred vows anchored in Ahimsa as the sun sets over the marble domes.',
+      icon: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 13l9-8 9 8"/><path d="M8 13v10h12V13"/><path d="M11 23v-6a3 3 0 0 1 6 0v6"/></svg>`
+    }
+  ];
+
+  const RECEPTION_EVENT = {
+    id: 'swamivatsalya',
+    dateLabel: 'Saturday, Feb 20, 2027',
+    time: '5:30 PM Early Chauvihar · 7:30 PM Reception',
+    startISO: '20270220T193000',
+    endISO: '20270220T220000',
+    title: 'Swamivatsalya & Grand Reception',
+    venue: 'Grand Courtyard Banquets',
+    attire: 'Formal Ethnic & Festive Heritage',
+    desc: 'A 100% pure Jain sattvic feast celebrating together with family and friends (zero onion, garlic, or root vegetables).'
+  };
+
+  // State
+  const config = INVITATION_CONFIG;
+  let blessings = loadBlessings();
+  let selectedSymbolId = ASHTAMANGALA[0].id;
+  let activeCardIndex = 0;
+  let scrollRevealed = false;
+  let lastWhatsAppMessage = '';
+  let burstParticles = [];
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function showToast(msg) {
+    const toast = $('#toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(() => toast.classList.remove('is-show'), 2800);
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function loadBlessings() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_BLESSINGS);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (_) { /* ignore storage errors */ }
+    return [...DEFAULT_BLESSINGS];
+  }
+
+  function saveBlessings() {
+    try {
+      localStorage.setItem(STORAGE_KEY_BLESSINGS, JSON.stringify(blessings));
+    } catch (_) { /* ignore storage errors */ }
+  }
+
+  /* -------------------------------------------------------------------------
+     Dynamic Venue, Travel & Google Maps Sync
+     ------------------------------------------------------------------------- */
   function extractCityFromAddress(address) {
     const parts = String(address || '')
       .split(',')
@@ -420,225 +375,21 @@
     return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
   }
 
-  function applyConfigToDOM() {
-    const initials = `${(config.groomFirst || 'A').charAt(0).toUpperCase()} & ${(config.brideFirst || 'A').charAt(0).toUpperCase()}`;
-    const fullVenueLine = getFullVenueLine();
-    const city = extractCityFromAddress(config.venueAddress);
-    const cityState = extractCityState(config.venueAddress);
-    const shortDate = String(config.dateRange || '').replace('February', 'Feb').replace('September', 'Sep');
-
-    const map = {
-      ...config,
-      monogram: initials,
-      dateCity: city ? `${shortDate} · ${city}` : shortDate,
-      venueCity: cityState ? `${config.venueName} · ${cityState}` : config.venueName,
-      venueFullLine: fullVenueLine
-    };
-
-    $$('[data-bind]').forEach((el) => {
-      const key = el.getAttribute('data-bind');
-      if (map[key] !== undefined) {
-        if (key === 'groomParents' || key === 'brideParents') {
-          el.innerHTML = escapeHTML(map[key]).replace(/\n/g, '<br />');
-        } else {
-          el.textContent = map[key];
-        }
-      }
+  function buildGoogleCalendarURL(eventItem) {
+    const title = `${config.groomFirst} & ${config.brideFirst} — ${eventItem.title}`;
+    const location = `${eventItem.venue}, ${config.venueName}, ${config.venueAddress}`;
+    const details = `${eventItem.desc}\n\nAttire: ${eventItem.attire}\nJai Jinendra — Pure Jain Sattvic Hospitality.`;
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${eventItem.startISO}/${eventItem.endISO}`,
+      details,
+      location,
+      ctz: 'Asia/Kolkata'
     });
-
-    // Sync Google Maps links & embedded map pin
-    const mapsURL = buildGoogleMapsURL(fullVenueLine);
-    const embedURL = buildGoogleMapsEmbedURL(fullVenueLine);
-    ['#google-maps-btn', '#google-maps-directions-link', '#travel-maps-link'].forEach((sel) => {
-      const link = $(sel);
-      if (link) link.setAttribute('href', mapsURL);
-    });
-    const mapFrame = $('#venue-map-iframe');
-    if (mapFrame && mapFrame.getAttribute('src') !== embedURL) {
-      mapFrame.setAttribute('src', embedURL);
-    }
-
-    // Automatically derive Travel & Attire Notes (By Air / By Rail) from venueAddress
-    const preset = TRAVEL_PRESETS[city.toLowerCase()];
-    const airEl = $('#travel-air-note');
-    const railEl = $('#travel-rail-note');
-    if (airEl) {
-      airEl.textContent = config.airportNote
-        || (preset && preset.air)
-        || `Nearest airport serving ${city} — please contact our family for arrival pickup and shuttle coordination to ${config.venueName}.`;
-    }
-    if (railEl) {
-      railEl.textContent = config.railNote
-        || (preset && preset.rail)
-        || `Nearest railway station in ${city} — local cabs and transfers are readily available to ${config.venueName}.`;
-    }
-
-    document.title = `${config.groomFirst} & ${config.brideFirst} — Jain Wedding Invitation | जय जिनेन्द्र`;
-    updateCountdown();
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
   }
 
-  /* -------------------------------------------------------------------------
-     Welcome Gate
-     ------------------------------------------------------------------------- */
-  const gate = $('#invitation-gate');
-  const openGateBtn = $('#open-invitation-btn');
-  const reopenGateBtn = $('#reopen-gate-btn');
-
-  let startAudioSafe = () => {};
-
-  function openGate() {
-    gate.classList.add('is-open');
-    document.body.classList.remove('gate-locked');
-    startAudioSafe();
-  }
-
-  function closeGate() {
-    gate.classList.remove('is-open');
-    document.body.classList.add('gate-locked');
-  }
-
-  openGateBtn.addEventListener('click', openGate);
-  reopenGateBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(closeGate, 250);
-  });
-
-  // Escape key closes the welcome gate
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !gate.classList.contains('is-open')) {
-      openGate();
-    }
-  });
-
-  /* -------------------------------------------------------------------------
-     Navigation, Scroll Progress & Scroll State
-     ------------------------------------------------------------------------- */
-  const nav = $('#site-nav');
-  const scrollProgress = $('#scroll-progress');
-  const menuToggle = $('#nav-menu-toggle');
-  const navLinks = $('#nav-links');
-
-  window.addEventListener('scroll', () => {
-    const sy = window.scrollY;
-    nav.classList.toggle('is-scrolled', sy > 36);
-    if (scrollProgress) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (sy / maxScroll) * 100));
-      scrollProgress.style.width = `${pct.toFixed(2)}%`;
-    }
-  }, { passive: true });
-
-  menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  navLinks.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A') {
-      navLinks.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  /* -------------------------------------------------------------------------
-     Scroll Reveal
-     ------------------------------------------------------------------------- */
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  $$('.reveal').forEach((el) => revealObserver.observe(el));
-
-  /* -------------------------------------------------------------------------
-     Live Countdown Timer
-     ------------------------------------------------------------------------- */
-  let prevSeconds = '';
-  function updateCountdown() {
-    const targetDate = new Date(config.muhuratISO);
-    const now = new Date();
-    let diff = targetDate.getTime() - now.getTime();
-
-    if (isNaN(targetDate.getTime()) || diff <= 0) {
-      $('#cd-days').textContent = '00';
-      $('#cd-hours').textContent = '00';
-      $('#cd-minutes').textContent = '00';
-      $('#cd-seconds').textContent = '00';
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    diff -= days * 1000 * 60 * 60 * 24;
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    diff -= hours * 1000 * 60 * 60;
-    const minutes = Math.floor(diff / (1000 * 60));
-    diff -= minutes * 1000 * 60;
-    const seconds = Math.floor(diff / 1000);
-    const secStr = String(seconds).padStart(2, '0');
-
-    $('#cd-days').textContent = String(days).padStart(2, '0');
-    $('#cd-hours').textContent = String(hours).padStart(2, '0');
-    $('#cd-minutes').textContent = String(minutes).padStart(2, '0');
-
-    const secEl = $('#cd-seconds');
-    secEl.textContent = secStr;
-    if (prevSeconds && prevSeconds !== secStr) {
-      secEl.classList.remove('is-tick');
-      void secEl.offsetWidth;
-      secEl.classList.add('is-tick');
-    }
-    prevSeconds = secStr;
-  }
-
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
-
-  /* -------------------------------------------------------------------------
-     Ashtamangala Interactive Gallery
-     ------------------------------------------------------------------------- */
-  function renderAshtamangala() {
-    const grid = $('#ashtamangala-grid');
-    grid.innerHTML = ASHTAMANGALA.map((item) => `
-      <button
-        type="button"
-        class="symbol-tile ${item.id === selectedSymbolId ? 'is-selected' : ''}"
-        role="tab"
-        aria-selected="${item.id === selectedSymbolId}"
-        data-symbol-id="${item.id}"
-      >
-        ${item.svg}
-        <h3 class="symbol-name">${escapeHTML(item.name)}</h3>
-        <p class="symbol-deva">${escapeHTML(item.deva)}</p>
-      </button>
-    `).join('');
-
-    const active = ASHTAMANGALA.find((s) => s.id === selectedSymbolId) || ASHTAMANGALA[0];
-    const panel = $('#symbol-detail-panel');
-    panel.innerHTML = `
-      <h3>${escapeHTML(active.name)} <span class="deva" style="font-size:1.05rem; color:var(--gold); font-weight:400;">· ${escapeHTML(active.deva)}</span></h3>
-      <p>${escapeHTML(active.blessing)}</p>
-    `;
-    panel.classList.remove('is-swap');
-    void panel.offsetWidth;
-    panel.classList.add('is-swap');
-
-    $$('[data-symbol-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedSymbolId = btn.getAttribute('data-symbol-id');
-        renderAshtamangala();
-      });
-    });
-  }
-
-  renderAshtamangala();
-
-  /* -------------------------------------------------------------------------
-     Events Timeline & .ics Calendar Download
-     ------------------------------------------------------------------------- */
   function downloadICS(eventItem) {
     const title = `${config.groomFirst} & ${config.brideFirst} — ${eventItem.title}`;
     const location = `${eventItem.venue}, ${config.venueName}, ${config.venueAddress}`;
@@ -656,7 +407,6 @@
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
-
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -666,95 +416,385 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    showToast(`Calendar invite downloaded for ${eventItem.title}`);
+    showToast(`Downloaded .ics invite for ${eventItem.title}`);
   }
 
-  function buildGoogleCalendarURL(eventItem) {
-    const title = `${config.groomFirst} & ${config.brideFirst} — ${eventItem.title}`;
-    const location = `${eventItem.venue}, ${config.venueName}, ${config.venueAddress}`;
-    const details = `${eventItem.desc}\n\nAttire: ${eventItem.attire}\nJai Jinendra — Pure Jain Sattvic Hospitality.`;
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: title,
-      dates: `${eventItem.startISO}/${eventItem.endISO}`,
-      details,
-      location,
-      ctz: 'Asia/Kolkata'
+  function applyConfigToDOM() {
+    const initials = `${(config.groomFirst || 'A').charAt(0).toUpperCase()} & ${(config.brideFirst || 'A').charAt(0).toUpperCase()}`;
+    const fullVenueLine = getFullVenueLine();
+    const city = extractCityFromAddress(config.venueAddress);
+    const cityState = extractCityState(config.venueAddress);
+    const shortDate = String(config.dateRange || '').replace('February', 'Feb').replace('September', 'Sep');
+
+    const map = {
+      ...config,
+      monogram: initials,
+      dateCity: city ? `${shortDate} · ${city}` : shortDate,
+      venueCity: cityState ? `${config.venueName} · ${cityState}` : config.venueName,
+      venueFullLine: fullVenueLine,
+      receptionVenue: `${RECEPTION_EVENT.venue} · ${config.venueName}`
+    };
+
+    $$('[data-bind]').forEach((el) => {
+      const key = el.getAttribute('data-bind');
+      if (map[key] !== undefined) el.textContent = map[key];
     });
-    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+
+    // Sync Google Maps buttons, inline link & embedded pin
+    const mapsURL = buildGoogleMapsURL(fullVenueLine);
+    const embedURL = buildGoogleMapsEmbedURL(fullVenueLine);
+    ['#google-maps-btn', '#google-maps-directions-link', '#travel-maps-link'].forEach((sel) => {
+      const link = $(sel);
+      if (link) link.setAttribute('href', mapsURL);
+    });
+    const mapFrame = $('#venue-map-iframe');
+    if (mapFrame && mapFrame.getAttribute('src') !== embedURL) {
+      mapFrame.setAttribute('src', embedURL);
+    }
+
+    // Auto-update Travel & Attire Notes (By Air / By Rail)
+    const preset = TRAVEL_PRESETS[city.toLowerCase()];
+    const airEl = $('#travel-air-note');
+    const railEl = $('#travel-rail-note');
+    if (airEl) {
+      airEl.textContent = config.airportNote
+        || (preset && preset.air)
+        || `Nearest airport serving ${city} — please contact our family for arrival pickup and shuttle coordination to ${config.venueName}.`;
+    }
+    if (railEl) {
+      railEl.textContent = config.railNote
+        || (preset && preset.rail)
+        || `Nearest railway station in ${city} — local cabs and transfers are readily available to ${config.venueName}.`;
+    }
+
+    // Sync main Vivah & Reception Google Calendar links
+    const vivahEvent = CAROUSEL_EVENTS.find((e) => e.id === 'vivah-sanskar');
+    const heroGcal = $('#hero-gcal-btn');
+    if (heroGcal && vivahEvent) heroGcal.setAttribute('href', buildGoogleCalendarURL(vivahEvent));
+    const recGcal = $('#reception-gcal-btn');
+    if (recGcal) recGcal.setAttribute('href', buildGoogleCalendarURL(RECEPTION_EVENT));
+
+    document.title = `${config.groomFirst} & ${config.brideFirst} — Jain Wedding Invitation | जय जिनेन्द्र`;
+    updateCountdown();
   }
 
-  function renderEvents() {
-    const container = $('#events-timeline');
-    const filtered = currentFilter === 'all'
-      ? EVENTS
-      : EVENTS.filter((ev) => ev.day === currentFilter);
+  /* -------------------------------------------------------------------------
+     1. Interactive 3D Flip Book Cover
+     ------------------------------------------------------------------------- */
+  const bookGate = $('#book-gate');
+  const bookCoverBtn = $('#book-cover-btn');
+  const reopenBookBtn = $('#reopen-book-btn');
+  let startAudioSafe = () => {};
 
-    container.innerHTML = filtered.map((ev) => {
+  function openBook() {
+    if (bookGate.classList.contains('is-opening') || bookGate.classList.contains('is-open')) return;
+    bookGate.classList.add('is-opening');
+    startAudioSafe();
+    spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.48, 36);
+    window.setTimeout(() => {
+      bookGate.classList.add('is-open');
+      document.body.classList.remove('book-closed');
+    }, 680);
+  }
+
+  function closeBook() {
+    bookGate.classList.remove('is-open', 'is-opening');
+    document.body.classList.add('book-closed');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  bookCoverBtn.addEventListener('click', openBook);
+  reopenBookBtn.addEventListener('click', closeBook);
+
+  /* -------------------------------------------------------------------------
+     Navigation & Scroll Progress
+     ------------------------------------------------------------------------- */
+  const nav = $('#site-nav');
+  const scrollProgress = $('#scroll-progress');
+  const menuToggle = $('#nav-menu-toggle');
+  const navLinks = $('#nav-links');
+
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    nav.classList.toggle('is-scrolled', sy > 36);
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, (sy / maxScroll) * 100)).toFixed(2)}%`;
+    }
+  }, { passive: true });
+
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      navLinks.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* -------------------------------------------------------------------------
+     Scroll Reveal Observer
+     ------------------------------------------------------------------------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  $$('.reveal').forEach((el) => revealObserver.observe(el));
+
+  /* -------------------------------------------------------------------------
+     2. Interactive "Pull to Reveal" Parchment Scroll & Silk Tassel
+     ------------------------------------------------------------------------- */
+  const scrollWrap = $('#parchment-scroll');
+  const scrollBody = $('#scroll-body');
+  const tasselHandle = $('#tassel-handle');
+  const tasselLabel = $('#tassel-label');
+  const scrollInstruction = $('#scroll-instruction');
+
+  function revealDateScroll() {
+    if (scrollRevealed) return;
+    scrollRevealed = true;
+    scrollWrap.classList.add('is-revealed');
+    scrollBody.style.maxHeight = '';
+    tasselHandle.setAttribute('aria-expanded', 'true');
+    tasselLabel.textContent = 'Date revealed ✦';
+    if (scrollInstruction) scrollInstruction.textContent = 'With love & blessings, save this auspicious date';
+    const rect = tasselHandle.getBoundingClientRect();
+    spawnConfettiBurst(rect.left + rect.width / 2, Math.max(120, rect.top - 40), 52);
+    showToast('Shubh Muhurat revealed — Saturday, 20 February 2027');
+  }
+
+  let dragStartY = null;
+  let dragged = false;
+
+  tasselHandle.addEventListener('pointerdown', (e) => {
+    if (scrollRevealed) return;
+    dragStartY = e.clientY;
+    dragged = false;
+    tasselHandle.setPointerCapture(e.pointerId);
+    scrollBody.style.transition = 'none';
+  });
+
+  tasselHandle.addEventListener('pointermove', (e) => {
+    if (dragStartY === null || scrollRevealed) return;
+    const dy = Math.max(0, e.clientY - dragStartY);
+    if (dy > 6) dragged = true;
+    scrollBody.style.maxHeight = `${Math.min(520, 58 + dy * 2.6)}px`;
+    if (dy >= 56) {
+      dragStartY = null;
+      scrollBody.style.transition = '';
+      revealDateScroll();
+    }
+  });
+
+  function endTasselDrag() {
+    if (dragStartY === null) return;
+    dragStartY = null;
+    scrollBody.style.transition = '';
+    if (!scrollRevealed) scrollBody.style.maxHeight = '';
+  }
+
+  tasselHandle.addEventListener('pointerup', () => {
+    const wasTap = !dragged;
+    endTasselDrag();
+    if (wasTap && !scrollRevealed) revealDateScroll();
+  });
+  tasselHandle.addEventListener('pointercancel', endTasselDrag);
+  tasselHandle.addEventListener('click', (e) => {
+    if (!scrollRevealed && e.detail === 0) revealDateScroll(); // keyboard activation
+  });
+
+  /* -------------------------------------------------------------------------
+     Countdown Timer
+     ------------------------------------------------------------------------- */
+  let prevSeconds = '';
+  function updateCountdown() {
+    const targetDate = new Date(config.muhuratISO);
+    const now = new Date();
+    let diff = targetDate.getTime() - now.getTime();
+    if (isNaN(targetDate.getTime()) || diff <= 0) {
+      $('#cd-days').textContent = '00';
+      $('#cd-hours').textContent = '00';
+      $('#cd-minutes').textContent = '00';
+      $('#cd-seconds').textContent = '00';
+      return;
+    }
+    const days = Math.floor(diff / 86400000); diff -= days * 86400000;
+    const hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+    const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+    const secs = Math.floor(diff / 1000);
+    const secStr = String(secs).padStart(2, '0');
+
+    $('#cd-days').textContent = String(days).padStart(2, '0');
+    $('#cd-hours').textContent = String(hours).padStart(2, '0');
+    $('#cd-minutes').textContent = String(mins).padStart(2, '0');
+    const secEl = $('#cd-seconds');
+    secEl.textContent = secStr;
+    if (prevSeconds && prevSeconds !== secStr) {
+      secEl.classList.remove('is-tick');
+      void secEl.offsetWidth;
+      secEl.classList.add('is-tick');
+    }
+    prevSeconds = secStr;
+  }
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  /* -------------------------------------------------------------------------
+     Ashtamangala Interactive Gallery
+     ------------------------------------------------------------------------- */
+  function renderAshtamangala() {
+    $('#ashtamangala-grid').innerHTML = ASHTAMANGALA.map((item) => `
+      <button type="button" class="symbol-tile ${item.id === selectedSymbolId ? 'is-selected' : ''}" role="tab" aria-selected="${item.id === selectedSymbolId}" data-symbol-id="${item.id}">
+        ${item.svg}
+        <h3 class="symbol-name">${escapeHTML(item.name)}</h3>
+        <p class="symbol-deva">${escapeHTML(item.deva)}</p>
+      </button>
+    `).join('');
+
+    const active = ASHTAMANGALA.find((s) => s.id === selectedSymbolId) || ASHTAMANGALA[0];
+    $('#symbol-detail-panel').innerHTML = `
+      <h3>${escapeHTML(active.name)} <span class="deva" style="font-size:1.05rem; color:var(--gold); font-weight:400;">· ${escapeHTML(active.deva)}</span></h3>
+      <p>${escapeHTML(active.blessing)}</p>
+    `;
+
+    $$('[data-symbol-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSymbolId = btn.getAttribute('data-symbol-id');
+        renderAshtamangala();
+      });
+    });
+  }
+  renderAshtamangala();
+
+  /* -------------------------------------------------------------------------
+     3. 3D Coverflow Festivities Carousel
+     ------------------------------------------------------------------------- */
+  const cfTrack = $('#coverflow-track');
+  const cfDots = $('#cf-dots');
+
+  function renderCoverflowCards() {
+    cfTrack.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => {
       const gcalURL = buildGoogleCalendarURL(ev);
       return `
-      <article class="timeline-item ${ev.featured ? 'is-featured' : ''}">
-        <span class="timeline-dot" aria-hidden="true"></span>
-        <div class="event-top">
-          <span class="event-date-tag">${escapeHTML(ev.dateLabel)} · ${escapeHTML(ev.time)}</span>
-          ${ev.featured ? '<span class="event-date-tag" style="color:var(--kumkum);">★ Shubh Muhurat</span>' : ''}
-        </div>
-        <h3 class="event-title">${escapeHTML(ev.title)}</h3>
-        <p class="event-deva">${escapeHTML(ev.deva)}</p>
-        <p class="event-desc">${escapeHTML(ev.desc)}</p>
-        <div class="event-meta">
-          <div class="event-meta-items">
-            <span class="event-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              ${escapeHTML(ev.venue)}
-            </span>
-            <span class="event-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-              ${escapeHTML(ev.attire)}
-            </span>
+        <article class="cf-card ${ev.theme}" data-cf-index="${idx}" aria-label="${escapeHTML(ev.title)}">
+          <div>
+            <div class="cf-icon-badge" aria-hidden="true">${ev.icon}</div>
+            <p class="cf-date">${escapeHTML(ev.dateLabel)} · ${escapeHTML(ev.time)}</p>
+            <h3 class="cf-title">${escapeHTML(ev.title)}</h3>
+            <p class="cf-deva">${escapeHTML(ev.deva)}</p>
+            <p class="cf-meta">${escapeHTML(ev.venue)}</p>
+            <p class="cf-desc">${escapeHTML(ev.desc)}</p>
           </div>
-          <div class="event-calendar-actions">
-            <a
-              href="${escapeHTML(gcalURL)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm"
-              data-gcal-id="${ev.id}"
-            >+ Save to Google Calendar</a>
-            <button type="button" class="btn btn-outline btn-sm" data-ics-id="${ev.id}" title="Download .ics file for Apple or Outlook Calendar">.ics</button>
+          <div>
+            <div class="cf-dress-chip">
+              <span class="swatch-dot" style="background:${ev.swatch};"></span>
+              <span>DRESS CODE: ${escapeHTML(ev.attire)}</span>
+            </div>
+            <div class="cf-actions">
+              <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">+ Google Calendar</a>
+              <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
+            </div>
           </div>
-        </div>
-      </article>
-    `;
+        </article>
+      `;
     }).join('');
+
+    cfDots.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => `
+      <button type="button" class="cf-dot" data-dot-index="${idx}" aria-label="View ${escapeHTML(ev.title)}"></button>
+    `).join('');
+
+    $$('[data-cf-index]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const idx = Number(card.getAttribute('data-cf-index'));
+        if (idx !== activeCardIndex) setActiveCard(idx);
+      });
+    });
+
+    $$('[data-dot-index]').forEach((dot) => {
+      dot.addEventListener('click', () => setActiveCard(Number(dot.getAttribute('data-dot-index'))));
+    });
 
     $$('[data-ics-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const item = EVENTS.find((e) => e.id === btn.getAttribute('data-ics-id'));
+        const item = CAROUSEL_EVENTS.find((ev) => ev.id === btn.getAttribute('data-ics-id'));
         if (item) downloadICS(item);
       });
     });
+
+    setActiveCard(activeCardIndex);
   }
 
-  $$('.tab-btn[data-filter]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      currentFilter = tab.getAttribute('data-filter');
-      $$('.tab-btn[data-filter]').forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      renderEvents();
+  function setActiveCard(index) {
+    const n = CAROUSEL_EVENTS.length;
+    activeCardIndex = ((index % n) + n) % n;
+    const isNarrow = window.innerWidth < 680;
+    const stepX = isNarrow ? 115 : 235;
+
+    $$('[data-cf-index]').forEach((card) => {
+      const idx = Number(card.getAttribute('data-cf-index'));
+      let offset = idx - activeCardIndex;
+      if (offset > n / 2) offset -= n;
+      if (offset < -n / 2) offset += n;
+
+      const abs = Math.abs(offset);
+      const tx = offset * stepX;
+      const scale = abs === 0 ? 1 : (abs === 1 ? 0.85 : 0.72);
+      const rotY = offset * (isNarrow ? -12 : -22);
+      const opacity = abs === 0 ? 1 : (abs === 1 ? 0.88 : (abs === 2 ? 0.48 : 0));
+      const z = 10 - abs;
+
+      card.style.transform = `translate(-50%, -50%) translateX(${tx}px) scale(${scale}) rotateY(${rotY}deg)`;
+      card.style.opacity = String(opacity);
+      card.style.zIndex = String(z);
+      card.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
+      card.style.filter = abs === 0 ? 'none' : 'brightness(0.95)';
     });
+
+    $$('[data-dot-index]').forEach((dot) => {
+      const active = Number(dot.getAttribute('data-dot-index')) === activeCardIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  $('#cf-prev-btn').addEventListener('click', () => setActiveCard(activeCardIndex - 1));
+  $('#cf-next-btn').addEventListener('click', () => setActiveCard(activeCardIndex + 1));
+  $('#reception-ics-btn').addEventListener('click', () => downloadICS(RECEPTION_EVENT));
+
+  // Touch / Mouse swipe on coverflow track
+  let swipeStartX = null;
+  cfTrack.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button')) return;
+    swipeStartX = e.clientX;
+  });
+  cfTrack.addEventListener('pointerup', (e) => {
+    if (swipeStartX === null) return;
+    const dx = e.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(dx) > 42) setActiveCard(activeCardIndex + (dx < 0 ? 1 : -1));
+  });
+  cfTrack.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') setActiveCard(activeCardIndex + 1);
+    if (e.key === 'ArrowLeft') setActiveCard(activeCardIndex - 1);
   });
 
-  renderEvents();
+  window.addEventListener('resize', () => setActiveCard(activeCardIndex), { passive: true });
+  renderCoverflowCards();
 
   /* -------------------------------------------------------------------------
      Copy Address & Print
      ------------------------------------------------------------------------- */
   $('#copy-address-btn').addEventListener('click', async () => {
-    const text = `${config.venueName}, ${config.venueAddress}`;
+    const text = getFullVenueLine();
     try {
       await navigator.clipboard.writeText(text);
       showToast('Venue address copied to clipboard');
@@ -762,15 +802,13 @@
       showToast(text);
     }
   });
-
   $('#print-invite-btn').addEventListener('click', () => window.print());
 
   /* -------------------------------------------------------------------------
-     RSVP Form & Ashirwad Guestbook
+     RSVP Form, Single-Host WhatsApp Flow & Ashirwad Wall
      ------------------------------------------------------------------------- */
   function renderBlessings() {
-    const list = $('#blessings-list');
-    list.innerHTML = blessings.map((b) => `
+    $('#blessings-list').innerHTML = blessings.map((b) => `
       <article class="blessing-note">
         <p>“${escapeHTML(b.message)}”</p>
         <div class="blessing-author">
@@ -780,7 +818,6 @@
       </article>
     `).join('');
   }
-
   renderBlessings();
 
   const rsvpForm = $('#rsvp-form');
@@ -804,17 +841,13 @@
       `Name: ${name}`,
       `Status: ${attending ? 'Joyfully Attending' : 'Sending Blessings from Afar'}`
     ];
-
     if (attending) {
       lines.push(`Guests: ${guests}`);
       lines.push(`Ceremonies: ${selectedEvents.length ? selectedEvents.join(', ') : 'To be confirmed'}`);
       lines.push(`Dining: ${dining}`);
     }
-
     lines.push(`Contact: ${contact}`);
-    if (blessingText) {
-      lines.push(`Ashirwad: ${blessingText}`);
-    }
+    if (blessingText) lines.push(`Ashirwad: ${blessingText}`);
     lines.push(`Ref: ${refCode}`);
     return lines.join('\n');
   }
@@ -828,7 +861,6 @@
     const selectedEvents = $$('input[name="rsvpEvents"]:checked').map((el) => el.value);
     const dining = $('#dining-pref').value;
     const blessingText = $('#guest-blessing').value.trim();
-
     if (!name || !contact) return;
 
     if (blessingText) {
@@ -843,16 +875,7 @@
 
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
     const refCode = `${(config.groomFirst || 'A')[0]}${(config.brideFirst || 'A')[0]}-2027-${code}`;
-    lastWhatsAppMessage = buildWhatsAppRSVPMessage({
-      name,
-      contact,
-      guests,
-      attending,
-      selectedEvents,
-      dining,
-      blessingText,
-      refCode
-    });
+    lastWhatsAppMessage = buildWhatsAppRSVPMessage({ name, contact, guests, attending, selectedEvents, dining, blessingText, refCode });
 
     const sanitizedHostPhone = String(HOST_WHATSAPP_NUMBER).replace(/\D/g, '');
     const waURL = `https://wa.me/${sanitizedHostPhone}?text=${encodeURIComponent(lastWhatsAppMessage)}`;
@@ -876,7 +899,7 @@
       await navigator.clipboard.writeText(lastWhatsAppMessage);
       showToast('RSVP message copied to clipboard');
     } catch (_) {
-      showToast('Unable to copy automatically — please select the preview text');
+      showToast('Please select and copy the message preview');
     }
   });
 
@@ -889,11 +912,9 @@
     rsvpForm.style.display = 'block';
   });
 
-  applyConfigToDOM();
-
   /* -------------------------------------------------------------------------
      Serene Jain Devotional Instrumental Music (Web Audio API)
-     Tanpura Drone (D3–A3–D4) + Bhupali Bansuri Melody + Temple Bell Chime
+     Tanpura Drone (D3–A3–D4) + Raag Bhupali Flute Melody + Temple Bells
      ------------------------------------------------------------------------- */
   let audioCtx = null;
   let masterGain = null;
@@ -905,24 +926,14 @@
   let melodyStep = 0;
   let audioOn = false;
   let userManuallyMuted = false;
-
   const audioBtn = $('#audio-toggle-btn');
   const audioLabel = $('#audio-label');
 
-  // Peaceful Raag Bhupali pentatonic scale in D (Sa Re Ga Pa Dha Sa')
   const MELODY_SEQ = [
-    { f: 293.66, d: 2.2 }, // D4 (Sa)
-    { f: 329.63, d: 1.6 }, // E4 (Re)
-    { f: 369.99, d: 2.4 }, // F#4 (Ga)
-    { f: 440.00, d: 2.8 }, // A4 (Pa)
-    { f: 493.88, d: 1.8 }, // B4 (Dha)
-    { f: 587.33, d: 3.0 }, // D5 (Sa')
-    { f: 493.88, d: 1.8 }, // B4
-    { f: 440.00, d: 2.2 }, // A4
-    { f: 369.99, d: 2.4 }, // F#4
-    { f: 329.63, d: 1.6 }, // E4
-    { f: 293.66, d: 3.4 }, // D4 (rest resolution)
-    { f: 0, d: 1.8 }       // peaceful breath pause
+    { f: 293.66, d: 2.2 }, { f: 329.63, d: 1.6 }, { f: 369.99, d: 2.4 },
+    { f: 440.00, d: 2.8 }, { f: 493.88, d: 1.8 }, { f: 587.33, d: 3.0 },
+    { f: 493.88, d: 1.8 }, { f: 440.00, d: 2.2 }, { f: 369.99, d: 2.4 },
+    { f: 329.63, d: 1.6 }, { f: 293.66, d: 3.4 }, { f: 0, d: 1.8 }
   ];
 
   function ensureAudioGraph() {
@@ -934,7 +945,6 @@
       masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
       masterGain.connect(audioCtx.destination);
 
-      // Gentle courtyard echo for spaciousness
       delayNode = audioCtx.createDelay(1.0);
       delayNode.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
       delayFeedback = audioCtx.createGain();
@@ -948,29 +958,18 @@
       delayFeedback.connect(delayNode);
       delayNode.connect(masterGain);
     }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return true;
   }
 
   function startDrone() {
     if (!audioCtx || droneNodes.length) return;
     const now = audioCtx.currentTime;
-    // Warm D-A-D tanpura drone with gentle low-pass warmth
-    const tones = [
-      { freq: 146.83, type: 'triangle', gain: 0.14 },
-      { freq: 220.00, type: 'sine', gain: 0.085 },
-      { freq: 293.66, type: 'sine', gain: 0.055 }
-    ];
-
     const lpf = audioCtx.createBiquadFilter();
     lpf.type = 'lowpass';
     lpf.frequency.setValueAtTime(420, now);
-    lpf.Q.setValueAtTime(1.2, now);
     lpf.connect(masterGain);
 
-    // Subtle slow breathing LFO on filter cutoff
     const lfo = audioCtx.createOscillator();
     const lfoGain = audioCtx.createGain();
     lfo.frequency.setValueAtTime(0.14, now);
@@ -980,7 +979,7 @@
     lfo.start(now);
     droneNodes.push(lfo);
 
-    tones.forEach((t) => {
+    [{ freq: 146.83, type: 'triangle', gain: 0.14 }, { freq: 220.00, type: 'sine', gain: 0.085 }, { freq: 293.66, type: 'sine', gain: 0.055 }].forEach((t) => {
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       osc.type = t.type;
@@ -994,31 +993,25 @@
   }
 
   function stopDrone() {
-    droneNodes.forEach((n) => {
-      try { n.stop(); } catch (_) { /* already stopped */ }
-    });
+    droneNodes.forEach((n) => { try { n.stop(); } catch (_) {} });
     droneNodes = [];
   }
 
   function playBansuriNote(freq, dur) {
     if (!audioCtx || !audioOn || freq <= 0) return;
     const now = audioCtx.currentTime;
-
     const osc = audioCtx.createOscillator();
     const over = audioCtx.createOscillator();
+    const overGain = audioCtx.createGain();
     const g = audioCtx.createGain();
     const filter = audioCtx.createBiquadFilter();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq * 0.992, now);
     osc.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
-
     over.type = 'triangle';
     over.frequency.setValueAtTime(freq * 2, now);
-
-    const overGain = audioCtx.createGain();
     overGain.gain.setValueAtTime(0.018, now);
-
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(1450, now);
 
@@ -1033,7 +1026,6 @@
     filter.connect(g);
     g.connect(masterGain);
     g.connect(delayNode);
-
     osc.start(now);
     over.start(now);
     osc.stop(now + dur + 0.55);
@@ -1043,15 +1035,13 @@
   function playSoftBell() {
     if (!audioCtx || !audioOn) return;
     const now = audioCtx.currentTime;
-    const freqs = [293.66, 587.33, 880.00, 1174.66];
-    freqs.forEach((freq, i) => {
+    [293.66, 587.33, 880.00, 1174.66].forEach((freq, i) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
-      const peak = 0.095 / (i + 1);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.095 / (i + 1), now + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2 - i * 0.45);
       osc.connect(gain);
       gain.connect(masterGain);
@@ -1075,25 +1065,19 @@
     audioLabel.textContent = audioOn ? 'Music On' : 'Music Off';
   }
 
-  function startMusic(silentToast) {
-    if (!ensureAudioGraph()) {
-      showToast('Audio is not supported in this browser');
-      return;
-    }
-    if (audioOn) return;
+  function startMusic(silent) {
+    if (!ensureAudioGraph() || audioOn) return;
     audioOn = true;
     updateAudioUI();
-
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
     masterGain.gain.exponentialRampToValueAtTime(0.32, now + 0.85);
-
     startDrone();
     playSoftBell();
     scheduleMelody();
     bellTimer = window.setInterval(playSoftBell, 11000);
-    if (!silentToast) showToast('Serene Jain temple music playing');
+    if (!silent) showToast('Serene Jain temple music playing');
   }
 
   function stopMusic() {
@@ -1103,81 +1087,73 @@
     window.clearInterval(bellTimer);
     melodyTimer = null;
     bellTimer = null;
-
     if (audioCtx && masterGain) {
       const now = audioCtx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
       masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      window.setTimeout(() => {
-        if (!audioOn) stopDrone();
-      }, 500);
+      window.setTimeout(() => { if (!audioOn) stopDrone(); }, 500);
     }
     showToast('Temple music muted');
   }
 
-  // Triggered smoothly when the guest clicks "Open Invitation"
-  startAudioSafe = () => {
-    if (!userManuallyMuted) startMusic(true);
-  };
-
+  startAudioSafe = () => { if (!userManuallyMuted) startMusic(true); };
   audioBtn.addEventListener('click', () => {
-    if (audioOn) {
-      userManuallyMuted = true;
-      stopMusic();
-    } else {
-      userManuallyMuted = false;
-      startMusic(false);
-    }
+    if (audioOn) { userManuallyMuted = true; stopMusic(); }
+    else { userManuallyMuted = false; startMusic(false); }
   });
 
   /* -------------------------------------------------------------------------
-     Floating Jasmine Petals & Golden Diya Sparkles (Welcome Gate + Hero)
+     Ambient Rose/Jasmine Petals, Gold Flecks & Celebratory Burst Canvas
      ------------------------------------------------------------------------- */
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ambientCanvas = $('#ambient-canvas');
 
-  function initPetalSparkleCanvas(canvasEl, petalCount, sparkleCount) {
-    if (!canvasEl || prefersReduced) return;
-    const ctx = canvasEl.getContext('2d');
-    if (!ctx) return;
+  function spawnConfettiBurst(originX, originY, count) {
+    if (prefersReduced || !ambientCanvas) return;
+    const tones = ['#e46c94', '#f7b2ca', '#d9a441', '#f3d796', '#fff6f8', '#98183c'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random() * 6.5;
+      burstParticles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.6,
+        r: 3 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        alpha: 1,
+        tone: tones[i % tones.length]
+      });
+    }
+  }
 
-    let w = 0;
-    let h = 0;
-
-    const petals = Array.from({ length: petalCount }, () => ({
+  if (ambientCanvas && !prefersReduced) {
+    const ctx = ambientCanvas.getContext('2d');
+    let w = 0, h = 0;
+    const petals = Array.from({ length: 24 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 3.5 + Math.random() * 5.2,
+      r: 3.5 + Math.random() * 5,
       vy: 0.00045 + Math.random() * 0.00055,
-      vx: (Math.random() - 0.5) * 0.00038,
+      vx: (Math.random() - 0.5) * 0.0004,
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 0.018,
       sway: Math.random() * Math.PI * 2,
-      tone: Math.random() > 0.35
-        ? 'rgba(255, 251, 242, 0.82)'
-        : (Math.random() > 0.5 ? 'rgba(235, 189, 168, 0.65)' : 'rgba(229, 180, 96, 0.5)')
-    }));
-
-    const sparkles = Array.from({ length: sparkleCount }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1.2 + Math.random() * 2.4,
-      vy: -(0.00018 + Math.random() * 0.00028),
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.02 + Math.random() * 0.025
+      tone: Math.random() > 0.45
+        ? 'rgba(241, 165, 194, 0.72)'
+        : (Math.random() > 0.45 ? 'rgba(255, 250, 245, 0.85)' : 'rgba(218, 168, 76, 0.62)')
     }));
 
     function resize() {
-      const parent = canvasEl.parentElement || document.body;
-      const rect = parent.getBoundingClientRect();
-      w = canvasEl.width = Math.max(1, rect.width);
-      h = canvasEl.height = Math.max(1, rect.height);
+      w = ambientCanvas.width = window.innerWidth;
+      h = ambientCanvas.height = window.innerHeight;
     }
 
     function frame() {
       ctx.clearRect(0, 0, w, h);
 
-      // Drifting petals
       for (const p of petals) {
         p.sway += 0.016;
         p.x += p.vx + Math.sin(p.sway) * 0.00022;
@@ -1186,7 +1162,6 @@
         if (p.y > 1.06) { p.y = -0.06; p.x = Math.random(); }
         if (p.x < -0.06) p.x = 1.06;
         if (p.x > 1.06) p.x = -0.06;
-
         ctx.save();
         ctx.translate(p.x * w, p.y * h);
         ctx.rotate(p.rot);
@@ -1197,31 +1172,33 @@
         ctx.restore();
       }
 
-      // Gently rising warm golden diya sparkles
-      for (const s of sparkles) {
-        s.phase += s.speed;
-        s.y += s.vy;
-        if (s.y < -0.04) { s.y = 1.04; s.x = Math.random(); }
-        const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(s.phase));
-        const px = s.x * w;
-        const py = s.y * h;
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, s.r * 2.8);
-        grad.addColorStop(0, `rgba(244, 198, 98, ${alpha.toFixed(2)})`);
-        grad.addColorStop(1, 'rgba(244, 198, 98, 0)');
-        ctx.fillStyle = grad;
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.14;
+        b.vx *= 0.985;
+        b.rot += b.vr;
+        b.alpha -= 0.014;
+        if (b.alpha <= 0 || b.y > h + 20) { burstParticles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.alpha);
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = b.tone;
         ctx.beginPath();
-        ctx.arc(px, py, s.r * 2.8, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, b.r, b.r * 0.55, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       }
 
       requestAnimationFrame(frame);
     }
-
     resize();
     window.addEventListener('resize', resize, { passive: true });
     requestAnimationFrame(frame);
   }
 
-  initPetalSparkleCanvas($('#gate-canvas'), 22, 18);
-  initPetalSparkleCanvas($('#petal-canvas'), 20, 14);
+  // Initialize dynamic config bindings
+  applyConfigToDOM();
 })();

@@ -6,195 +6,315 @@
   <title>Aarav &amp; Ananya — Jain Wedding Invitation | जय जिनेन्द्र</title>
   <meta
     name="description"
-    content="With the blessings of the Panch Parameshthi and our elders, you are warmly invited to celebrate the sacred Jain wedding of Aarav Doshi and Ananya Kothari in Udaipur, Rajasthan."
+    content="Tap to open the sacred Jain wedding invitation of Aarav Doshi and Ananya Kothari. Pull the silk tassel to reveal the date, swipe through festivities, view venue directions, and RSVP on WhatsApp."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
-<body class="gate-locked">
-  <!-- Top scroll progress thread -->
+<body class="book-closed">
+  <!-- Ambient Bokeh & Drifting Rose/Jasmine Petals Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="bokeh b1"></span>
+    <span class="bokeh b2"></span>
+    <span class="bokeh b3"></span>
+    <span class="bokeh b4"></span>
+    <span class="bokeh b5"></span>
+  </div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hairline scroll progress thread -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- =========================================================
-       SACRED DOOR WELCOME GATE
-       ========================================================= -->
-  <div id="invitation-gate" class="invitation-gate" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
-    <div class="gate-panel gate-left" aria-hidden="true">
-      <div class="gate-arch-frame gate-arch-left"></div>
-    </div>
-    <div class="gate-panel gate-right" aria-hidden="true">
-      <div class="gate-arch-frame gate-arch-right"></div>
-    </div>
-    <div class="gate-seam-glow" aria-hidden="true"></div>
-    <div class="gate-flash" aria-hidden="true"></div>
-    <canvas id="gate-canvas" class="gate-canvas" aria-hidden="true"></canvas>
-
-    <div class="gate-content">
-      <div class="gate-corner corner-tl" aria-hidden="true"></div>
-      <div class="gate-corner corner-tr" aria-hidden="true"></div>
-      <div class="gate-corner corner-bl" aria-hidden="true"></div>
-      <div class="gate-corner corner-br" aria-hidden="true"></div>
-
-      <div class="gate-invocation-row gate-stagger-1">
-        <span class="diya-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <path class="diya-flame" d="M14 2c2.2 3.1 3.6 5.2 3.6 7.4a3.6 3.6 0 1 1-7.2 0C10.4 7.2 11.8 5.1 14 2Z" fill="#e59a28" />
-            <path class="diya-flame-core" d="M14 5.8c1 1.6 1.7 2.8 1.7 4a1.7 1.7 0 1 1-3.4 0c0-1.2.7-2.4 1.7-4Z" fill="#fff3c4" />
-            <path d="M5 15h18c-.8 4.4-4.2 7-9 7s-8.2-2.6-9-7Z" fill="#a97c2e" />
-            <path d="M8.5 22h11" stroke="#7a561a" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-        </span>
-        <p class="gate-invocation deva">॥ श्री महावीराय नमः ॥</p>
-        <span class="diya-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <path class="diya-flame" d="M14 2c2.2 3.1 3.6 5.2 3.6 7.4a3.6 3.6 0 1 1-7.2 0C10.4 7.2 11.8 5.1 14 2Z" fill="#e59a28" />
-            <path class="diya-flame-core" d="M14 5.8c1 1.6 1.7 2.8 1.7 4a1.7 1.7 0 1 1-3.4 0c0-1.2.7-2.4 1.7-4Z" fill="#fff3c4" />
-            <path d="M5 15h18c-.8 4.4-4.2 7-9 7s-8.2-2.6-9-7Z" fill="#a97c2e" />
-            <path d="M8.5 22h11" stroke="#7a561a" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-        </span>
-      </div>
-
-      <div class="gate-crest-wrap gate-stagger-2">
-        <div class="mandala-ring mandala-ring-outer" aria-hidden="true"></div>
-        <div class="mandala-ring mandala-ring-inner" aria-hidden="true"></div>
-        <div class="crest-aura" aria-hidden="true"></div>
-        <img src="assets/lotus-crest.jpg" alt="Sacred blooming lotus mandala emblem" class="gate-crest" />
-      </div>
-
-      <p class="eyebrow gate-stagger-3" style="margin-bottom:0.25rem;">Shubh Vivah Nimantran</p>
-      <h2 class="gate-names gate-stagger-3">
-        <span data-bind="groomFirst">Aarav</span><span class="amp">&amp;</span><span data-bind="brideFirst">Ananya</span>
-      </h2>
-      <p class="gate-deva-names deva gate-stagger-4">आरव एवं अनन्या</p>
-      <div class="gate-divider gate-stagger-4" aria-hidden="true">
-        <span></span><i>✦</i><span></span>
-      </div>
-      <p class="gate-meta gate-stagger-4" data-bind="dateCity">Feb 19–20, 2027 · Udaipur</p>
-
-      <div class="gate-btn-wrap gate-stagger-5">
-        <button id="open-invitation-btn" class="btn-seal" type="button">
-          <span class="btn-seal-text">Open Invitation</span>
-          <span class="btn-seal-star" aria-hidden="true">✦</span>
-        </button>
-      </div>
-      <p class="gate-note gate-stagger-5">जय जिनेन्द्र · णमो अरिहंताणं</p>
-      <p class="gate-sound-hint gate-stagger-5">Includes gentle temple music · toggle anytime</p>
-    </div>
+  <!-- Delicate Top Corner Hanging Garlands (visible after book opens) -->
+  <div class="corner-garlands" aria-hidden="true">
+    <svg class="garland garland-left" viewBox="0 0 180 120" fill="none">
+      <path d="M0 0C36 42 74 72 130 82" stroke="#c89b46" stroke-width="1.2" opacity="0.7" />
+      <path d="M0 0C22 52 52 90 100 106" stroke="#e4c27c" stroke-width="1" opacity="0.6" />
+      <circle cx="32" cy="30" r="4" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.9" />
+      <circle cx="58" cy="52" r="4.5" fill="#f7cad7" />
+      <circle cx="88" cy="69" r="3.8" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.9" />
+      <circle cx="122" cy="81" r="4.2" fill="#c89b46" />
+      <path d="M122 85v14" stroke="#c89b46" stroke-width="1" />
+      <path d="M117 104c2-4 8-4 10 0h-10Z" fill="#c89b46" />
+      <circle cx="24" cy="48" r="3.5" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.8" />
+      <circle cx="52" cy="79" r="4" fill="#c89b46" />
+      <path d="M52 83v12" stroke="#c89b46" stroke-width="1" />
+      <path d="M48 99c1.5-3.5 6.5-3.5 8 0h-8Z" fill="#c89b46" />
+    </svg>
+    <svg class="garland garland-right" viewBox="0 0 180 120" fill="none">
+      <path d="M180 0C144 42 106 72 50 82" stroke="#c89b46" stroke-width="1.2" opacity="0.7" />
+      <path d="M180 0C158 52 128 90 80 106" stroke="#e4c27c" stroke-width="1" opacity="0.6" />
+      <circle cx="148" cy="30" r="4" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.9" />
+      <circle cx="122" cy="52" r="4.5" fill="#f7cad7" />
+      <circle cx="92" cy="69" r="3.8" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.9" />
+      <circle cx="58" cy="81" r="4.2" fill="#c89b46" />
+      <path d="M58 85v14" stroke="#c89b46" stroke-width="1" />
+      <path d="M53 104c2-4 8-4 10 0h-10Z" fill="#c89b46" />
+      <circle cx="156" cy="48" r="3.5" fill="#fff7f0" stroke="#d9b26f" stroke-width="0.8" />
+      <circle cx="128" cy="79" r="4" fill="#c89b46" />
+      <path d="M128 83v12" stroke="#c89b46" stroke-width="1" />
+      <path d="M124 99c1.5-3.5 6.5-3.5 8 0h-8Z" fill="#c89b46" />
+    </svg>
   </div>
 
   <!-- =========================================================
-       STICKY NAVIGATION BAR
+       SECTION 1: INTERACTIVE 3D ROYAL CRIMSON BOOK COVER
        ========================================================= -->
+  <div id="book-gate" class="book-gate" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation Book">
+    <div class="book-stage">
+      <button
+        id="book-cover-btn"
+        class="book-wrapper"
+        type="button"
+        aria-label="Tap the book to open Aarav and Ananya's Jain wedding invitation"
+      >
+        <!-- Inner right blush page revealed as the cover flips -->
+        <div class="book-inside-page" aria-hidden="true">
+          <div class="inside-page-border">
+            <img src="assets/lotus-crest.jpg" alt="" class="inside-lotus" />
+            <p class="deva inside-mantra">॥ णमो अरिहंताणं ॥</p>
+            <p class="inside-note">Opening your sacred invitation…</p>
+          </div>
+        </div>
+
+        <!-- Flipping front hardcover -->
+        <div class="book-cover">
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="book-border-outer" aria-hidden="true"></div>
+          <div class="book-border-inner" aria-hidden="true"></div>
+          <span class="book-corner bc-tl" aria-hidden="true"></span>
+          <span class="book-corner bc-tr" aria-hidden="true"></span>
+          <span class="book-corner bc-bl" aria-hidden="true"></span>
+          <span class="book-corner bc-br" aria-hidden="true"></span>
+
+          <div class="book-cover-body">
+            <div class="cover-diya-row" aria-hidden="true">
+              <span class="mini-diya">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path class="diya-flame" d="M14 2c2.2 3.1 3.6 5.2 3.6 7.4a3.6 3.6 0 1 1-7.2 0C10.4 7.2 11.8 5.1 14 2Z" fill="#f7c454" />
+                  <path d="M5 15h18c-.8 4.4-4.2 7-9 7s-8.2-2.6-9-7Z" fill="#d9ad5b" />
+                </svg>
+              </span>
+              <span class="deva cover-invocation">॥ श्री महावीराय नमः ॥</span>
+              <span class="mini-diya">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path class="diya-flame" d="M14 2c2.2 3.1 3.6 5.2 3.6 7.4a3.6 3.6 0 1 1-7.2 0C10.4 7.2 11.8 5.1 14 2Z" fill="#f7c454" />
+                  <path d="M5 15h18c-.8 4.4-4.2 7-9 7s-8.2-2.6-9-7Z" fill="#d9ad5b" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="cover-crest-medallion">
+              <div class="cover-mandala-ring" aria-hidden="true"></div>
+              <img src="assets/lotus-crest.jpg" alt="Sacred Jain blooming lotus emblem" class="cover-lotus-img" />
+            </div>
+
+            <p class="cover-eyebrow">Shubh Vivaah</p>
+            <p class="cover-sub-eyebrow">A Jain Wedding Invitation</p>
+            <div class="cover-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <h2 class="cover-names">
+              <span data-bind="groomFirst">Aarav</span>
+              <span class="cover-amp">&amp;</span>
+              <span data-bind="brideFirst">Ananya</span>
+            </h2>
+            <p class="cover-date" data-bind="dateCity">Feb 19–20, 2027 · Udaipur</p>
+
+            <span class="cover-tap-cta">
+              <span>Tap the book to open</span>
+              <span class="tap-star" aria-hidden="true">✦</span>
+            </span>
+          </div>
+          <div class="book-sheen" aria-hidden="true"></div>
+        </div>
+      </button>
+      <p class="book-footer-hint">जय जिनेन्द्र · Includes serene temple music</p>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Navigation Strip (Appears after opening) -->
   <header>
-    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a href="#top" class="nav-brand">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <path d="M14 3.5c2.2 3.2 3.2 6.2 3.2 9.2 0 3.2-1.5 5.8-3.2 7.3-1.7-1.5-3.2-4.1-3.2-7.3 0-3 1-6 3.2-9.2Z" />
-          <path d="M14 20c-2.6-.5-5.6-2.4-7.4-5.4-.6-1-.8-2.2-.8-3.4 2.8.8 5.2 2.9 6.6 5.5" />
-          <path d="M14 20c2.6-.5 5.6-2.4 7.4-5.4.6-1 .8-2.2.8-3.4-2.8.8-5.2 2.9-6.6 5.5" />
-          <path d="M6.5 22.5c2.5-1.4 5-2 7.5-2s5 .6 7.5 2" />
-        </svg>
+    <nav id="site-nav" class="site-nav" aria-label="Invitation navigation">
+      <a href="#couple-hero" class="nav-brand">
         <span data-bind="monogram">A &amp; A</span>
       </a>
-
       <ul id="nav-links" class="nav-links">
-        <li><a href="#blessings">Blessings</a></li>
-        <li><a href="#couple">The Couple</a></li>
-        <li><a href="#ashtamangala">Ashtamangala</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#hospitality">Hospitality</a></li>
+        <li><a href="#save-the-date">Date</a></li>
+        <li><a href="#blessings">Mantra</a></li>
+        <li><a href="#events">Festivities</a></li>
+        <li><a href="#hospitality">Venue</a></li>
         <li><a href="#rsvp">RSVP</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <button id="audio-toggle-btn" class="icon-btn audio-btn" type="button" aria-pressed="false" title="Toggle serene Jain temple music">
-          <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span class="btn-label-desktop" id="audio-label">Music Off</span>
-        </button>
-        <button id="nav-menu-toggle" class="icon-btn nav-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <line x1="3" y1="7" x2="21" y2="7" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="17" x2="21" y2="17" />
-          </svg>
-        </button>
-      </div>
+      <button id="nav-menu-toggle" class="nav-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
     </nav>
   </header>
 
   <main id="top">
     <!-- =========================================================
-         HERO SECTION
+         SECTION 2: HERO COUPLE & PARENTS MUGHAL ARCH
          ========================================================= -->
-    <section class="hero" aria-label="Wedding Invitation Hero">
-      <div class="hero-bg" aria-hidden="true">
-        <img src="assets/hero-archway.jpg" alt="Carved white marble Jain temple archway adorned with white jasmine garlands and brass diyas" />
-        <div class="hero-veil"></div>
-      </div>
-      <canvas id="petal-canvas" aria-hidden="true"></canvas>
+    <section id="couple-hero" class="hero-arch-section" aria-label="Couple and Family Welcome">
+      <div class="arch-stage">
+        <div class="mughal-arch-card">
+          <div class="arch-photo-bg" aria-hidden="true">
+            <img src="assets/couple-illustration.jpg" alt="Aarav and Ananya traditional watercolor portrait under a carved marble Jain arch" />
+            <div class="arch-photo-veil"></div>
+          </div>
 
-      <div class="hero-inner reveal is-visible">
-        <p class="hero-invocation deva">॥ श्री महावीराय नमः · णमो अरिहंताणं ॥</p>
-        <p class="hero-greeting">Jai Jinendra · Sacred Union Invitation</p>
+          <div class="arch-content">
+            <div class="arch-crest-wrap">
+              <img src="assets/lotus-crest.jpg" alt="Sacred Lotus Crest" class="arch-crest" />
+            </div>
+            <p class="arch-deva deva">॥ जय जिनेन्द्र ॥</p>
+            <p class="eyebrow">Together with their families</p>
 
-        <h1 class="hero-title">
-          <span data-bind="groomFirst">Aarav</span><span class="amp">&amp;</span><span data-bind="brideFirst">Ananya</span>
-        </h1>
-        <p class="hero-deva-sub deva" data-bind="hindiSubtitle">आरव एवं अनन्या का पावन परिणय उत्सव</p>
+            <h1 class="arch-name" data-bind="groomFirst">Aarav</h1>
+            <p class="arch-relation-label">Son of</p>
+            <p class="arch-parents" data-bind="groomParentsLine">Smt. Meera &amp; Shri Rajesh Doshi</p>
 
-        <div class="ornament-divider" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2c1.6 3.5 2.4 6.2 2.4 8.5 0 2.1-.9 3.8-2.4 4.8-1.5-1-2.4-2.7-2.4-4.8C9.6 8.2 10.4 5.5 12 2Zm0 15.2c-2.9-.7-5.9-2.8-7.4-6-.4-.8-.6-1.7-.6-2.7 2.5.8 4.7 2.6 6 5l2 3.7Zm0 0c2.9-.7 5.9-2.8 7.4-6 .4-.8.6-1.7.6-2.7-2.5.8-4.7 2.6-6 5l-2 3.7Z" />
-            <circle cx="12" cy="20.2" r="1.4" />
+            <span class="arch-amp" aria-hidden="true">&amp;</span>
+
+            <h2 class="arch-name" data-bind="brideFirst">Ananya</h2>
+            <p class="arch-relation-label">Daughter of</p>
+            <p class="arch-parents" data-bind="brideParentsLine">Smt. Sunita &amp; Shri Vikram Kothari</p>
+
+            <p class="arch-invite-line">request the pleasure of your company at their sacred Jain wedding</p>
+            <p class="arch-grandparents" data-bind="grandparents">
+              With the eternal blessings of Late Shri Chandrakantbhai &amp; Smt. Shantaben Doshi
+            </p>
+          </div>
+        </div>
+
+        <a href="#save-the-date" class="scroll-indicator" aria-label="Scroll to Save the Date">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
           </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: INTERACTIVE "PULL TO REVEAL" DATE SCROLL
+         ========================================================= -->
+    <section id="save-the-date" class="section scroll-section">
+      <div class="container-narrow center">
+        <p class="eyebrow reveal">Save the Date</p>
+        <h2 class="section-title reveal">Pull to Reveal</h2>
+        <p class="section-subtitle reveal" id="scroll-instruction">Drag the silk tassel down — or tap it — to unroll the auspicious date</p>
+
+        <div class="parchment-scroll-wrap reveal" id="parchment-scroll">
+          <!-- Top gold rod -->
+          <div class="scroll-rod scroll-rod-top" aria-hidden="true">
+            <span class="rod-finial"></span>
+            <span class="rod-bar"></span>
+            <span class="rod-finial"></span>
+          </div>
+
+          <!-- Expandable parchment body -->
+          <div class="scroll-body" id="scroll-body">
+            <div class="scroll-paper">
+              <div class="scroll-inner-border">
+                <img src="assets/lotus-crest.jpg" alt="" class="scroll-lotus" aria-hidden="true" />
+                <p class="scroll-mantra deva">॥ शुभ विवाह मुहूर्त ॥</p>
+                <p class="scroll-weekday">Saturday</p>
+                <div class="scroll-day-num">20</div>
+                <p class="scroll-month"><em>February</em> <span>2027</span></p>
+                <div class="scroll-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+                <p class="scroll-detail">Pheras &amp; Shubh Muhurat at <strong>4:30 PM</strong></p>
+                <p class="scroll-venue" data-bind="venueCity">Shree Padmavati Marble Haveli · Udaipur, Rajasthan</p>
+                <p class="scroll-dates-note" data-bind="dateRange">February 19 – 20, 2027</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom gold rod + draggable silk tassel -->
+          <div class="scroll-rod scroll-rod-bottom" aria-hidden="true">
+            <span class="rod-finial"></span>
+            <span class="rod-bar"></span>
+            <span class="rod-finial"></span>
+          </div>
+
+          <button
+            id="tassel-handle"
+            class="tassel-handle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="scroll-body"
+            aria-label="Drag or tap tassel to reveal the wedding date"
+          >
+            <span class="tassel-cord" aria-hidden="true"></span>
+            <span class="tassel-cap" aria-hidden="true"></span>
+            <span class="tassel-fringe" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="tassel-label" id="tassel-label">Pull to reveal</span>
+          </button>
         </div>
 
-        <p class="hero-date" data-bind="dateRange">February 19 – 20, 2027</p>
-        <p class="hero-location" data-bind="venueCity">Shree Padmavati Marble Haveli · Udaipur, Rajasthan</p>
+        <!-- Live Countdown + Add to Google Calendar Pill -->
+        <div class="countdown-block reveal">
+          <p class="countdown-heading">See you on <span data-bind="muhuratDateLabel">Saturday, 20 February 2027</span></p>
+          <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to the Shubh Muhurat">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-days">--</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-hours">--</span>
+              <span class="countdown-label">Hrs</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-minutes">--</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-seconds">--</span>
+              <span class="countdown-label">Sec</span>
+            </div>
+          </div>
 
-        <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to the Shubh Muhurat">
-          <div class="countdown-unit">
-            <span class="countdown-num" id="cd-days">--</span>
-            <span class="countdown-label">Days</span>
+          <div class="countdown-cta-row">
+            <a
+              id="hero-gcal-btn"
+              class="btn btn-outline-crimson"
+              href="https://calendar.google.com/calendar/render"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Add to Google Calendar</span>
+            </a>
           </div>
-          <div class="countdown-unit">
-            <span class="countdown-num" id="cd-hours">--</span>
-            <span class="countdown-label">Hours</span>
-          </div>
-          <div class="countdown-unit">
-            <span class="countdown-num" id="cd-minutes">--</span>
-            <span class="countdown-label">Minutes</span>
-          </div>
-          <div class="countdown-unit">
-            <span class="countdown-num" id="cd-seconds">--</span>
-            <span class="countdown-label">Seconds</span>
-          </div>
-        </div>
-
-        <div class="hero-cta-row">
-          <a href="#rsvp" class="btn btn-primary">Confirm Your Presence (RSVP)</a>
-          <a href="#events" class="btn btn-outline">View Ceremonies</a>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         NAVKAR MANTRA & FAMILY INVITATION
+         SECTION 4: SACRED NAVKAR MANTRA & ASHTAMANGALA
          ========================================================= -->
-    <section id="blessings" class="section">
+    <section id="blessings" class="section section-blush-soft">
       <div class="container-narrow">
         <article class="mantra-card reveal">
-          <img src="assets/lotus-crest.jpg" alt="Fine-line gold lotus mandala crest" class="crest-image" />
-          <p class="mantra-title">The Sacred Navkar Mantra · महामंत्र</p>
-
+          <div class="card-floral-corner fc-tl" aria-hidden="true">✦</div>
+          <div class="card-floral-corner fc-br" aria-hidden="true">✦</div>
+          <img src="assets/lotus-crest.jpg" alt="Gold lotus mandala emblem" class="crest-image" />
+          <p class="eyebrow">The Sacred Navkar Mantra · महामंत्र</p>
           <p class="mantra-verses deva">
             णमो अरिहंताणं। णमो सिद्धाणं।<br />
             णमो आयरियाणं। णमो उवज्झायाणं।<br />
@@ -202,44 +322,89 @@
             एसो पंच णमोक्कारो, सव्वपावप्पणासणो।<br />
             मंगलाणं च सव्वेसिं, पढमं हवई मंगलं॥
           </p>
-
           <p class="mantra-translit">
-            Namo Arihantanam · Namo Siddhanam · Namo Ayariyanam ·<br />
-            Namo Uvajjhayanam · Namo Loe Savva-sahunam
+            Namo Arihantanam · Namo Siddhanam · Namo Ayariyanam · Namo Uvajjhayanam · Namo Loe Savva-sahunam
           </p>
-
           <p class="mantra-meaning">
             We bow in reverence to the Enlightened Souls, the Liberated Ones, the Spiritual Teachers,
-            the Preceptors, and all Saints of the universe. This fivefold salutation is the foremost
-            of all auspicious blessings.
+            the Preceptors, and all Saints of the universe.
           </p>
+          <div class="mantra-quote">
+            <span class="deva">परस्परोपग्रहो जीवानाम्</span>
+            <p>“All souls render service to one another.” — <em>Tattvartha Sutra</em></p>
+          </div>
+        </article>
+      </div>
 
-          <div class="family-invite">
-            <p class="family-grandparents" data-bind="grandparents">
-              With the eternal blessings of Late Shri Chandrakantbhai &amp; Smt. Shantaben Doshi
-            </p>
-            <p class="family-hosts" data-bind="hostParents">
-              Smt. Meera &amp; Shri Rajesh Doshi
-            </p>
-            <p class="family-lead">
-              cordially invite you and your family to grace the joyous occasion and shower your
-              blessings upon the sacred union of
-            </p>
+      <!-- Interactive Ashtamangala -->
+      <div id="ashtamangala" class="container" style="margin-top:3.5rem;">
+        <div class="section-header reveal" style="margin-bottom:2rem;">
+          <p class="eyebrow">Sacred Iconography</p>
+          <h2 class="section-title">The Ashtamangala · अष्टमंगल</h2>
+          <p class="section-subtitle">Tap any of the eight auspicious Jain symbols to read its blessing for the newlyweds.</p>
+        </div>
 
-            <div class="couple-block">
-              <div>
-                <h2 class="person-name" data-bind="groomFull">Aarav Doshi</h2>
-                <p class="person-parents" data-bind="groomParents">
-                  Son of Smt. Meera &amp; Shri Rajesh Doshi<br />Ahmedabad &amp; Mumbai
-                </p>
-              </div>
-              <div class="couple-with" aria-hidden="true">with</div>
-              <div>
-                <h2 class="person-name" data-bind="brideFull">Ananya Kothari</h2>
-                <p class="person-parents" data-bind="brideParents">
-                  Daughter of Smt. Sunita &amp; Shri Vikram Kothari<br />Udaipur, Rajasthan
-                </p>
-              </div>
+        <div id="ashtamangala-grid" class="ashtamangala-grid reveal" role="tablist" aria-label="Eight auspicious Jain symbols"></div>
+        <div id="symbol-detail-panel" class="symbol-detail-panel reveal" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: "WEDDING FESTIVITIES" 3D COVERFLOW CAROUSEL
+         ========================================================= -->
+    <section id="events" class="section festivities-section">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom:1.75rem;">
+          <p class="eyebrow">Swipe through the celebrations</p>
+          <h2 class="section-title">Wedding Festivities</h2>
+          <p class="carousel-swipe-hint">
+            <span aria-hidden="true">‹</span> Swipe or click arrows to see every function &amp; dress code <span aria-hidden="true">›</span>
+          </p>
+        </div>
+
+        <div class="coverflow-wrap reveal">
+          <button id="cf-prev-btn" class="cf-arrow cf-prev" type="button" aria-label="Previous ceremony">‹</button>
+          <div id="coverflow-track" class="coverflow-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Wedding ceremonies carousel">
+            <!-- Populated via JS -->
+          </div>
+          <button id="cf-next-btn" class="cf-arrow cf-next" type="button" aria-label="Next ceremony">›</button>
+        </div>
+
+        <div id="cf-dots" class="cf-dots" role="tablist" aria-label="Select ceremony"></div>
+
+        <!-- Featured Full-Width Royal Crimson Reception Card -->
+        <article class="grand-reception-card reveal" id="grand-reception-card">
+          <div class="reception-inner">
+            <div class="reception-badge" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M14 4c2.4 3.4 3.5 6.4 3.5 9.2 0 3.2-1.5 5.6-3.5 7-2-1.4-3.5-3.8-3.5-7 0-2.8 1.1-5.8 3.5-9.2Z" />
+                <path d="M14 20.2c-3-.7-6.2-2.6-8-6-.6-1.1-.8-2.2-.8-3.4 2.8.8 5.2 2.9 6.6 5.5" />
+                <path d="M14 20.2c3-.7 6.2-2.6 8-6 .6-1.1.8-2.2.8-3.4-2.8.8-5.2 2.9-6.6 5.5" />
+              </svg>
+            </div>
+            <p class="reception-eyebrow">Swamivatsalya &amp; Ashirwad Samaroh</p>
+            <h3 class="reception-title">Grand Reception</h3>
+            <p class="reception-deva deva">स्वामीवात्सल्य एवं आशीर्वाद समारोह</p>
+            <p class="reception-meta">
+              Saturday, February 20, 2027 &nbsp;·&nbsp; Early Chauvihar 5:30 PM &nbsp;·&nbsp; Reception 7:30 PM onwards
+            </p>
+            <p class="reception-venue" data-bind="receptionVenue">Grand Courtyard Banquets · Shree Padmavati Marble Haveli</p>
+            <p class="reception-desc">
+              A joyful 100% pure Jain sattvic feast celebrating together with family and friends (zero onion, garlic, or root vegetables).
+            </p>
+            <div class="reception-dress-chip">
+              <span class="swatch-dot" style="background:#f3e5cc;"></span>
+              <span>DRESS CODE: Formal Ethnic &amp; Festive Heritage</span>
+            </div>
+            <div class="reception-actions">
+              <a
+                id="reception-gcal-btn"
+                class="btn btn-gold-pill"
+                href="https://calendar.google.com/calendar/render"
+                target="_blank"
+                rel="noopener noreferrer"
+              >+ Save to Google Calendar</a>
+              <button type="button" class="btn btn-ghost-light btn-sm" id="reception-ics-btn">.ics</button>
             </div>
           </div>
         </article>
@@ -247,179 +412,68 @@
     </section>
 
     <!-- =========================================================
-         THE COUPLE & RATNATRAYA
+         SECTION 6: VENUE ("HOW TO REACH") & SATTVIC HOSPITALITY
          ========================================================= -->
-    <section id="couple" class="section section-alt">
+    <section id="hospitality" class="section section-blush-soft">
       <div class="container">
-        <div class="split-showcase">
-          <div class="couple-frame reveal">
-            <img
-              src="assets/couple-illustration.jpg"
-              alt="Watercolor illustration of Aarav and Ananya in traditional ivory, crimson, and gold attire under a carved marble temple arch"
-            />
-          </div>
+        <div class="section-header reveal">
+          <p class="eyebrow">Location</p>
+          <h2 class="section-title">How to Reach</h2>
+        </div>
 
-          <div class="reveal">
-            <p class="eyebrow">Two Families · One Sacred Path</p>
-            <h2 class="section-title">A Union Guided by Compassion &amp; Harmony</h2>
-            <p class="section-subtitle" style="margin-bottom:1.25rem;">
-              Rooted in timeless Jain values and the warmth of our shared heritage,
-              <span data-bind="groomFirst">Aarav</span> and <span data-bind="brideFirst">Ananya</span>
-              begin their new chapter seeking the blessings of elders, family, and every living soul.
-            </p>
-
-            <blockquote class="quote-callout">
-              <p class="quote-sanskrit deva">परस्परोपग्रहो जीवानाम्</p>
-              <p class="quote-english">“All souls render service to one another.” — Tattvartha Sutra</p>
-            </blockquote>
-
-            <div class="values-list">
-              <div class="value-row">
-                <span class="value-glyph" aria-hidden="true">१</span>
-                <div>
-                  <h3>Samyak Darshana · Right Faith</h3>
-                  <p>Walking together with humility, sincerity, and deep gratitude toward truth.</p>
-                </div>
-              </div>
-              <div class="value-row">
-                <span class="value-glyph" aria-hidden="true">२</span>
-                <div>
-                  <h3>Samyak Jnana · Right Knowledge</h3>
-                  <p>Growing in wisdom, patience, and gentle understanding through every season of life.</p>
-                </div>
-              </div>
-              <div class="value-row">
-                <span class="value-glyph" aria-hidden="true">३</span>
-                <div>
-                  <h3>Samyak Charitra · Right Conduct</h3>
-                  <p>Building a home anchored in <em>Ahimsa</em> (non-violence), simplicity, and kindness.</p>
-                </div>
+        <div class="venue-showcase reveal">
+          <!-- Stylish Venue Banner + Embedded Google Map Card -->
+          <div class="venue-map-card">
+            <div class="venue-photo-strip">
+              <img src="assets/mandap-venue.jpg" alt="Twilight white marble palace courtyard with floral lotus mandap and floating brass diyas" />
+              <div class="venue-photo-badge">
+                <span class="eyebrow" style="color:#fff4dc; margin:0;">Pure Sattvic Venue</span>
+                <span data-bind="venueName">Shree Padmavati Marble Haveli</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         ASHTAMANGALA — EIGHT AUSPICIOUS SYMBOLS
-         ========================================================= -->
-    <section id="ashtamangala" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Sacred Iconography</p>
-          <h2 class="section-title">The Ashtamangala · अष्टमंगल</h2>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.6 9.4 22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z" />
-            </svg>
-          </div>
-          <p class="section-subtitle">
-            The eight revered symbols of Jainism invoked during auspicious ceremonies to welcome
-            peace, purity, spiritual growth, and harmony. Select any emblem to read its blessing.
-          </p>
-        </div>
-
-        <div id="ashtamangala-grid" class="ashtamangala-grid reveal" role="tablist" aria-label="Eight auspicious Jain symbols">
-          <!-- Populated cleanly via JS -->
-        </div>
-
-        <div id="symbol-detail-panel" class="symbol-detail-panel reveal" aria-live="polite">
-          <!-- Updated dynamically when user clicks a symbol -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WEDDING CEREMONIES & SHUBH MUHURAT
-         ========================================================= -->
-    <section id="events" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Shubh Prasang · Programme</p>
-          <h2 class="section-title">Sacred Ceremonies &amp; Celebrations</h2>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.6 9.4 22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z" />
-            </svg>
-          </div>
-          <p class="section-subtitle">
-            Each ritual reflects devotion, joyous family togetherness, and reverence for the
-            sacred teachings of the Tirthankaras.
-          </p>
-        </div>
-
-        <div class="filter-tabs" role="tablist" aria-label="Filter ceremonies by day">
-          <button class="tab-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Ceremonies</button>
-          <button class="tab-btn" type="button" data-filter="day1" role="tab" aria-selected="false">Day 1 · Feb 19</button>
-          <button class="tab-btn" type="button" data-filter="day2" role="tab" aria-selected="false">Day 2 · Feb 20</button>
-        </div>
-
-        <div id="events-timeline" class="timeline reveal">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VENUE, TRAVEL & PURE SATTVIC JAIN HOSPITALITY
-         ========================================================= -->
-    <section id="hospitality" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Venue &amp; Ahimsa Hospitality</p>
-          <h2 class="section-title">A Sanctuary of Marble, Grace &amp; Sattvic Dining</h2>
-        </div>
-
-        <figure class="venue-banner reveal">
-          <img
-            src="assets/mandap-venue.jpg"
-            alt="Twilight view of a carved white marble palace courtyard with floral lotus mandap and floating brass diyas"
-          />
-          <figcaption class="venue-caption">
-            <div>
-              <h3 data-bind="venueName">Shree Padmavati Marble Haveli</h3>
-              <p data-bind="venueAddress">Fateh Sagar Lake Road, Udaipur, Rajasthan 313001</p>
-            </div>
-            <div class="venue-actions">
+            <div class="venue-map-header">
+              <span class="eyebrow" style="margin:0;">Interactive Google Maps Pin</span>
               <a
-                id="google-maps-btn"
-                class="btn btn-primary btn-sm"
+                id="google-maps-directions-link"
+                class="map-link"
                 href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001"
                 target="_blank"
                 rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span>Open in Google Maps</span>
-              </a>
-              <button id="copy-address-btn" class="btn btn-outline btn-sm" type="button">Copy Address</button>
+              >Tap to open in Maps →</a>
             </div>
-          </figcaption>
-        </figure>
+            <iframe
+              id="venue-map-iframe"
+              class="venue-map-iframe"
+              title="Wedding venue location on Google Maps"
+              src="https://maps.google.com/maps?q=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001&amp;z=14&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
 
-        <div class="venue-map-card reveal">
-          <div class="venue-map-header">
-            <span class="eyebrow" style="margin:0;">Venue Location Map</span>
-            <a
-              id="google-maps-directions-link"
-              class="map-link"
-              href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Get Directions →</a>
+            <div class="venue-details-bar">
+              <div>
+                <h3 class="venue-title" data-bind="venueName">Shree Padmavati Marble Haveli</h3>
+                <p class="venue-addr" data-bind="venueAddress">Fateh Sagar Lake Road, Udaipur, Rajasthan 313001</p>
+              </div>
+              <div class="venue-btn-row">
+                <a
+                  id="google-maps-btn"
+                  class="btn btn-crimson-pill"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Get Directions</span>
+                </a>
+                <button id="copy-address-btn" class="btn btn-outline-crimson btn-sm" type="button">Copy Address</button>
+              </div>
+            </div>
           </div>
-          <iframe
-            id="venue-map-iframe"
-            class="venue-map-iframe"
-            title="Wedding venue location on Google Maps"
-            src="https://maps.google.com/maps?q=Shree%20Padmavati%20Marble%20Haveli%2C%20Fateh%20Sagar%20Lake%20Road%2C%20Udaipur%2C%20Rajasthan%20313001&amp;z=14&amp;output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
         </div>
 
         <div class="hospitality-grid reveal">
@@ -428,20 +482,16 @@
             <p class="panel-deva deva">अहिंसा परमो धर्मः · शुद्ध सात्विक भोजन</p>
             <ul class="info-list">
               <li>
-                <strong>100% Pure Jain Vegetarian:</strong> Every meal throughout the celebrations is
-                prepared exclusively without onion, garlic, or root vegetables.
+                <strong>100% Pure Jain Vegetarian:</strong> Prepared exclusively without onion, garlic, or root vegetables.
               </li>
               <li>
-                <strong>Early Sunset (Chauvihar) Seating:</strong> A dedicated early dinner service begins
-                at <strong>5:30 PM</strong> daily to honor traditional sunset dining vows.
+                <strong>Early Sunset (Chauvihar) Seating:</strong> Dedicated early dinner service starts at <strong>5:30 PM</strong> daily.
               </li>
               <li>
-                <strong>Upvas &amp; Fasting Care:</strong> Warm filtered &amp; boiled water (<em>ukalelu pani</em>)
-                and fresh seasonal sattvic offerings are warmly arranged on request.
+                <strong>Upvas &amp; Fasting Care:</strong> Warm boiled water (<em>ukalelu pani</em>) and sattvic seasonal offerings arranged on request.
               </li>
               <li>
-                <strong>Eco-Conscious Celebrations:</strong> Minimal single-use plastics, natural floral
-                decor, and mindful zero-waste hospitality aligned with <em>Jivdaya</em>.
+                <strong>Jivdaya &amp; Mindful Decor:</strong> Natural floral garlands, minimal single-use plastic, and compassionate hospitality.
               </li>
             </ul>
           </div>
@@ -461,43 +511,24 @@
                 <strong>By Rail:</strong> <span id="travel-rail-note">Udaipur City Railway Station is approximately 20 minutes from the venue.</span>
               </li>
               <li>
-                <strong>Temple Etiquette:</strong> For Saturday morning’s <em>Snatra Pooja</em> at the
-                Derasar, modest traditional attire is warmly appreciated.
-              </li>
-              <li>
-                <strong>Dressing Palette:</strong> Embrace soft ivory, antique gold, kumkum crimson,
-                sage green, or gentle kesariya hues.
+                <strong>Temple Etiquette:</strong> Modest traditional attire is warmly appreciated during morning <em>Snatra Pooja</em> at the Derasar.
               </li>
             </ul>
-
-            <div class="swatch-row" aria-label="Suggested wedding color palette">
-              <div class="swatch"><span class="swatch-dot" style="background:#f5efe4;"></span>Ivory</div>
-              <div class="swatch"><span class="swatch-dot" style="background:#c49a45;"></span>Antique Gold</div>
-              <div class="swatch"><span class="swatch-dot" style="background:#781d2c;"></span>Kumkum</div>
-              <div class="swatch"><span class="swatch-dot" style="background:#c87a2a;"></span>Kesariya</div>
-              <div class="swatch"><span class="swatch-dot" style="background:#7d8d72;"></span>Sage</div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         RSVP & DIGITAL ASHIRWAD GUESTBOOK
+         SECTION 7: RSVP ("WILL YOU JOIN US?") & WHATSAPP FLOW
          ========================================================= -->
-    <section id="rsvp" class="section section-alt">
+    <section id="rsvp" class="section rsvp-section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Sneh-Nimantran · Response</p>
-          <h2 class="section-title">RSVP &amp; Digital Ashirwad</h2>
-          <div class="ornament-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.6 9.4 22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z" />
-            </svg>
-          </div>
+          <p class="eyebrow">Kindly Respond</p>
+          <h2 class="section-title">Will You Join Us?</h2>
           <p class="section-subtitle">
-            Kindly confirm your attendance by January 25, 2027, so our families may lovingly arrange
-            your stay and sattvic dining preferences.
+            Please confirm your presence by January 25, 2027, so our families may lovingly arrange your stay and sattvic meals.
           </p>
         </div>
 
@@ -543,10 +574,10 @@
                 <div class="form-group full" id="events-group">
                   <label>Ceremonies You Plan to Attend</label>
                   <div class="checkbox-grid">
-                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Vinayak & Mehendi" checked /> Day 1: Manglik &amp; Mehendi</label>
-                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Bhakti Sandhya" checked /> Day 1: Bhakti Sandhya</label>
-                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Snatra Pooja" checked /> Day 2: Snatra Pooja</label>
-                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Vivah Sanskar" checked /> Day 2: Vivah &amp; Dinner</label>
+                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Vinayak & Mehendi" checked /> Manglik &amp; Mehendi</label>
+                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Bhakti Sandhya" checked /> Bhakti Sandhya</label>
+                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Snatra Pooja" checked /> Snatra Pooja</label>
+                    <label class="choice-pill"><input type="checkbox" name="rsvpEvents" value="Vivah & Reception" checked /> Vivah &amp; Reception</label>
                   </div>
                 </div>
 
@@ -562,11 +593,11 @@
 
                 <div class="form-group full">
                   <label for="guest-blessing">Your Ashirwad / Blessing Message</label>
-                  <textarea id="guest-blessing" class="form-control" rows="3" placeholder="Share a heartfelt wish for Aarav &amp; Ananya..."></textarea>
+                  <textarea id="guest-blessing" class="form-control" rows="3" placeholder="Share a heartfelt blessing for Aarav &amp; Ananya..."></textarea>
                 </div>
 
                 <div class="form-group full" style="margin-top:0.35rem;">
-                  <button type="submit" class="btn btn-primary" style="width:100%;">Continue to WhatsApp RSVP</button>
+                  <button type="submit" class="btn btn-crimson-pill btn-full">Continue to WhatsApp RSVP</button>
                 </div>
               </div>
             </form>
@@ -574,7 +605,7 @@
             <div id="rsvp-confirmation" class="rsvp-confirmation" style="display:none;">
               <p class="deva" style="color:var(--gold); font-size:1.25rem; margin:0;">॥ जय जिनेन्द्र ॥</p>
               <h3>Dhanyavaad, <span id="conf-name">Guest</span></h3>
-              <p id="conf-message">Your RSVP summary is ready. Tap below to send it to our family on WhatsApp.</p>
+              <p id="conf-message">Your RSVP summary is ready to send to our family on WhatsApp.</p>
               <div class="ref-code" id="conf-ref">REF: AA-2027-XXXX</div>
 
               <div class="wa-preview-box">
@@ -597,8 +628,8 @@
                 </a>
                 <p class="wa-hint">Tapping above opens WhatsApp with your details pre-filled—please press <strong>Send</strong> to complete your RSVP.</p>
                 <div class="wa-secondary-row">
-                  <button id="copy-rsvp-btn" class="btn btn-outline btn-sm" type="button">Copy Message</button>
-                  <button id="rsvp-edit-btn" class="btn btn-outline btn-sm" type="button">Submit Another Response</button>
+                  <button id="copy-rsvp-btn" class="btn btn-outline-crimson btn-sm" type="button">Copy Message</button>
+                  <button id="rsvp-edit-btn" class="btn btn-outline-crimson btn-sm" type="button">Submit Another Response</button>
                 </div>
               </div>
             </div>
@@ -606,43 +637,50 @@
 
           <aside class="guestbook-panel reveal">
             <h3>Ashirwad Wall · शुभकामनाएँ</h3>
-            <p class="guestbook-sub">Heartfelt blessings from family &amp; well-wishers (saved locally in this browser).</p>
-            <div id="blessings-list" class="blessings-list">
-              <!-- Populated via JS -->
-            </div>
+            <p class="guestbook-sub">Heartfelt wishes &amp; blessings from loved ones (saved locally on this device).</p>
+            <div id="blessings-list" class="blessings-list"></div>
           </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
   <footer class="site-footer">
     <div class="container-narrow">
       <p class="footer-mantra deva">॥ जय जिनेन्द्र · णमो अरिहंताणं ॥</p>
       <p class="footer-parivar" data-bind="footerParivar">With Love &amp; Best Compliments — Doshi &amp; Kothari Parivar</p>
       <p class="footer-note">
         Your presence and sincere blessings are the greatest gift we could ever ask for.
-        Kindly refrain from boxed gifts; if you wish, a contribution toward <em>Jivdaya</em>
-        (compassion to living beings) is warmly appreciated.
+        Kindly refrain from boxed gifts; a gesture toward <em>Jivdaya</em> is warmly appreciated.
       </p>
-
       <div class="footer-actions">
-        <button id="print-invite-btn" class="btn btn-outline btn-sm" type="button">Print Keepsake Card</button>
-        <button id="reopen-gate-btn" class="btn btn-outline btn-sm" type="button">Replay Opening Seal</button>
-        <a href="#top" class="btn btn-outline btn-sm">Back to Top ↑</a>
+        <button id="print-invite-btn" class="btn btn-outline-crimson btn-sm" type="button">Print Keepsake</button>
+        <button id="reopen-book-btn" class="btn btn-outline-crimson btn-sm" type="button">Replay Book Cover</button>
+        <a href="#couple-hero" class="btn btn-outline-crimson btn-sm">Back to Top ↑</a>
       </div>
-
       <p class="footer-copy">
         <span data-bind="groomFirst">Aarav</span> &amp; <span data-bind="brideFirst">Ananya</span> · <span data-bind="dateRange">February 19 – 20, 2027</span>
       </p>
     </div>
   </footer>
 
+  <!-- Floating Circular Music Visualizer Button (Bottom-Right, like the reel!) -->
+  <button
+    id="audio-toggle-btn"
+    class="floating-audio-btn"
+    type="button"
+    aria-pressed="false"
+    aria-label="Toggle serene Jain temple music"
+    title="Toggle serene Jain temple music"
+  >
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="sr-only" id="audio-label">Music Off</span>
+  </button>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
