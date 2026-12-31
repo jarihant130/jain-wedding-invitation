@@ -2816,14 +2816,431 @@ body.lang-hi .nav-links {
   .rsvp-card { padding: 1.4rem 1.15rem; }
 }
 
+/* ============================================================
+   LUXURY STATIONERY & ANIMATION UPGRADE LAYER
+   ============================================================ */
+:root {
+  --font-script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 1. Toast moved cleanly below navbar (zero overlap on cards or mobile pill) */
+.toast {
+  top: calc(var(--nav-h) + 0.85rem);
+  bottom: auto;
+  transform: translateX(-50%) translateY(-16px);
+  background: rgba(104, 11, 38, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(235, 208, 140, 0.48);
+  padding: 0.56rem 1.2rem;
+  font-size: 0.75rem;
+  max-width: min(92vw, 440px);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(65, 8, 26, 0.24);
+}
+.toast.is-show { transform: translateX(-50%) translateY(0); }
+
+/* 2. YouTube fallback pill tucked gracefully beside circular audio button */
+.yt-fallback-pill {
+  right: 5.05rem;
+  bottom: 1.72rem;
+  padding: 0.36rem 0.82rem;
+  font-size: 0.65rem;
+  background: rgba(255, 250, 245, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(82, 10, 31, 0.14);
+}
+
+/* 3. Balanced section title sizing so English + Hindi headings feel airy */
+.section-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  text-wrap: balance;
+}
+
+/* 4. Calligraphy accent font on romantic ampersands & flourishes */
+.cover-amp,
+.arch-amp {
+  font-family: var(--font-script);
+  font-size: 1.38em;
+  font-weight: 400;
+  line-height: 0.85;
+  display: inline-block;
+  transform: translateY(0.06em);
+}
+
+/* 5. Subtle cotton-paper grain + faint rotating lotus mandala watermarks */
+.section-blush-soft {
+  position: relative;
+  overflow-x: clip;
+  background-image:
+    radial-gradient(rgba(189, 143, 62, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 12% 20%, rgba(235, 190, 206, 0.35), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(243, 215, 150, 0.22), transparent 48%);
+  background-size: 26px 26px, 100% 100%, 100% 100%;
+}
+
+#our-story,
+#family,
+#shagun-upi {
+  position: relative;
+  overflow-x: clip;
+}
+
+#our-story::before,
+#family::before,
+#shagun-upi::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1px dashed rgba(189, 143, 62, 0.22);
+  box-shadow:
+    inset 0 0 0 28px rgba(189, 143, 62, 0.025),
+    inset 0 0 0 29px rgba(189, 143, 62, 0.14),
+    inset 0 0 0 68px rgba(255, 245, 248, 0.01),
+    inset 0 0 0 69px rgba(189, 143, 62, 0.12);
+  pointer-events: none;
+  z-index: 0;
+  animation: spinSlow 90s linear infinite;
+}
+
+#our-story::before { top: -110px; right: -120px; }
+#family::before { bottom: -120px; left: -130px; animation-direction: reverse; }
+#shagun-upi::before { top: -90px; left: -140px; }
+
+#our-story > .container,
+#family > .container,
+#shagun-upi > .container-narrow {
+  position: relative;
+  z-index: 1;
+}
+
+/* 6. Self-drawing ornamental SVG lotus dividers */
+.ornament-divider {
+  width: min(360px, 84vw);
+  margin: -0.75rem auto;
+  color: var(--gold);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+.ornament-divider svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ornament-divider .draw-line {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 1.1s var(--ease-silk);
+}
+
+.ornament-divider .draw-petal {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  transition: stroke-dashoffset 0.9s var(--ease-silk) 0.25s;
+}
+
+.ornament-divider.is-visible .draw-line,
+.ornament-divider.is-visible .draw-petal {
+  stroke-dashoffset: 0;
+}
+
+/* 7. Our Journey: glowing horizontal timeline spine with diamond nodes */
+.story-timeline {
+  position: relative;
+  padding-top: 1.8rem;
+}
+
+.story-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.52rem;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(189, 143, 62, 0.2), #cfa24d 50%, rgba(189, 143, 62, 0.2));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease-silk);
+}
+
+.story-timeline.is-visible::before {
+  transform: scaleX(1);
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: -1.62rem;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(145deg, #f3d796, #cfa24d);
+  border: 2px solid #fff8f0;
+  box-shadow: 0 0 0 3px rgba(189, 143, 62, 0.25);
+  transform: translateX(-50%) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.story-card:hover::before {
+  transform: translateX(-50%) rotate(45deg) scale(1.25);
+}
+
+/* 8. Photo Gallery: alternating Polaroid museum-print frames */
+.gallery-tile {
+  padding: 0.55rem 0.55rem 2.35rem;
+  border-radius: 12px;
+  background: #fffdfb;
+  aspect-ratio: 4 / 4.7;
+  box-shadow: 0 14px 30px rgba(82, 10, 31, 0.12);
+}
+
+.gallery-tile:nth-child(odd) { transform: rotate(-1.35deg); }
+.gallery-tile:nth-child(even) { transform: rotate(1.1deg); }
+.gallery-tile:nth-child(3) { transform: rotate(-0.7deg); }
+
+.gallery-tile img {
+  border-radius: 7px;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-7px) rotate(0deg) scale(1.03);
+  z-index: 4;
+}
+
+.gallery-caption-bar {
+  background: transparent;
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.86rem;
+  padding: 0 0.55rem 0.52rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 9. Bal Manuhar: playful speech-bubble keepsake cards */
+.kid-quote-card {
+  border-radius: 26px 26px 26px 8px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fff0f5 100%);
+}
+
+.kid-quote-card::after {
+  content: '✦';
+  position: absolute;
+  top: 1.05rem;
+  right: 1.2rem;
+  color: rgba(207, 162, 77, 0.55);
+  font-size: 0.95rem;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.kid-quote-card:nth-child(2)::after { animation-delay: 0.9s; }
+.kid-quote-card:nth-child(3)::after { animation-delay: 1.7s; }
+
+/* 10. Active navbar highlight with sliding antique-gold underline */
+.nav-links a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--crimson));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-silk);
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-links a.is-active {
+  color: var(--crimson);
+}
+
+/* 11. Staggered silk card entrances */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.65s var(--ease-silk) calc(var(--stagger-i, 0) * 80ms),
+    transform 0.65s var(--ease-silk) calc(var(--stagger-i, 0) * 80ms);
+}
+
+.stagger-item.is-stagger-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gallery-tile.stagger-item.is-stagger-in:nth-child(odd) { transform: rotate(-1.35deg); }
+.gallery-tile.stagger-item.is-stagger-in:nth-child(even) { transform: rotate(1.1deg); }
+.gallery-tile.stagger-item.is-stagger-in:nth-child(3) { transform: rotate(-0.7deg); }
+.gallery-tile.stagger-item.is-stagger-in:hover { transform: translateY(-7px) rotate(0deg) scale(1.03); }
+
+/* 12. Book Opening Golden Light-Ray Bloom */
+.book-bloom {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 198, 0.92) 0%, rgba(235, 196, 118, 0.48) 38%, rgba(247, 178, 202, 0.16) 66%, transparent 78%);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 215;
+}
+
+.book-gate.is-opening .book-bloom {
+  animation: bookBloomBurst 0.95s var(--ease-silk) forwards;
+}
+
+/* 13. Metallic foil sheen on crimson pill buttons, Reception card & scroll rods */
+.btn-crimson-pill {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-crimson-pill::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 52%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 242, 204, 0.34) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: foilSheen 5.2s ease-in-out infinite;
+}
+
+.grand-reception-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.grand-reception-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(243, 215, 150, 0.14) 50%, transparent 80%);
+  transform: skewX(-16deg);
+  pointer-events: none;
+  animation: foilSheen 7.5s ease-in-out 1.4s infinite;
+}
+
+.scroll-rod {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-rod::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 252, 232, 0.65), transparent);
+  pointer-events: none;
+  animation: foilSheen 6.2s ease-in-out 0.8s infinite;
+}
+
+/* 14. Breathing aura on Pushp Varsha button & active audio button */
+#pushp-varsha-btn {
+  animation: softGlowPulse 3s ease-in-out infinite;
+}
+
+.floating-audio-btn.is-active {
+  animation: audioHalo 2.6s ease-in-out infinite;
+}
+
+/* 15. Touch / Click Gold Dust Sparkles */
+.sparkle-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 320;
+  background: radial-gradient(circle, #fff8dc 0%, #e5b856 58%, transparent 100%);
+  transform: translate(-50%, -50%) scale(0.9);
+  animation: sparkleFly 0.72s ease-out forwards;
+}
+
+@keyframes bookBloomBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+  35% { opacity: 0.95; transform: translate(-50%, -50%) scale(2.8); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(5.4); }
+}
+
+@keyframes foilSheen {
+  0%, 62% { left: -130%; }
+  100% { left: 165%; }
+}
+
+@keyframes audioHalo {
+  0%, 100% { box-shadow: 0 12px 28px rgba(82, 10, 31, 0.38), 0 0 0 4px rgba(189, 143, 62, 0.16); }
+  50% { box-shadow: 0 12px 28px rgba(82, 10, 31, 0.44), 0 0 0 12px rgba(189, 143, 62, 0.04); }
+}
+
+@keyframes softGlowPulse {
+  0%, 100% { box-shadow: 0 10px 24px rgba(132, 20, 54, 0.24), 0 0 0 0 rgba(207, 162, 77, 0.35); }
+  50% { box-shadow: 0 12px 28px rgba(132, 20, 54, 0.32), 0 0 0 9px rgba(207, 162, 77, 0); }
+}
+
+@keyframes sparkleFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 12px), var(--dy, -18px)) scale(0.15); }
+}
+
+@media (max-width: 900px) {
+  .story-timeline { padding-top: 0.4rem; }
+  .story-timeline::before { display: none; }
+  .story-card::before { display: none; }
+}
+
+@media (max-width: 720px) {
+  .yt-fallback-pill {
+    right: 4.85rem;
+    bottom: 1.78rem;
+    font-size: 0.61rem;
+    padding: 0.3rem 0.68rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .bokeh, .garland, .cover-mandala-ring, .book-sheen, .cover-tap-cta, .tap-star, .diya-flame, .crest-image, .arch-crest, .arch-photo-bg img, .scroll-indicator, .tassel-fringe i { animation: none !important; }
-  .ambient-canvas { display: none; }
+  .reveal, .stagger-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ornament-divider .draw-line, .ornament-divider .draw-petal { stroke-dashoffset: 0 !important; transition: none !important; }
+  .story-timeline::before { transform: scaleX(1) !important; transition: none !important; }
+  .bokeh, .garland, .cover-mandala-ring, .book-sheen, .cover-tap-cta, .tap-star, .diya-flame, .crest-image, .arch-crest, .arch-photo-bg img, .scroll-indicator, .tassel-fringe i, .btn-crimson-pill::after, .grand-reception-card::after, .scroll-rod::after, #pushp-varsha-btn, .floating-audio-btn.is-active, #our-story::before, #family::before, #shagun-upi::before, .kid-quote-card::after { animation: none !important; }
+  .ambient-canvas, .sparkle-dot { display: none !important; }
 }
 
 @media print {
-  .book-gate, .ambient-bg, .ambient-canvas, .corner-garlands, .site-nav, .floating-audio-btn, .cf-arrow, .cf-dots, .footer-actions, .toast { display: none !important; }
+  .book-gate, .ambient-bg, .ambient-canvas, .corner-garlands, .site-nav, .floating-audio-btn, .cf-arrow, .cf-dots, .footer-actions, .toast, .sparkle-dot, .ornament-divider { display: none !important; }
   .scroll-body { max-height: none !important; }
 }

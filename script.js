@@ -2092,6 +2092,9 @@
     enableFamilySection: true,
     enableBalManuhar: true,
     enableUpiShagun: true,
+    enableSparkleTrail: true,
+    enableParallaxMotion: true,
+    enableAmbientPetals: true,
     enableSharedBlessings: false,
     postWeddingMode: false
   };
@@ -2320,6 +2323,7 @@
     }
     showEl('#bal-manuhar', FEATURE_FLAGS.enableBalManuhar);
     showEl('#shagun-upi', FEATURE_FLAGS.enableUpiShagun);
+    if (ambientCanvas) ambientCanvas.style.display = FEATURE_FLAGS.enableAmbientPetals ? '' : 'none';
     if (!FEATURE_FLAGS.enableUpiShagun) showEl('#rsvp-upi-nudge', false);
 
     // Post-Wedding Thank You Mode toggles countdown <-> banner
@@ -2754,6 +2758,120 @@
     });
   }
 
+
+  /* -------------------------------------------------------------------------
+     LUXURY ANIMATION CHOREOGRAPHY
+     Staggered card entrances · Active nav underline · Scroll parallax ·
+     Touch/click gold dust shimmer (all toggleable via wedding.properties)
+     ------------------------------------------------------------------------- */
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-stagger-in');
+        staggerObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+  function applyStaggeredEntrances() {
+    const selectors = [
+      '#story-timeline .story-card',
+      '#photo-gallery-grid .gallery-tile',
+      '#family-grid .family-card',
+      '#kids-quotes-grid .kid-quote-card',
+      '#stay-weather-grid .stay-card',
+      '#help-desk-grid .coord-card',
+      '#faq-list .faq-item'
+    ];
+    selectors.forEach((sel) => {
+      $$(sel).forEach((el, idx) => {
+        el.style.setProperty('--stagger-i', String(Math.min(idx, 6)));
+        el.classList.add('stagger-item');
+        const rect = el.getBoundingClientRect();
+        if (prefersReduced || rect.top < window.innerHeight * 0.96) {
+          el.classList.add('is-stagger-in');
+        } else {
+          staggerObserver.observe(el);
+        }
+      });
+    });
+  }
+
+  // Active Navbar section highlight
+  const navSectionIds = ['save-the-date', 'blessings', 'events', 'hospitality', 'family', 'rsvp'];
+  function updateActiveNavLink() {
+    const sy = window.scrollY + 140;
+    let activeId = '';
+    navSectionIds.forEach((id) => {
+      const sec = document.getElementById(id);
+      if (sec && sec.style.display !== 'none' && sec.offsetTop <= sy) {
+        activeId = id;
+      }
+    });
+    $$('#nav-links a').forEach((a) => {
+      a.classList.toggle('is-active', Boolean(activeId) && a.getAttribute('href') === `#${activeId}`);
+    });
+  }
+
+  // Subtle GPU-composited scroll parallax on Hero Arch & corner garlands
+  let parallaxTicking = false;
+  const heroArchImg = $('.arch-photo-bg img');
+  const cornerGarlands = $('.corner-garlands');
+
+  function runParallaxFrame() {
+    parallaxTicking = false;
+    updateActiveNavLink();
+    if (!FEATURE_FLAGS.enableParallaxMotion || prefersReduced) {
+      if (heroArchImg) heroArchImg.style.transform = '';
+      if (cornerGarlands) cornerGarlands.style.transform = '';
+      return;
+    }
+    const sy = window.scrollY;
+    if (heroArchImg && sy < 900) {
+      heroArchImg.style.transform = `translate3d(0, ${(sy * 0.08).toFixed(1)}px, 0) scale(1.06)`;
+    }
+    if (cornerGarlands) {
+      cornerGarlands.style.transform = `translate3d(0, ${Math.min(24, sy * 0.03).toFixed(1)}px, 0)`;
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!parallaxTicking) {
+      parallaxTicking = true;
+      requestAnimationFrame(runParallaxFrame);
+    }
+  }, { passive: true });
+  updateActiveNavLink();
+
+  // Touch / Click Gold Dust Sparkle Shimmer
+  let lastSparkleAt = 0;
+  function spawnSparkleShimmer(x, y) {
+    if (!FEATURE_FLAGS.enableSparkleTrail || prefersReduced) return;
+    const now = Date.now();
+    if (now - lastSparkleAt < 65) return;
+    lastSparkleAt = now;
+    if (document.querySelectorAll('.sparkle-dot').length > 26) return;
+
+    for (let i = 0; i < 6; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'sparkle-dot';
+      const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+      const dist = 16 + Math.random() * 26;
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      dot.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      dot.style.setProperty('--dy', `${(Math.sin(angle) * dist - 8).toFixed(1)}px`);
+      document.body.appendChild(dot);
+      window.setTimeout(() => dot.remove(), 740);
+    }
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+      spawnSparkleShimmer(e.clientX, e.clientY);
+    }
+  }, { passive: true });
+
   renderAllExtraFeatures = () => {
     applyFeatureVisibility();
     renderGuestGreeting();
@@ -2769,6 +2887,8 @@
     renderQrKeepsake();
     renderPostWeddingBanner();
     renderUpiShagun();
+    applyStaggeredEntrances();
+    updateActiveNavLink();
     loadSharedBlessingsOnce();
   };
 
