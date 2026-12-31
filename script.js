@@ -971,7 +971,7 @@
   let youtubeVideoId = 'mHrVUBHBnLs';
   let customAudioUrl = '';
   let musicVolume = 0.7;
-  let interactiveSoundsEnabled = false;
+  let interactiveSoundsEnabled = true;
 
   let customAudioEl = null;
   let customAudioFailed = false;
@@ -988,8 +988,8 @@
 
   /* -------------------------------------------------------------------------
      Tactile UI Sound Effects Engine (Web Audio API — zero latency!)
-     Plays crisp, warm sounds on: Book Open, Button Clicks, Tassel Drag Ticks,
-     Date Scroll Reveal, Carousel Swipes, and RSVP Confirmation.
+     Independent of background music mute: always plays on button clicks,
+     book open, tassel drag ticks, scroll reveal, carousel swipe & RSVP submit.
      ------------------------------------------------------------------------- */
   let sfxCtx = null;
   let sfxNoiseBuf = null;
@@ -1010,7 +1010,7 @@
   }
 
   function sfxAllowed() {
-    return interactiveSoundsEnabled && !userManuallyMuted;
+    return interactiveSoundsEnabled;
   }
 
   // Soft golden chime click on buttons, nav links, tiles & controls
@@ -1333,16 +1333,14 @@
       try { ytPlayer.mute(); } catch (_) {}
       try { if (typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
     }
-    if (sfxCtx && sfxCtx.state === 'running') {
-      sfxCtx.suspend().catch(() => {});
-    }
-    showToast('Music muted');
+    showToast('Background music muted');
   }
 
   startAudioSafe = () => { if (!userManuallyMuted) startMusic(true); };
   audioBtn.addEventListener('click', () => {
+    playButtonClickSFX();
     if (audioOn) { userManuallyMuted = true; stopMusic(); }
-    else { userManuallyMuted = false; startMusic(false); playButtonClickSFX(); }
+    else { userManuallyMuted = false; startMusic(false); }
   });
 
   /* -------------------------------------------------------------------------

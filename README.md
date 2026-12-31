@@ -35,7 +35,7 @@ Open **`wedding.properties`** right on GitHub and click the pencil icon (Edit):
   1. Upload your `.mp3` file into the `assets/` folder on GitHub (e.g., `assets/navkar-mantra.mp3`).
   2. Set `backgroundMusicFile = assets/navkar-mantra.mp3` in `wedding.properties` and commit.
   3. If left blank (or if the file is missing), it automatically falls back to `youtubeFallbackId`.
-- **Interactive Sound Effects:** Disabled by default (`enableInteractiveSounds = false`) so only your background music plays; set to `true` if you ever want click/drag chimes.
+- **Interactive Sound Effects:** Enabled independently (`enableInteractiveSounds = true`) — button clicks, tassel drag ticks, scroll reveal, and card swipes always play even when background music is muted. Set to `false` only if you want them completely off.
 - **All 6 Ceremonies & Reception:** Edit `reception*` and `event1*`–`event6*` lines directly.
 
 > Note: `wedding.properties` loads automatically whenever the site is hosted on **Firebase Hosting**, **GitHub Pages**, or any HTTP server. Opening `standalone-invite.html` directly from your computer uses the built-in snapshot defaults.
