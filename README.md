@@ -5,7 +5,7 @@ A serene, luxury static wedding invitation website inspired by **Jain religious 
 ## Features
 
 - **Sacred Temple Door Welcome Gate:** Ornate carved jali doors with pulsing golden seam glow, counter-rotating mandala rings around a lotus crest, flickering brass diyas, drifting jasmine/rose petals & golden sparkles, and a radiant opening reveal.
-- **Auto-Starting Serene Temple Music:** Pure Web Audio API synthesis (no external MP3 files) combining a warm D–A–D tanpura drone, *Raag Bhupali* flute melody, courtyard echo, and soft brass temple bells—automatically starting when guests click **Open Invitation**, with a **Music On / Off** toggle and animated equalizer bars in the header.
+- **Energetic Festive Wedding Music ("Utsav — Santoor & Dholak"):** Built-in 116 BPM Web Audio API soundtrack in *D Major / Raag Khamaj* featuring punchy dholak bass & rim groove, sparkling ghungroo ankle bells, warm bassline, rhythmic chord stabs, and dual-string santoor lead hook—plus an optional `CUSTOM_AUDIO_URL` line in `script.js` if you ever want to drop in your own MP3 song.
 - **Navkar Mantra & Family Blessings:** Full sacred *Navkar Mantra* in Devanagari with transliteration, translation, and family invitation text.
 - **The Couple & Jain Guiding Values:** Custom watercolor portrait illustration, *Ratnatraya* (Right Faith, Knowledge, Conduct), and *Parasparopagraho Jivanam*.
 - **Interactive Ashtamangala Gallery:** All eight auspicious Jain symbols (*Swastika*, *Shrivatsa*, *Nandyavarta*, *Vardhamanaka*, *Bhadrasana*, *Kalasha*, *Minayugala*, *Darpana*) rendered in antique gold line-art SVG with click-to-read blessings.

@@ -913,150 +913,333 @@
   });
 
   /* -------------------------------------------------------------------------
-     Serene Jain Devotional Instrumental Music (Web Audio API)
-     Tanpura Drone (D3–A3–D4) + Raag Bhupali Flute Melody + Temple Bells
+     Unique Energetic Indian Wedding Soundtrack ("Utsav — Festive Santoor & Dholak")
+     116 BPM · D Major / Raag Khamaj · Dholak, Ghungroo, Bass, Chords & Santoor
+     Optional: set CUSTOM_AUDIO_URL to an MP3 path (e.g. 'assets/song.mp3') to override.
      ------------------------------------------------------------------------- */
+  const CUSTOM_AUDIO_URL = '';
+
+  let customAudioEl = null;
   let audioCtx = null;
   let masterGain = null;
-  let delayNode = null;
-  let delayFeedback = null;
-  let droneNodes = [];
-  let melodyTimer = null;
-  let bellTimer = null;
-  let melodyStep = 0;
+  let compressor = null;
+  let fxSend = null;
+  let noiseBuffer = null;
+  let seqTimer = null;
+  let stepIndex = 0;
   let audioOn = false;
   let userManuallyMuted = false;
+
   const audioBtn = $('#audio-toggle-btn');
   const audioLabel = $('#audio-label');
+  audioBtn.setAttribute('title', 'Toggle festive wedding music (Utsav Groove)');
 
-  const MELODY_SEQ = [
-    { f: 293.66, d: 2.2 }, { f: 329.63, d: 1.6 }, { f: 369.99, d: 2.4 },
-    { f: 440.00, d: 2.8 }, { f: 493.88, d: 1.8 }, { f: 587.33, d: 3.0 },
-    { f: 493.88, d: 1.8 }, { f: 440.00, d: 2.2 }, { f: 369.99, d: 2.4 },
-    { f: 329.63, d: 1.6 }, { f: 293.66, d: 3.4 }, { f: 0, d: 1.8 }
+  // 116 BPM 16th-note duration (ms) with subtle joyful Indian swing feel
+  const BPM = 116;
+  const SIXTEENTH_SEC = 60 / BPM / 4;
+
+  // Note frequencies (D Major / Raag Khamaj celebratory palette)
+  const N = {
+    D2: 73.42, E2: 82.41, Fs2: 92.50, G2: 98.00, A2: 110.00, B2: 123.47,
+    D3: 146.83, E3: 164.81, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94, Cs4: 277.18,
+    D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, Cs5: 554.37,
+    D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00
+  };
+
+  // 4-bar celebratory chord progression: Dadd9 -> Gmaj7 -> A7sus4 -> D (1 bar each, 16 steps/bar)
+  const CHORDS = [
+    [N.D3, N.Fs3, N.A3, N.E4], // Dadd9
+    [N.G3, N.B3, N.D4, N.Fs4], // Gmaj7
+    [N.A3, N.D4, N.E4, N.G4],  // A7sus4
+    [N.D3, N.Fs3, N.A3, N.D4]  // D
   ];
 
+  // Infectious 16-step dholak groove patterns (velocity 0 = rest)
+  const DHOLAK_BASS = [1.0, 0, 0, 0.55, 0, 0, 0.85, 0, 0.95, 0, 0.65, 0, 0, 0.5, 0.8, 0];
+  const DHOLAK_TREB = [0, 0, 0.6, 0, 0.95, 0, 0.45, 0.75, 0, 0.55, 0, 0.85, 0.9, 0, 0.5, 0.65];
+  const GHUNGROO    = [0.7, 0.3, 0.55, 0.35, 0.75, 0.3, 0.6, 0.4, 0.7, 0.35, 0.55, 0.4, 0.8, 0.35, 0.65, 0.45];
+
+  // Energetic bassline per bar (16 steps)
+  const BASS_BARS = [
+    [N.D2, 0, 0, N.A2, 0, 0, N.D2, 0, N.D2, 0, N.Fs2, 0, N.A2, 0, N.G2, 0],
+    [N.G2, 0, 0, N.D3, 0, 0, N.G2, 0, N.G2, 0, N.B2, 0, N.D3, 0, N.A2, 0],
+    [N.A2, 0, 0, N.E2, 0, 0, N.A2, 0, N.A2, 0, N.Cs4 / 2, 0, N.E2, 0, N.Fs2, 0],
+    [N.D2, 0, 0, N.A2, 0, 0, N.D2, 0, N.Fs2, 0, N.A2, 0, N.D3, 0, N.A2, 0]
+  ];
+
+  // Sparkling Santoor Lead Hook (8 bars: uplifting Section A + soaring Section B!)
+  const LEAD_BARS = [
+    // Bar 0 — D: bouncy joyous hook
+    [N.D5, 0, N.Fs5, 0, N.A5, N.G5, N.Fs5, 0, N.E5, 0, N.Fs5, 0, N.D5, 0, N.A4, 0],
+    // Bar 1 — G: rising celebration
+    [N.G4, 0, N.B4, 0, N.D5, 0, N.Fs5, 0, N.G5, N.Fs5, N.E5, 0, N.D5, 0, N.B4, 0],
+    // Bar 2 — A: anticipation lift
+    [N.A4, 0, N.Cs5, 0, N.E5, 0, N.G5, 0, N.Fs5, 0, N.E5, N.D5, N.Cs5, 0, N.E5, 0],
+    // Bar 3 — D: joyful resolution + murki sparkle
+    [N.D5, 0, N.Fs5, N.E5, N.D5, 0, N.A4, 0, N.D5, N.E5, N.Fs5, 0, N.D5, 0, 0, 0],
+    // Bar 4 — D (B section: higher ecstatic sangeet energy!)
+    [N.A5, 0, N.A5, N.G5, N.Fs5, 0, N.D5, 0, N.E5, N.Fs5, N.G5, 0, N.Fs5, 0, N.E5, 0],
+    // Bar 5 — G (Khamaj festive sweet flat-7th C5 flourish!)
+    [N.B4, 0, N.D5, 0, N.G5, 0, N.Fs5, N.E5, N.D5, 0, N.C5, 0, N.B4, 0, N.D5, 0],
+    // Bar 6 — A (building climax run)
+    [N.E5, 0, N.Fs5, 0, N.G5, 0, N.A5, 0, N.G5, N.Fs5, N.E5, 0, N.Fs5, 0, N.E5, 0],
+    // Bar 7 — D (grand joyful hook landing)
+    [N.D5, N.Fs5, N.A5, 0, N.A5, 0, N.G5, N.Fs5, N.E5, 0, N.D5, 0, N.D5, 0, N.A4, N.B4]
+  ];
+
+  function createNoiseBuffer(ctx) {
+    const len = ctx.sampleRate * 0.5;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
   function ensureAudioGraph() {
+    if (CUSTOM_AUDIO_URL) {
+      if (!customAudioEl) {
+        customAudioEl = new Audio(CUSTOM_AUDIO_URL);
+        customAudioEl.loop = true;
+        customAudioEl.volume = 0.65;
+      }
+      return true;
+    }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     if (!audioCtx) {
       audioCtx = new AC();
+
+      compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+      compressor.knee.setValueAtTime(14, audioCtx.currentTime);
+      compressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+      compressor.attack.setValueAtTime(0.004, audioCtx.currentTime);
+      compressor.release.setValueAtTime(0.14, audioCtx.currentTime);
+
       masterGain = audioCtx.createGain();
       masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+      compressor.connect(masterGain);
       masterGain.connect(audioCtx.destination);
 
-      delayNode = audioCtx.createDelay(1.0);
-      delayNode.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
-      delayFeedback = audioCtx.createGain();
-      delayFeedback.gain.setValueAtTime(0.32, audioCtx.currentTime);
-      const echoFilter = audioCtx.createBiquadFilter();
-      echoFilter.type = 'lowpass';
-      echoFilter.frequency.setValueAtTime(1600, audioCtx.currentTime);
+      // Rhythmic dotted-8th stereo-style echo for sparkling santoor
+      fxSend = audioCtx.createDelay(1.0);
+      fxSend.delayTime.setValueAtTime(SIXTEENTH_SEC * 3, audioCtx.currentTime);
+      const fb = audioCtx.createGain();
+      fb.gain.setValueAtTime(0.28, audioCtx.currentTime);
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(2800, audioCtx.currentTime);
 
-      delayNode.connect(echoFilter);
-      echoFilter.connect(delayFeedback);
-      delayFeedback.connect(delayNode);
-      delayNode.connect(masterGain);
+      fxSend.connect(lp);
+      lp.connect(fb);
+      fb.connect(fxSend);
+      lp.connect(compressor);
+
+      noiseBuffer = createNoiseBuffer(audioCtx);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return true;
   }
 
-  function startDrone() {
-    if (!audioCtx || droneNodes.length) return;
-    const now = audioCtx.currentTime;
-    const lpf = audioCtx.createBiquadFilter();
-    lpf.type = 'lowpass';
-    lpf.frequency.setValueAtTime(420, now);
-    lpf.connect(masterGain);
-
-    const lfo = audioCtx.createOscillator();
-    const lfoGain = audioCtx.createGain();
-    lfo.frequency.setValueAtTime(0.14, now);
-    lfoGain.gain.setValueAtTime(120, now);
-    lfo.connect(lfoGain);
-    lfoGain.connect(lpf.frequency);
-    lfo.start(now);
-    droneNodes.push(lfo);
-
-    [{ freq: 146.83, type: 'triangle', gain: 0.14 }, { freq: 220.00, type: 'sine', gain: 0.085 }, { freq: 293.66, type: 'sine', gain: 0.055 }].forEach((t) => {
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = t.type;
-      osc.frequency.setValueAtTime(t.freq, now);
-      g.gain.setValueAtTime(t.gain, now);
-      osc.connect(g);
-      g.connect(lpf);
-      osc.start(now);
-      droneNodes.push(osc);
-    });
-  }
-
-  function stopDrone() {
-    droneNodes.forEach((n) => { try { n.stop(); } catch (_) {} });
-    droneNodes = [];
-  }
-
-  function playBansuriNote(freq, dur) {
-    if (!audioCtx || !audioOn || freq <= 0) return;
-    const now = audioCtx.currentTime;
+  // Punchy warm Dholak bass (Dha / Ge)
+  function playDholakBass(time, vel) {
     const osc = audioCtx.createOscillator();
-    const over = audioCtx.createOscillator();
-    const overGain = audioCtx.createGain();
     const g = audioCtx.createGain();
-    const filter = audioCtx.createBiquadFilter();
-
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq * 0.992, now);
-    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
-    over.type = 'triangle';
-    over.frequency.setValueAtTime(freq * 2, now);
-    overGain.gain.setValueAtTime(0.018, now);
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1450, now);
+    osc.frequency.setValueAtTime(138, time);
+    osc.frequency.exponentialRampToValueAtTime(62, time + 0.085);
+    osc.frequency.exponentialRampToValueAtTime(52, time + 0.22);
 
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.16, now + 0.28);
-    g.gain.exponentialRampToValueAtTime(0.11, now + dur * 0.65);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.45);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.55 * vel, time + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.26);
 
-    osc.connect(filter);
-    over.connect(overGain);
-    overGain.connect(filter);
-    filter.connect(g);
-    g.connect(masterGain);
-    g.connect(delayNode);
-    osc.start(now);
-    over.start(now);
-    osc.stop(now + dur + 0.55);
-    over.stop(now + dur + 0.55);
+    osc.connect(g);
+    g.connect(compressor);
+    osc.start(time);
+    osc.stop(time + 0.28);
   }
 
-  function playSoftBell() {
-    if (!audioCtx || !audioOn) return;
-    const now = audioCtx.currentTime;
-    [293.66, 587.33, 880.00, 1174.66].forEach((freq, i) => {
+  // Woody rhythmic Dholak treble / tabla rim (Na / Tin)
+  function playDholakTreble(time, vel) {
+    const osc = audioCtx.createOscillator();
+    const og = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(440, time);
+    osc.frequency.exponentialRampToValueAtTime(295, time + 0.06);
+    og.gain.setValueAtTime(0.0001, time);
+    og.gain.exponentialRampToValueAtTime(0.2 * vel, time + 0.004);
+    og.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+    osc.connect(og);
+    og.connect(compressor);
+    osc.start(time);
+    osc.stop(time + 0.12);
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2400, time);
+    bp.Q.setValueAtTime(2.6, time);
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.0001, time);
+    ng.gain.exponentialRampToValueAtTime(0.18 * vel, time + 0.002);
+    ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+    src.connect(bp);
+    bp.connect(ng);
+    ng.connect(compressor);
+    src.start(time);
+    src.stop(time + 0.07);
+  }
+
+  // Sparkling ankle bells / ghungroo shaker
+  function playGhungroo(time, vel) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(6800, time);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.065 * vel, time + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(compressor);
+    src.start(time);
+    src.stop(time + 0.06);
+  }
+
+  // Warm punchy acoustic bass pluck
+  function playBass(time, freq) {
+    const osc = audioCtx.createOscillator();
+    const lp = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, time);
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(480, time);
+    lp.frequency.exponentialRampToValueAtTime(160, time + 0.24);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.24, time + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+    osc.connect(lp);
+    lp.connect(g);
+    g.connect(compressor);
+    osc.start(time);
+    osc.stop(time + 0.3);
+  }
+
+  // Uplifting rhythmic harmonium / keyboard chord stab
+  function playChordStab(time, freqs, dur) {
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(1850, time);
+    lp.frequency.exponentialRampToValueAtTime(900, time + dur);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.075, time + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    lp.connect(g);
+    g.connect(compressor);
+    g.connect(fxSend);
+
+    freqs.forEach((f) => {
       const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.095 / (i + 1), now + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2 - i * 0.45);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      gain.connect(delayNode);
-      osc.start(now);
-      osc.stop(now + 4.4);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, time);
+      osc.connect(lp);
+      osc.start(time);
+      osc.stop(time + dur + 0.05);
     });
   }
 
-  function scheduleMelody() {
-    if (!audioOn) return;
-    const note = MELODY_SEQ[melodyStep % MELODY_SEQ.length];
-    melodyStep += 1;
-    playBansuriNote(note.f, note.d);
-    melodyTimer = window.setTimeout(scheduleMelody, note.d * 1000);
+  // Sparkling plucked Santoor melody (double-string sympathetic shimmer!)
+  function playSantoor(time, freq) {
+    const detunes = [-4, 4]; // authentic dual-course hammered santoor richness
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(4800, time);
+    filter.frequency.exponentialRampToValueAtTime(1250, time + 0.42);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.16, time + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.045, time + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.52);
+
+    filter.connect(g);
+    g.connect(compressor);
+    g.connect(fxSend);
+
+    detunes.forEach((cents) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      osc.detune.setValueAtTime(cents, time);
+      osc.connect(filter);
+      osc.start(time);
+      osc.stop(time + 0.55);
+    });
+
+    // Subtle crisp metallic hammer harmonic
+    const over = audioCtx.createOscillator();
+    const og = audioCtx.createGain();
+    over.type = 'sine';
+    over.frequency.setValueAtTime(freq * 2, time);
+    og.gain.setValueAtTime(0.0001, time);
+    og.gain.exponentialRampToValueAtTime(0.055, time + 0.003);
+    og.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+    over.connect(og);
+    og.connect(filter);
+    over.start(time);
+    over.stop(time + 0.16);
+  }
+
+  // Celebratory rising flourish when the 3D book opens
+  function playOpeningFanfare() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [N.D4, N.Fs4, N.A4, N.D5, N.Fs5, N.A5].forEach((f, i) => {
+      playSantoor(now + i * 0.055, f);
+    });
+  }
+
+  function runSequencerStep() {
+    if (!audioOn || !audioCtx) return;
+    const now = audioCtx.currentTime + 0.01;
+    const bar = Math.floor(stepIndex / 16) % 8;
+    const chordBar = bar % 4;
+    const s = stepIndex % 16;
+
+    // Subtle infectious festive swing on odd 16th notes
+    const swingOffset = s % 2 === 1 ? 0.016 : 0;
+    const t = now + swingOffset;
+
+    if (DHOLAK_BASS[s]) playDholakBass(t, DHOLAK_BASS[s]);
+    if (DHOLAK_TREB[s]) playDholakTreble(t, DHOLAK_TREB[s]);
+    if (GHUNGROO[s]) playGhungroo(t, GHUNGROO[s]);
+
+    const bassNote = BASS_BARS[chordBar][s];
+    if (bassNote) playBass(t, bassNote);
+
+    // Off-beat joyful chord stabs on beats 1, 2&, 4
+    if (s === 0 || s === 6 || s === 12) {
+      playChordStab(t, CHORDS[chordBar], s === 0 ? 0.36 : 0.24);
+    }
+
+    const leadNote = LEAD_BARS[bar][s];
+    if (leadNote) playSantoor(t, leadNote);
+
+    // Bright celebratory chime accent at start of each 4-bar phrase
+    if (bar % 4 === 0 && s === 0) {
+      playSantoor(t, N.D5);
+      playSantoor(t + 0.02, N.A5);
+    }
+
+    stepIndex += 1;
+    seqTimer = window.setTimeout(runSequencerStep, SIXTEENTH_SEC * 1000);
   }
 
   function updateAudioUI() {
@@ -1069,32 +1252,41 @@
     if (!ensureAudioGraph() || audioOn) return;
     audioOn = true;
     updateAudioUI();
+
+    if (CUSTOM_AUDIO_URL && customAudioEl) {
+      customAudioEl.play().catch(() => {});
+      if (!silent) showToast('Wedding music playing');
+      return;
+    }
+
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.exponentialRampToValueAtTime(0.32, now + 0.85);
-    startDrone();
-    playSoftBell();
-    scheduleMelody();
-    bellTimer = window.setInterval(playSoftBell, 11000);
-    if (!silent) showToast('Serene Jain temple music playing');
+    masterGain.gain.exponentialRampToValueAtTime(0.46, now + 0.35);
+
+    stepIndex = 0;
+    playOpeningFanfare();
+    seqTimer = window.setTimeout(runSequencerStep, 280);
+    if (!silent) showToast('Utsav — Festive Santoor & Dholak playing');
   }
 
   function stopMusic() {
     audioOn = false;
     updateAudioUI();
-    window.clearTimeout(melodyTimer);
-    window.clearInterval(bellTimer);
-    melodyTimer = null;
-    bellTimer = null;
+    if (CUSTOM_AUDIO_URL && customAudioEl) {
+      customAudioEl.pause();
+      showToast('Wedding music muted');
+      return;
+    }
+    window.clearTimeout(seqTimer);
+    seqTimer = null;
     if (audioCtx && masterGain) {
       const now = audioCtx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      window.setTimeout(() => { if (!audioOn) stopDrone(); }, 500);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
     }
-    showToast('Temple music muted');
+    showToast('Wedding music muted');
   }
 
   startAudioSafe = () => { if (!userManuallyMuted) startMusic(true); };
