@@ -17,21 +17,28 @@ A serene, luxury static wedding invitation website inspired by **Jain religious 
 
 - `index.html` — Main web page
 - `styles.css` — Responsive design system, animations, and print stylesheet
-- `script.js` — Fixed invitation config, `HOST_WHATSAPP_NUMBER`, animations, audio engine, dynamic Travel/Maps sync, Google Calendar URLs, and WhatsApp RSVP logic
-- `assets/` — Custom generated temple archway, lotus crest, couple watercolor, and mandap venue artwork
-- `standalone-invite.html` — Single self-contained HTML file with CSS, JS, and images inlined as base64
+- `wedding.properties` — **Master properties file** (edit couple names, parents, dates, venue, WhatsApp number, music file, SFX toggle, reception, all 6 ceremonies, and starter blessings — auto-reflects on the hosted site!)
+- `script.js` — Reads `wedding.properties` automatically, drives animations, audio/SFX engine, dynamic Travel/Maps sync, Google Calendar URLs, and WhatsApp RSVP logic
+- `assets/` — Custom generated images (and where you upload your `.mp3` wedding track!)
+- `standalone-invite.html` — Single self-contained offline snapshot with CSS, JS, and images inlined as base64
 - `firebase.json`, `.firebaserc` — Firebase Hosting configuration and project ID placeholder
 - `.github/workflows/` — GitHub Actions workflows for automatic live deploys on `main` and PR preview URLs
 
-## How to Change Host WhatsApp Number or Venue Address
+## How to Edit Everything (No Coding Needed!)
 
-Open `script.js` near the top:
+Open **`wedding.properties`** right on GitHub and click the pencil icon (Edit):
 
-```js
-const HOST_WHATSAPP_NUMBER = '919685790871';
-```
+- **Host WhatsApp Number:** `hostWhatsAppNumber = 919685790871` (digits only with country code)
+- **Couple, Parents, Dates & Scroll:** `groomFirst`, `brideFirst`, `dateRange`, `muhuratDayName`, `muhuratDayNumber`, `muhuratMonth`, `muhuratYear`, `muhuratTimeLabel`, `muhuratISO`, `rsvpDeadline`
+- **Venue & Auto-Synced Travel/Maps:** Changing `venueName` or `venueAddress` automatically updates the Scroll venue, Reception venue, **Google Maps embed & Directions links**, **Copy Address**, **Google Calendar locations**, and **Travel & Attire Notes (By Air / By Rail)**.
+- **Upload Your Own Wedding Music MP3:**
+  1. Upload your `.mp3` file into the `assets/` folder on GitHub (e.g., `assets/navkar-mantra.mp3`).
+  2. Set `backgroundMusicFile = assets/navkar-mantra.mp3` in `wedding.properties` and commit.
+  3. If left blank (or if the file is missing), it automatically falls back to `youtubeFallbackId`.
+- **Interactive Sound Effects:** Set `enableInteractiveSounds = true` or `false`.
+- **All 6 Ceremonies & Reception:** Edit `reception*` and `event1*`–`event6*` lines directly.
 
-Changing `venueName` or `venueAddress` inside `INVITATION_CONFIG` right below it automatically updates the Hero location line, **Google Maps embed & Directions links**, **Copy Address**, **Google Calendar locations**, and the **Travel & Attire Notes (By Air / By Rail)** section. Leave `airportNote` and `railNote` blank (`''`) for automatic city detection, or enter custom text to override them.
+> Note: `wedding.properties` loads automatically whenever the site is hosted on **Firebase Hosting**, **GitHub Pages**, or any HTTP server. Opening `standalone-invite.html` directly from your computer uses the built-in snapshot defaults.
 
 ## Auto-Deploy to Firebase Hosting (Free Spark Plan)
 

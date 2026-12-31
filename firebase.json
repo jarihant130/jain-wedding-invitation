@@ -13,7 +13,7 @@
     "cleanUrls": true,
     "headers": [
       {
-        "source": "**/*.@(html|css|js)",
+        "source": "**/*.@(html|css|js|properties)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -22,11 +22,11 @@
         ]
       },
       {
-        "source": "assets/**/*.@(jpg|jpeg|png|webp|svg)",
+        "source": "assets/**/*.@(jpg|jpeg|png|webp|svg|mp3|m4a|ogg|wav)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=604800"
+            "value": "public, max-age=86400"
           }
         ]
       }

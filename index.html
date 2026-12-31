@@ -227,11 +227,11 @@
               <div class="scroll-inner-border">
                 <img src="assets/lotus-crest.jpg" alt="" class="scroll-lotus" aria-hidden="true" />
                 <p class="scroll-mantra deva">॥ शुभ विवाह मुहूर्त ॥</p>
-                <p class="scroll-weekday">Saturday</p>
-                <div class="scroll-day-num">20</div>
-                <p class="scroll-month"><em>February</em> <span>2027</span></p>
+                <p class="scroll-weekday" data-bind="muhuratDayName">Saturday</p>
+                <div class="scroll-day-num" data-bind="muhuratDayNumber">20</div>
+                <p class="scroll-month"><em data-bind="muhuratMonth">February</em> <span data-bind="muhuratYear">2027</span></p>
                 <div class="scroll-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-                <p class="scroll-detail">Pheras &amp; Shubh Muhurat at <strong>4:30 PM</strong></p>
+                <p class="scroll-detail">Pheras &amp; Shubh Muhurat at <strong data-bind="muhuratTimeLabel">4:30 PM</strong></p>
                 <p class="scroll-venue" data-bind="venueCity">Shree Padmavati Marble Haveli · Udaipur, Rajasthan</p>
                 <p class="scroll-dates-note" data-bind="dateRange">February 19 – 20, 2027</p>
               </div>
@@ -382,19 +382,19 @@
                 <path d="M14 20.2c3-.7 6.2-2.6 8-6 .6-1.1.8-2.2.8-3.4-2.8.8-5.2 2.9-6.6 5.5" />
               </svg>
             </div>
-            <p class="reception-eyebrow">Swamivatsalya &amp; Ashirwad Samaroh</p>
-            <h3 class="reception-title">Grand Reception</h3>
-            <p class="reception-deva deva">स्वामीवात्सल्य एवं आशीर्वाद समारोह</p>
-            <p class="reception-meta">
+            <p class="reception-eyebrow" data-bind="receptionEyebrow">Swamivatsalya &amp; Ashirwad Samaroh</p>
+            <h3 class="reception-title" data-bind="receptionTitle">Grand Reception</h3>
+            <p class="reception-deva deva" data-bind="receptionDeva">स्वामीवात्सल्य एवं आशीर्वाद समारोह</p>
+            <p class="reception-meta" data-bind="receptionMeta">
               Saturday, February 20, 2027 &nbsp;·&nbsp; Early Chauvihar 5:30 PM &nbsp;·&nbsp; Reception 7:30 PM onwards
             </p>
             <p class="reception-venue" data-bind="receptionVenue">Grand Courtyard Banquets · Shree Padmavati Marble Haveli</p>
-            <p class="reception-desc">
+            <p class="reception-desc" data-bind="receptionDesc">
               A joyful 100% pure Jain sattvic feast celebrating together with family and friends (zero onion, garlic, or root vegetables).
             </p>
             <div class="reception-dress-chip">
               <span class="swatch-dot" style="background:#f3e5cc;"></span>
-              <span>DRESS CODE: Formal Ethnic &amp; Festive Heritage</span>
+              <span data-bind="receptionAttireLabel">DRESS CODE: Formal Ethnic &amp; Festive Heritage</span>
             </div>
             <div class="reception-actions">
               <a
@@ -485,7 +485,7 @@
                 <strong>100% Pure Jain Vegetarian:</strong> Prepared exclusively without onion, garlic, or root vegetables.
               </li>
               <li>
-                <strong>Early Sunset (Chauvihar) Seating:</strong> Dedicated early dinner service starts at <strong>5:30 PM</strong> daily.
+                <strong>Early Sunset (Chauvihar) Seating:</strong> Dedicated early dinner service starts at <strong data-bind="chauviharTime">5:30 PM</strong> daily.
               </li>
               <li>
                 <strong>Upvas &amp; Fasting Care:</strong> Warm boiled water (<em>ukalelu pani</em>) and sattvic seasonal offerings arranged on request.
@@ -528,7 +528,7 @@
           <p class="eyebrow">Kindly Respond</p>
           <h2 class="section-title">Will You Join Us?</h2>
           <p class="section-subtitle">
-            Please confirm your presence by January 25, 2027, so our families may lovingly arrange your stay and sattvic meals.
+            Please confirm your presence by <span data-bind="rsvpDeadline">January 25, 2027</span>, so our families may lovingly arrange your stay and sattvic meals.
           </p>
         </div>
 
@@ -692,6 +692,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -7,14 +7,15 @@
 (function () {
   'use strict';
 
-  // Replace with the host's WhatsApp number (country code + number, digits only recommended)
+  // Default host WhatsApp number (auto-overridden by wedding.properties)
   const HOST_WHATSAPP_NUMBER = '919685790871';
+  let hostWhatsAppNumber = HOST_WHATSAPP_NUMBER;
   const STORAGE_KEY_BLESSINGS = 'jain_wedding_blessings_v1';
 
-  // Fixed invitation details (guests cannot edit these)
-  // Changing venueName or venueAddress automatically updates Hero, Scroll, Reception,
+  // Default invitation details (guests cannot edit these; edit wedding.properties to update!)
+  // Changing venueName or venueAddress automatically updates Scroll, Reception,
   // Google Maps links & embed, Copy Address, Google Calendar locations, and Travel notes.
-  const INVITATION_CONFIG = Object.freeze({
+  const INVITATION_CONFIG = {
     groomFirst: 'Aarav',
     groomFull: 'Aarav Doshi',
     brideFirst: 'Ananya',
@@ -24,6 +25,14 @@
     grandparents: 'With the eternal blessings of Late Shri Chandrakantbhai & Smt. Shantaben Doshi',
     dateRange: 'February 19 – 20, 2027',
     muhuratDateLabel: 'Saturday, 20 February 2027',
+    muhuratDayName: 'Saturday',
+    muhuratDayNumber: '20',
+    muhuratMonth: 'February',
+    muhuratYear: '2027',
+    muhuratTimeLabel: '4:30 PM',
+    rsvpDeadline: 'January 25, 2027',
+    rsvpRefYear: '2027',
+    chauviharTime: '5:30 PM',
     venueName: 'Shree Padmavati Marble Haveli',
     venueAddress: 'Fateh Sagar Lake Road, Udaipur, Rajasthan 313001',
     // Leave blank ('') to auto-generate By Air / By Rail notes from venueAddress
@@ -31,7 +40,7 @@
     railNote: '',
     muhuratISO: '2027-02-20T16:30',
     footerParivar: 'With Love & Best Compliments — Doshi & Kothari Parivar'
-  });
+  };
 
   const DEFAULT_BLESSINGS = [
     {
@@ -287,14 +296,16 @@
 
   const RECEPTION_EVENT = {
     id: 'swamivatsalya',
-    dateLabel: 'Saturday, Feb 20, 2027',
-    time: '5:30 PM Early Chauvihar · 7:30 PM Reception',
+    eyebrow: 'Swamivatsalya & Ashirwad Samaroh',
+    deva: 'स्वामीवात्सल्य एवं आशीर्वाद समारोह',
+    dateLabel: 'Saturday, February 20, 2027',
+    time: 'Early Chauvihar 5:30 PM · Reception 7:30 PM onwards',
     startISO: '20270220T193000',
     endISO: '20270220T220000',
-    title: 'Swamivatsalya & Grand Reception',
+    title: 'Grand Reception',
     venue: 'Grand Courtyard Banquets',
     attire: 'Formal Ethnic & Festive Heritage',
-    desc: 'A 100% pure Jain sattvic feast celebrating together with family and friends (zero onion, garlic, or root vegetables).'
+    desc: 'A joyful 100% pure Jain sattvic feast celebrating together with family and friends (zero onion, garlic, or root vegetables).'
   };
 
   // State
@@ -437,13 +448,33 @@
       dateCity: city ? `${shortDate} · ${city}` : shortDate,
       venueCity: cityState ? `${config.venueName} · ${cityState}` : config.venueName,
       venueFullLine: fullVenueLine,
-      receptionVenue: `${RECEPTION_EVENT.venue} · ${config.venueName}`
+      receptionEyebrow: RECEPTION_EVENT.eyebrow,
+      receptionTitle: RECEPTION_EVENT.title,
+      receptionDeva: RECEPTION_EVENT.deva,
+      receptionMeta: `${RECEPTION_EVENT.dateLabel}  ·  ${RECEPTION_EVENT.time}`,
+      receptionVenue: `${RECEPTION_EVENT.venue} · ${config.venueName}`,
+      receptionDesc: RECEPTION_EVENT.desc,
+      receptionAttireLabel: `DRESS CODE: ${RECEPTION_EVENT.attire}`
     };
 
     $$('[data-bind]').forEach((el) => {
       const key = el.getAttribute('data-bind');
       if (map[key] !== undefined) el.textContent = map[key];
     });
+
+    const blessingInput = $('#guest-blessing');
+    if (blessingInput) {
+      blessingInput.setAttribute('placeholder', `Share a heartfelt blessing for ${config.groomFirst} & ${config.brideFirst}...`);
+    }
+    const coverBtn = $('#book-cover-btn');
+    if (coverBtn) {
+      coverBtn.setAttribute('aria-label', `Tap the book to open ${config.groomFirst} and ${config.brideFirst}'s Jain wedding invitation`);
+    }
+    const waDefault = $('#whatsapp-rsvp-link');
+    const sanitizedHost = String(hostWhatsAppNumber).replace(/\D/g, '');
+    if (waDefault && !lastWhatsAppMessage && sanitizedHost) {
+      waDefault.setAttribute('href', `https://wa.me/${sanitizedHost}`);
+    }
 
     // Sync Google Maps buttons, inline link & embedded pin
     const mapsURL = buildGoogleMapsURL(fullVenueLine);
@@ -581,7 +612,7 @@
     playDateRevealSFX();
     const rect = tasselHandle.getBoundingClientRect();
     spawnConfettiBurst(rect.left + rect.width / 2, Math.max(120, rect.top - 40), 52);
-    showToast('Shubh Muhurat revealed — Saturday, 20 February 2027');
+    showToast(`Shubh Muhurat revealed — ${config.muhuratDateLabel}`);
   }
 
   let dragStartY = null;
@@ -892,10 +923,11 @@
     }
 
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const refCode = `${(config.groomFirst || 'A')[0]}${(config.brideFirst || 'A')[0]}-2027-${code}`;
+    const refYear = String(config.rsvpRefYear || '2027').trim();
+    const refCode = `${(config.groomFirst || 'A')[0]}${(config.brideFirst || 'A')[0]}-${refYear}-${code}`;
     lastWhatsAppMessage = buildWhatsAppRSVPMessage({ name, contact, guests, attending, selectedEvents, dining, blessingText, refCode });
 
-    const sanitizedHostPhone = String(HOST_WHATSAPP_NUMBER).replace(/\D/g, '');
+    const sanitizedHostPhone = String(hostWhatsAppNumber).replace(/\D/g, '');
     const waURL = `https://wa.me/${sanitizedHostPhone}?text=${encodeURIComponent(lastWhatsAppMessage)}`;
 
     $('#conf-name').textContent = name;
@@ -936,10 +968,13 @@
      Official YouTube IFrame Embed API (Video ID: mHrVUBHBnLs)
      Optional: set CUSTOM_AUDIO_URL to a local MP3 (e.g. 'assets/song.mp3') to override.
      ------------------------------------------------------------------------- */
-  const YOUTUBE_VIDEO_ID = 'mHrVUBHBnLs';
-  const CUSTOM_AUDIO_URL = '';
+  let youtubeVideoId = 'mHrVUBHBnLs';
+  let customAudioUrl = '';
+  let musicVolume = 0.7;
+  let interactiveSoundsEnabled = true;
 
   let customAudioEl = null;
+  let customAudioFailed = false;
   let ytPlayer = null;
   let ytReady = false;
   let ytFailed = false;
@@ -975,7 +1010,7 @@
   }
 
   function sfxAllowed() {
-    return !userManuallyMuted;
+    return interactiveSoundsEnabled && !userManuallyMuted;
   }
 
   // Soft golden chime click on buttons, nav links, tiles & controls
@@ -1172,7 +1207,11 @@
   }
 
   function loadYouTubeAPI() {
-    if (CUSTOM_AUDIO_URL) return;
+    if (customAudioUrl && !customAudioFailed) return;
+    if (!youtubeVideoId) return;
+    if (ytFallbackLink) {
+      ytFallbackLink.setAttribute('href', `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeVideoId)}`);
+    }
     if (window.YT && window.YT.Player) {
       initYouTubePlayer();
       return;
@@ -1190,17 +1229,17 @@
   }
 
   function initYouTubePlayer() {
-    if (ytPlayer || !window.YT || !window.YT.Player) return;
+    if (ytPlayer || !window.YT || !window.YT.Player || !youtubeVideoId) return;
     try {
       ytPlayer = new window.YT.Player('yt-player-host', {
         height: '200',
         width: '200',
-        videoId: YOUTUBE_VIDEO_ID,
+        videoId: youtubeVideoId,
         playerVars: {
           autoplay: 0,
           controls: 0,
           loop: 1,
-          playlist: YOUTUBE_VIDEO_ID,
+          playlist: youtubeVideoId,
           playsinline: 1,
           modestbranding: 1,
           rel: 0,
@@ -1209,7 +1248,7 @@
         events: {
           onReady: () => {
             ytReady = true;
-            try { ytPlayer.setVolume(70); } catch (_) {}
+            try { ytPlayer.setVolume(Math.round(musicVolume * 100)); } catch (_) {}
             if (pendingYTPlay && audioOn && !userManuallyMuted) {
               pendingYTPlay = false;
               try { ytPlayer.playVideo(); } catch (_) {}
@@ -1234,19 +1273,29 @@
 
   // Global callback required by YouTube IFrame API
   window.onYouTubeIframeAPIReady = () => initYouTubePlayer();
-  loadYouTubeAPI();
 
   function startMusic(silent) {
     ensureSFXContext();
     audioOn = true;
     updateAudioUI();
 
-    if (CUSTOM_AUDIO_URL) {
+    if (customAudioUrl && !customAudioFailed) {
       if (!customAudioEl) {
-        customAudioEl = new Audio(CUSTOM_AUDIO_URL);
+        customAudioEl = new Audio(customAudioUrl);
         customAudioEl.loop = true;
-        customAudioEl.volume = 0.7;
+        customAudioEl.preload = 'auto';
+        customAudioEl.addEventListener('error', () => {
+          customAudioFailed = true;
+          customAudioEl = null;
+          if (audioOn && !userManuallyMuted) {
+            showToast('Uploaded music file not found — using YouTube fallback');
+            pendingYTPlay = true;
+            loadYouTubeAPI();
+          }
+        });
       }
+      customAudioEl.volume = musicVolume;
+      if (ytFallbackLink) ytFallbackLink.style.display = 'none';
       customAudioEl.play().catch(() => {});
       if (!silent) showToast('Wedding music playing');
       return;
@@ -1260,7 +1309,7 @@
     if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
       try {
         ytPlayer.unMute();
-        ytPlayer.setVolume(70);
+        ytPlayer.setVolume(Math.round(musicVolume * 100));
         ytPlayer.playVideo();
       } catch (_) {}
     } else {
@@ -1275,12 +1324,9 @@
     pendingYTPlay = false;
     updateAudioUI();
 
-    if (CUSTOM_AUDIO_URL && customAudioEl) {
+    if (customAudioEl) {
       customAudioEl.pause();
-      showToast('Music & sounds muted');
-      return;
     }
-
     if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
       try { ytPlayer.pauseVideo(); } catch (_) {}
     }
@@ -1389,6 +1435,161 @@
     requestAnimationFrame(frame);
   }
 
-  // Initialize dynamic config bindings
+  /* -------------------------------------------------------------------------
+     Master Properties File Loader (wedding.properties)
+     Reads wedding.properties automatically when hosted over HTTP/HTTPS.
+     Falls back smoothly to built-in defaults for offline single-file viewing.
+     ------------------------------------------------------------------------- */
+  function parseProperties(text) {
+    const out = {};
+    String(text || '').split(/\r?\n/).forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#') || line.startsWith('!')) return;
+      const eqIdx = line.indexOf('=');
+      if (eqIdx === -1) return;
+      const key = line.slice(0, eqIdx).trim();
+      const value = line.slice(eqIdx + 1).trim();
+      if (key) out[key] = value;
+    });
+    return out;
+  }
+
+  function hasGuestSavedBlessings() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_BLESSINGS);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyPropertiesMap(props) {
+    if (!props || typeof props !== 'object') return;
+
+    if (props.hostWhatsAppNumber) {
+      hostWhatsAppNumber = props.hostWhatsAppNumber.replace(/\D/g, '') || hostWhatsAppNumber;
+    }
+
+    const configKeys = [
+      'groomFirst', 'groomFull', 'brideFirst', 'brideFull',
+      'groomParentsLine', 'brideParentsLine', 'grandparents', 'footerParivar',
+      'dateRange', 'muhuratDateLabel', 'muhuratISO',
+      'muhuratDayName', 'muhuratDayNumber', 'muhuratMonth', 'muhuratYear', 'muhuratTimeLabel',
+      'rsvpDeadline', 'rsvpRefYear', 'chauviharTime',
+      'venueName', 'venueAddress', 'airportNote', 'railNote'
+    ];
+    configKeys.forEach((k) => {
+      if (Object.prototype.hasOwnProperty.call(props, k)) {
+        if (k === 'airportNote' || k === 'railNote' || props[k] !== '') {
+          config[k] = props[k];
+        }
+      }
+    });
+
+    // Background Music & Interactive Sound Effects
+    if (Object.prototype.hasOwnProperty.call(props, 'backgroundMusicFile')) {
+      const nextFile = props.backgroundMusicFile.trim();
+      if (nextFile !== customAudioUrl) {
+        if (customAudioEl) {
+          customAudioEl.pause();
+          customAudioEl = null;
+        }
+        customAudioUrl = nextFile;
+        customAudioFailed = false;
+      }
+    }
+    if (props.backgroundMusicVolume !== undefined && props.backgroundMusicVolume !== '') {
+      const parsedVol = Number(props.backgroundMusicVolume);
+      if (Number.isFinite(parsedVol)) {
+        musicVolume = Math.max(0, Math.min(1, parsedVol));
+        if (customAudioEl) customAudioEl.volume = musicVolume;
+      }
+    }
+    if (props.youtubeFallbackId !== undefined) {
+      youtubeVideoId = props.youtubeFallbackId.trim();
+    }
+    if (props.enableInteractiveSounds !== undefined && props.enableInteractiveSounds !== '') {
+      interactiveSoundsEnabled = !/^(false|0|no|off)$/i.test(props.enableInteractiveSounds.trim());
+    }
+
+    // Reception / Swamivatsalya Card
+    const recMap = {
+      receptionTitle: 'title',
+      receptionEyebrow: 'eyebrow',
+      receptionDeva: 'deva',
+      receptionDateLabel: 'dateLabel',
+      receptionTime: 'time',
+      receptionStartISO: 'startISO',
+      receptionEndISO: 'endISO',
+      receptionVenue: 'venue',
+      receptionAttire: 'attire',
+      receptionDesc: 'desc'
+    };
+    Object.keys(recMap).forEach((pKey) => {
+      if (props[pKey]) RECEPTION_EVENT[recMap[pKey]] = props[pKey];
+    });
+
+    // 6 Carousel Ceremony Cards
+    CAROUSEL_EVENTS.forEach((ev, idx) => {
+      const prefix = `event${idx + 1}`;
+      ['Title', 'Deva', 'DateLabel', 'Time', 'StartISO', 'EndISO', 'Venue', 'Attire', 'Desc'].forEach((suffix) => {
+        const val = props[prefix + suffix];
+        if (val) {
+          const targetKey = suffix.charAt(0).toLowerCase() + suffix.slice(1);
+          ev[targetKey] = val;
+        }
+      });
+    });
+
+    // Initial Ashirwad Wall blessings (only if guest hasn't saved custom notes locally)
+    if (!hasGuestSavedBlessings()) {
+      const updated = [];
+      for (let i = 1; i <= 5; i++) {
+        const name = props[`blessing${i}Name`];
+        const message = props[`blessing${i}Message`];
+        const relation = props[`blessing${i}Relation`] || 'Well-wisher';
+        if (name && message) updated.push({ name, relation, message });
+      }
+      if (updated.length) {
+        blessings = updated;
+        renderBlessings();
+      }
+    }
+
+    applyConfigToDOM();
+    renderCoverflowCards();
+
+    // Update fallback link href immediately if YouTube fallback ID changed
+    if (ytFallbackLink && youtubeVideoId) {
+      ytFallbackLink.setAttribute('href', `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeVideoId)}`);
+    }
+  }
+
+  async function loadPropertiesFile() {
+    if (window.location.protocol === 'file:' || typeof fetch !== 'function') {
+      loadYouTubeAPI();
+      return;
+    }
+    try {
+      const res = await fetch(`wedding.properties?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const text = await res.text();
+        applyPropertiesMap(parseProperties(text));
+      }
+    } catch (_) {
+      // Offline / standalone fallback uses built-in defaults
+    } finally {
+      if (customAudioUrl && !customAudioFailed) {
+        if (audioOn && !userManuallyMuted) startMusic(true);
+      } else {
+        loadYouTubeAPI();
+      }
+    }
+  }
+
+  // Initialize dynamic config bindings immediately, then sync wedding.properties
   applyConfigToDOM();
+  loadPropertiesFile();
 })();
