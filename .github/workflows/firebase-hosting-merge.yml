@@ -1,0 +1,40 @@
+# Auto-deploys to Firebase Hosting live channel on every push to main.
+# Setup: add FIREBASE_PROJECT_ID and FIREBASE_SERVICE_ACCOUNT under
+# GitHub Repository -> Settings -> Secrets and variables -> Actions.
+name: Deploy to Firebase Hosting on merge
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy_live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Firebase secrets
+        id: check_secrets
+        env:
+          FB_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FB_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FB_PROJECT_ID" ] || [ -z "$FB_SERVICE_ACCOUNT" ]; then
+            echo "Firebase secrets (FIREBASE_PROJECT_ID / FIREBASE_SERVICE_ACCOUNT) are not configured yet — skipping deploy. See README.md for setup steps."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy to Firebase Hosting (live)
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
