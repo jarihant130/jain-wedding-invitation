@@ -36,6 +36,8 @@ Open **`wedding.properties`** right on GitHub and click the pencil icon (Edit):
   2. Set `backgroundMusicFile = assets/navkar-mantra.mp3` in `wedding.properties` and commit.
   3. If left blank (or if the file is missing), it automatically falls back to `youtubeFallbackId`.
 - **Interactive Sound Effects:** Enabled independently (`enableInteractiveSounds = true`) — button clicks, tassel drag ticks, scroll reveal, and card swipes always play even when background music is muted. Set to `false` only if you want them completely off.
+- **Master Feature Toggles (On/Off):** Flip any flag (`enableGuestGreeting`, `enableStoryTimeline`, `enablePhotoGallery`, `enableHashtagAlbum`, `enablePushpVarsha`, `enableCoupleQuiz`, `enableDressColorSwatches`, `enableOgPreview`, `enableHelpDesk`, `enableStayWeather`, `enableFaq`, `enableQrKeepsake`, `enableFamilySection`, `enableBalManuhar`, `enableSharedBlessings`, `postWeddingMode`) between `true` and `false` right at the top of `wedding.properties`.
+- **Personalized Guest Greeting Link:** Append `?guest=Sharma+Parivar` to your live URL when sharing on WhatsApp!
 - **All 6 Ceremonies & Reception:** Edit `reception*` and `event1*`–`event6*` lines directly.
 
 > Note: `wedding.properties` loads automatically whenever the site is hosted on **Firebase Hosting**, **GitHub Pages**, or any HTTP server. Opening `standalone-invite.html` directly from your computer uses the built-in snapshot defaults.

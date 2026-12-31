@@ -330,6 +330,9 @@
   let translateWeekday = (d) => d;
   let translateMonth = (m) => m;
   let applyLanguage = () => {};
+  let renderPaletteChips = () => '';
+  let onRsvpSharedBlessing = () => {};
+  let renderAllExtraFeatures = () => {};
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -779,6 +782,7 @@
               <span class="swatch-dot" style="background:${ev.swatch};"></span>
               <span>${isHi ? 'परिधान' : 'DRESS CODE'}: ${escapeHTML(copy.attire)}</span>
             </div>
+            ${renderPaletteChips(idx)}
             <div class="cf-actions">
               <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">${isHi ? '+ गूगल कैलेंडर' : '+ Google Calendar'}</a>
               <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
@@ -955,6 +959,7 @@
       });
       saveBlessings();
       renderBlessings();
+      onRsvpSharedBlessing(blessings[0]);
     }
 
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -1929,7 +1934,31 @@
     wallSub: 'प्रियजनों के स्नेहपूर्ण आशीर्वाद एवं शुभकामनाएँ (इसी डिवाइस पर सुरक्षित)।',
     printBtn: 'प्रिंट करें',
     replayBtn: 'कवर फिर से देखें',
-    backTop: 'ऊपर जाएँ ↑'
+    backTop: 'ऊपर जाएँ ↑',
+    viewAlbumBtn: 'शादी का एल्बम देखें',
+    watchFilmBtn: 'विवाह वीडियो देखें',
+    pushpBtn: 'आशीर्वाद दें · पुष्प वर्षा',
+    storyEyebrow: 'हमारी पावन शुरुआत',
+    storyTitle: 'हमारी कहानी',
+    galEyebrow: 'सुनहरी यादें',
+    galTitle: 'फ़ोटो गैलरी · यादों की झलक',
+    galSub: 'बड़ी फ़ोटो देखने के लिए किसी भी चित्र पर टैप करें।',
+    hashEyebrow: 'ख़ुशियाँ साझा करें',
+    hashSub: 'अपनी फ़ोटो व रील टैग करें या सीधे हमारे साझा पारिवारिक एल्बम में अपलोड करें।',
+    copyHashtag: 'हैशटैग कॉपी करें',
+    uploadAlbumBtn: 'शादी की फ़ोटो अपलोड करें',
+    stayEyebrow: 'आवास एवं तैयारी',
+    stayTitle: 'ठहरने एवं मौसम की जानकारी',
+    deskEyebrow: 'त्वरित सहायता',
+    deskTitle: 'अतिथि सहायता केंद्र · संपर्क सूत्र',
+    deskSub: 'किसी भी सहायता के लिए हमारे परिवार सदस्यों को कॉल या व्हाट्सएप करें।',
+    quizEyebrow: 'खेलें और मुस्कुराएँ',
+    quizTitle: 'आप हमें कितना जानते हैं?',
+    quizSub: 'शादी से पहले एक मज़ेदार 4-सवालों का मिनी-क्विज़!',
+    faqEyebrow: 'महत्वपूर्ण जानकारी',
+    faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+    qrEyebrow: 'स्कैन करके पत्रिका खोलें',
+    qrNote: 'लोकेशन मैप, कार्यक्रम व RSVP के लिए यह QR कोड प्रिंट या स्कैन करें।'
   };
 
   const I18N_HTML_HI = {
@@ -2008,6 +2037,7 @@
     renderCoverflowCards();
     renderFamilySection();
     renderKidsQuotes();
+    renderAllExtraFeatures();
 
     if (announce) {
       showToast(isHi ? 'भाषा हिंदी में बदल गई है' : 'Language switched to English');
@@ -2026,6 +2056,594 @@
     if (savedLang === 'hi') currentLang = 'hi';
   } catch (_) {}
 
+  /* -------------------------------------------------------------------------
+     MODULAR ENGAGEMENT FEATURES (Every feature toggleable in wedding.properties)
+     ------------------------------------------------------------------------- */
+  const FEATURE_FLAGS = {
+    enableGuestGreeting: true,
+    enableStoryTimeline: true,
+    enablePhotoGallery: true,
+    enableHashtagAlbum: true,
+    enablePushpVarsha: true,
+    enableCoupleQuiz: true,
+    enableDressColorSwatches: true,
+    enableOgPreview: true,
+    enableHelpDesk: true,
+    enableStayWeather: true,
+    enableFaq: true,
+    enableQrKeepsake: true,
+    enableFamilySection: true,
+    enableBalManuhar: true,
+    enableSharedBlessings: false,
+    postWeddingMode: false
+  };
+
+  const EXTRA_DATA = {
+    guestGreetingPrefix: 'Saadar Aamantran',
+    guestGreetingPrefixHi: 'सादर आमंत्रण',
+    weddingHashtag: '#ArihantWedsMohini',
+    sharedAlbumURL: 'https://photos.google.com/',
+    sharedAlbumLabel: 'Upload Wedding Photos',
+    pushpVarshaStartCount: 108,
+    qrTargetURL: 'https://jarihant130.github.io/jain-wedding-invitation/',
+    ogImageURL: 'https://jarihant130.github.io/jain-wedding-invitation/assets/og-preview.jpg',
+    sharedBlessingsEndpoint: '',
+    postWeddingTitle: 'Happily Married · Thank You!',
+    postWeddingMessage: 'Our hearts are overflowing with gratitude for your love, laughter, and sacred blessings. Relive our favorite moments below!',
+    weddingAlbumURL: 'https://photos.google.com/',
+    weddingFilmURL: 'https://www.youtube.com/',
+    weatherTemp: '26°C / 12°C',
+    weatherSummary: 'Pleasant sunny days & crisp, cool February evenings',
+    weatherTip: 'Pack a light shawl or jacket for evening events, and modest traditional attire with easy-to-remove footwear for morning Snatra Pooja at the Derasar.',
+    palettes: [
+      'Ivory:#f4ead6|Champagne:#e8d4b0|Antique Gold:#cfa24d',
+      'Sage:#89b084|Emerald:#3f6e49|Blush:#f3c6d3',
+      'Royal Plum:#7a2654|Rose Pink:#e48db2|Gold:#d9a441',
+      'Saffron:#eb914e|Peach:#f7c8a5|Ivory:#fbf3e4',
+      'Marigold:#f2b724|Turmeric:#e89d1c|Cream:#fcf5e1',
+      'Crimson:#98183c|Ruby:#680b26|Gold:#ebd08c'
+    ],
+    paletteReception: 'Wine:#5a0c23|Champagne:#e8d2a9|Pearl:#f8f1e7',
+    story: [
+      { year: 'Chapter I', title: 'First Introduction', text: 'Two families met over warm tea and gentle conversation — and instantly felt a familiar warmth and shared Jain values.' },
+      { year: 'Chapter II', title: 'Growing Bond', text: 'Shared laughter, temple visits, and endless kaju katli debates turned a thoughtful introduction into something truly special.' },
+      { year: 'Chapter III', title: 'Roka & Blessings', text: 'With the blessings of elders from both Parivars, Arihant and Mohini promised to walk life’s path rooted in Ahimsa and love.' },
+      { year: 'Feb 2027', title: 'The Sacred Union', text: 'Now we joyfully invite you to celebrate two unforgettable days of prayers, music, sattvic feasts, and togetherness!' }
+    ],
+    gallery: [
+      { src: 'assets/couple-illustration.jpg', caption: 'Arihant & Mohini — Royal Arch Portrait' },
+      { src: 'assets/hero-archway.jpg', caption: 'Sacred Temple Courtyard Inspiration' },
+      { src: 'assets/mandap-venue.jpg', caption: 'Evening Mandap Under the Stars' },
+      { src: 'assets/lotus-crest.jpg', caption: 'Sacred Lotus & Jain Heritage Emblem' }
+    ],
+    quiz: [
+      { q: 'Who said "Jai Jinendra" first on the very first call?', opts: ['Arihant', 'Mohini', 'Both together!', 'Parents beat them to it'], ans: 2 },
+      { q: 'Who finishes the kaju katli box faster?', opts: ['Arihant', 'Mohini', 'Definitely the kids!', 'It’s a tie'], ans: 1 },
+      { q: 'What time does early sunset (Chauvihar) dinner begin?', opts: ['4:00 PM', '5:30 PM', '7:00 PM', '8:30 PM'], ans: 1 },
+      { q: 'What is the couple’s favorite wedding highlight?', opts: ['Snatra Pooja', 'Bhakti & Sangeet', 'Swamivatsalya Feast', 'Celebrating with all of you!'], ans: 3 }
+    ],
+    coords: [
+      { role: 'Travel & Airport Pickup', name: '[Coordinator 1 Name]', phone: '919685790871' },
+      { role: 'Hotel & Room Check-In', name: '[Coordinator 2 Name]', phone: '919685790871' },
+      { role: 'Chauvihar & Upvas Care', name: '[Coordinator 3 Name]', phone: '919685790871' }
+    ],
+    hotels: [
+      { name: '[Recommended Hotel 1 Name]', distance: '~5 mins from venue · Check-in 2:00 PM', note: 'Mention "Arihant & Mohini Wedding" at the desk for blocked family rooms.' },
+      { name: '[Recommended Hotel 2 Name]', distance: '~10 mins from venue · Shuttle arranged', note: 'Pure vegetarian breakfast and warm boiled water available on request.' }
+    ],
+    faqs: [
+      { q: 'Is 100% pure Jain food (no onion, garlic, or root vegetables) served at every event?', a: 'Yes! Every single meal and refreshment is freshly prepared in a dedicated pure Jain sattvic kitchen with zero onion, garlic, or root vegetables.' },
+      { q: 'What time is Chauvihar / early sunset seating?', a: 'Dedicated early dinner (Chauvihar) seating starts at 5:30 PM daily, alongside Upvas / boiled water care on request.' },
+      { q: 'Is parking and valet service available at the venue?', a: 'Yes, complimentary parking and valet assistance are available at the main gate for all guests.' },
+      { q: 'Should I wear anything specific for the morning Snatra Pooja?', a: 'Modest traditional Indian attire in saffron, peach, ivory, or pastel tones is warmly appreciated inside the Derasar.' }
+    ]
+  };
+
+  const DEFAULT_QR_URL = 'https://jarihant130.github.io/jain-wedding-invitation/';
+  const STORAGE_KEY_PUSHP = 'jain_wedding_pushp_v1';
+  let pushpCount = EXTRA_DATA.pushpVarshaStartCount;
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+  let sharedWallLoaded = false;
+
+  try {
+    const savedPushp = Number(localStorage.getItem(STORAGE_KEY_PUSHP));
+    if (Number.isFinite(savedPushp) && savedPushp > pushpCount) pushpCount = savedPushp;
+  } catch (_) {}
+
+  function parseBoolProp(val, fallback) {
+    if (val === undefined || val === '') return fallback;
+    return !/^(false|0|no|off)$/i.test(String(val).trim());
+  }
+
+  function parsePaletteStr(str) {
+    return String(str || '')
+      .split('|')
+      .map((pair) => pair.trim())
+      .filter(Boolean)
+      .map((pair) => {
+        const [name, hex] = pair.split(':').map((s) => (s || '').trim());
+        return name && /^#[0-9a-fA-F]{3,8}$/.test(hex || '') ? { name, hex } : null;
+      })
+      .filter(Boolean);
+  }
+
+  function buildPaletteHTML(str) {
+    if (!FEATURE_FLAGS.enableDressColorSwatches) return '';
+    const items = parsePaletteStr(str);
+    if (!items.length) return '';
+    return `<div class="palette-row" aria-label="Suggested color shades">${items.map((c) => `
+      <button type="button" class="palette-chip" data-shade-name="${escapeHTML(c.name)}" data-shade-hex="${escapeHTML(c.hex)}" style="background:${escapeHTML(c.hex)};" title="${escapeHTML(c.name)} (${escapeHTML(c.hex)})" aria-label="${escapeHTML(c.name)}"></button>
+    `).join('')}</div>`;
+  }
+
+  renderPaletteChips = (idx) => buildPaletteHTML(EXTRA_DATA.palettes[idx] || '');
+
+  // Global delegate for outfit palette swatch taps
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element)) return;
+    const chip = e.target.closest('.palette-chip');
+    if (!chip) return;
+    e.stopPropagation();
+    const name = chip.getAttribute('data-shade-name');
+    const hex = chip.getAttribute('data-shade-hex');
+    showToast(currentLang === 'hi' ? `सुझाया गया रंग: ${name} (${hex})` : `Suggested shade: ${name} (${hex})`);
+  });
+
+  function applyExtraProps(props) {
+    Object.keys(FEATURE_FLAGS).forEach((flag) => {
+      if (Object.prototype.hasOwnProperty.call(props, flag)) {
+        FEATURE_FLAGS[flag] = parseBoolProp(props[flag], FEATURE_FLAGS[flag]);
+      }
+    });
+
+    ['guestGreetingPrefix', 'guestGreetingPrefixHi', 'weddingHashtag', 'sharedAlbumURL', 'sharedAlbumLabel',
+     'qrTargetURL', 'ogImageURL', 'sharedBlessingsEndpoint', 'postWeddingTitle', 'postWeddingMessage',
+     'weddingAlbumURL', 'weddingFilmURL', 'weatherTemp', 'weatherSummary', 'weatherTip', 'paletteReception'
+    ].forEach((k) => {
+      if (props[k] !== undefined && (k === 'sharedBlessingsEndpoint' || props[k] !== '')) {
+        EXTRA_DATA[k] = props[k];
+      }
+    });
+
+    if (props.pushpVarshaStartCount) {
+      const base = Number(props.pushpVarshaStartCount);
+      if (Number.isFinite(base) && base >= 0) {
+        EXTRA_DATA.pushpVarshaStartCount = base;
+        if (pushpCount < base) pushpCount = base;
+      }
+    }
+
+    for (let i = 1; i <= 6; i++) {
+      if (props[`palette${i}`]) EXTRA_DATA.palettes[i - 1] = props[`palette${i}`];
+    }
+
+    const stories = [];
+    for (let i = 1; i <= 6; i++) {
+      const title = props[`story${i}Title`];
+      const text = props[`story${i}Text`];
+      if (title && text) stories.push({ year: props[`story${i}Year`] || `Chapter ${i}`, title, text });
+    }
+    if (stories.length) EXTRA_DATA.story = stories;
+
+    const gal = [];
+    for (let i = 1; i <= 8; i++) {
+      const src = props[`gallery${i}Image`];
+      if (src) gal.push({ src, caption: props[`gallery${i}Caption`] || '' });
+    }
+    if (gal.length) EXTRA_DATA.gallery = gal;
+
+    const qz = [];
+    for (let i = 1; i <= 8; i++) {
+      const q = props[`quiz${i}Question`];
+      const optStr = props[`quiz${i}Options`];
+      if (q && optStr) {
+        const opts = optStr.split('|').map((s) => s.trim()).filter(Boolean);
+        const ans = Math.max(0, Math.min(opts.length - 1, Number(props[`quiz${i}Answer`]) || 0));
+        if (opts.length >= 2) qz.push({ q, opts, ans });
+      }
+    }
+    if (qz.length) EXTRA_DATA.quiz = qz;
+
+    const cr = [];
+    for (let i = 1; i <= 6; i++) {
+      const role = props[`coord${i}Role`];
+      const name = props[`coord${i}Name`];
+      const phone = props[`coord${i}Phone`];
+      if (role && name) cr.push({ role, name, phone: String(phone || '').replace(/\D/g, '') });
+    }
+    if (cr.length) EXTRA_DATA.coords = cr;
+
+    const ht = [];
+    for (let i = 1; i <= 4; i++) {
+      const name = props[`hotel${i}Name`];
+      if (name) ht.push({ name, distance: props[`hotel${i}Distance`] || '', note: props[`hotel${i}Note`] || '' });
+    }
+    if (ht.length) EXTRA_DATA.hotels = ht;
+
+    const fq = [];
+    for (let i = 1; i <= 8; i++) {
+      const q = props[`faq${i}Q`];
+      const a = props[`faq${i}A`];
+      if (q && a) fq.push({ q, a });
+    }
+    if (fq.length) EXTRA_DATA.faqs = fq;
+  }
+
+  function showEl(sel, visible, displayVal) {
+    const el = $(sel);
+    if (!el) return;
+    el.style.display = visible ? (displayVal || '') : 'none';
+  }
+
+  function applyFeatureVisibility() {
+    showEl('#our-story', FEATURE_FLAGS.enableStoryTimeline);
+    showEl('#gallery-block', FEATURE_FLAGS.enablePhotoGallery);
+    showEl('#hashtag-album-card', FEATURE_FLAGS.enableHashtagAlbum);
+    showEl('#gallery', FEATURE_FLAGS.enablePhotoGallery || FEATURE_FLAGS.enableHashtagAlbum);
+    showEl('#pushp-varsha-btn', FEATURE_FLAGS.enablePushpVarsha, 'inline-flex');
+    showEl('#couple-quiz', FEATURE_FLAGS.enableCoupleQuiz);
+    showEl('#reception-palette-row', FEATURE_FLAGS.enableDressColorSwatches, 'flex');
+    showEl('#stay-weather-block', FEATURE_FLAGS.enableStayWeather);
+    showEl('#help-desk-block', FEATURE_FLAGS.enableHelpDesk);
+    showEl('#guest-info', FEATURE_FLAGS.enableStayWeather || FEATURE_FLAGS.enableHelpDesk);
+    showEl('#faq', FEATURE_FLAGS.enableFaq);
+    showEl('#qr-keepsake', FEATURE_FLAGS.enableQrKeepsake, 'inline-flex');
+    showEl('#family', FEATURE_FLAGS.enableFamilySection);
+    const famNav = $('a[href="#family"]');
+    if (famNav && famNav.parentElement) {
+      famNav.parentElement.style.display = FEATURE_FLAGS.enableFamilySection ? '' : 'none';
+    }
+    showEl('#bal-manuhar', FEATURE_FLAGS.enableBalManuhar);
+
+    // Post-Wedding Thank You Mode toggles countdown <-> banner
+    showEl('#post-wedding-banner', FEATURE_FLAGS.postWeddingMode, 'block');
+    showEl('.countdown-heading', !FEATURE_FLAGS.postWeddingMode);
+    showEl('#countdown', !FEATURE_FLAGS.postWeddingMode, 'grid');
+    showEl('#hero-gcal-btn', !FEATURE_FLAGS.postWeddingMode, 'inline-flex');
+
+    // Dynamic OG preview meta tags
+    if (!FEATURE_FLAGS.enableOgPreview) {
+      $$('meta[property^="og:"], meta[name="twitter:card"]').forEach((m) => m.remove());
+    } else if (EXTRA_DATA.ogImageURL) {
+      const ogImg = $('meta[property="og:image"]');
+      if (ogImg) ogImg.setAttribute('content', EXTRA_DATA.ogImageURL);
+    }
+  }
+
+  function renderGuestGreeting() {
+    const coverPill = $('#cover-guest-pill');
+    const heroPill = $('#hero-guest-pill');
+    if (!FEATURE_FLAGS.enableGuestGreeting) {
+      if (coverPill) coverPill.style.display = 'none';
+      if (heroPill) heroPill.style.display = 'none';
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const rawName = (params.get('guest') || params.get('to') || '').trim().slice(0, 64);
+    if (!rawName) {
+      if (coverPill) coverPill.style.display = 'none';
+      if (heroPill) heroPill.style.display = 'none';
+      return;
+    }
+    const prefix = currentLang === 'hi' ? EXTRA_DATA.guestGreetingPrefixHi : EXTRA_DATA.guestGreetingPrefix;
+    const label = `${prefix}: ${rawName}`;
+    [coverPill, heroPill].forEach((el) => {
+      if (!el) return;
+      el.textContent = label;
+      el.style.display = 'inline-block';
+    });
+  }
+
+  function renderStoryTimeline() {
+    const el = $('#story-timeline');
+    if (!el || !FEATURE_FLAGS.enableStoryTimeline) return;
+    el.innerHTML = EXTRA_DATA.story.map((s) => `
+      <article class="story-card">
+        <span class="story-chapter">${escapeHTML(s.year)}</span>
+        <h3>${escapeHTML(s.title)}</h3>
+        <p>${escapeHTML(s.text)}</p>
+      </article>
+    `).join('');
+  }
+
+  function renderPhotoGallery() {
+    const el = $('#photo-gallery-grid');
+    if (!el || !FEATURE_FLAGS.enablePhotoGallery) return;
+    el.innerHTML = EXTRA_DATA.gallery.map((g, idx) => `
+      <button type="button" class="gallery-tile" data-gal-idx="${idx}" aria-label="${escapeHTML(g.caption || 'View photo')}">
+        <img src="${escapeHTML(g.src)}" alt="${escapeHTML(g.caption || 'Wedding memory')}" loading="lazy" />
+        ${g.caption ? `<span class="gallery-caption-bar">${escapeHTML(g.caption)}</span>` : ''}
+      </button>
+    `).join('');
+
+    $$('[data-gal-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = EXTRA_DATA.gallery[Number(btn.getAttribute('data-gal-idx'))];
+        if (!item) return;
+        const modal = $('#lightbox-modal');
+        const img = $('#lightbox-img');
+        const cap = $('#lightbox-caption');
+        if (!modal || !img) return;
+        img.src = item.src;
+        img.alt = item.caption || '';
+        if (cap) cap.textContent = item.caption || '';
+        modal.style.display = 'flex';
+      });
+    });
+  }
+
+  // Lightbox close handlers
+  const lbModal = $('#lightbox-modal');
+  const lbClose = $('#lightbox-close');
+  if (lbClose && lbModal) {
+    lbClose.addEventListener('click', () => { lbModal.style.display = 'none'; });
+    lbModal.addEventListener('click', (e) => {
+      if (e.target === lbModal) lbModal.style.display = 'none';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lbModal.style.display === 'flex') lbModal.style.display = 'none';
+    });
+  }
+
+  function renderHashtagAndAlbum() {
+    const tagEl = $('#wedding-hashtag-text');
+    const albumLink = $('#shared-album-link');
+    if (tagEl) tagEl.textContent = EXTRA_DATA.weddingHashtag;
+    if (albumLink) {
+      albumLink.setAttribute('href', EXTRA_DATA.sharedAlbumURL);
+      if (currentLang === 'en' && EXTRA_DATA.sharedAlbumLabel) {
+        albumLink.textContent = EXTRA_DATA.sharedAlbumLabel;
+      }
+    }
+  }
+
+  const copyTagBtn = $('#copy-hashtag-btn');
+  if (copyTagBtn) {
+    copyTagBtn.addEventListener('click', async () => {
+      const tag = EXTRA_DATA.weddingHashtag;
+      try {
+        await navigator.clipboard.writeText(tag);
+        showToast(currentLang === 'hi' ? `हैशटैग कॉपी हुआ: ${tag}` : `Copied hashtag: ${tag}`);
+      } catch (_) {
+        showToast(tag);
+      }
+    });
+  }
+
+  // Pushp Varsha button
+  const pushpBtn = $('#pushp-varsha-btn');
+  function updatePushpBadge() {
+    const badge = $('#pushp-count-badge');
+    if (badge) badge.textContent = String(pushpCount);
+  }
+  if (pushpBtn) {
+    pushpBtn.addEventListener('click', () => {
+      pushpCount += 1;
+      updatePushpBadge();
+      try { localStorage.setItem(STORAGE_KEY_PUSHP, String(pushpCount)); } catch (_) {}
+      const rect = pushpBtn.getBoundingClientRect();
+      spawnConfettiBurst(rect.left + rect.width / 2, rect.top, 64);
+      spawnConfettiBurst(window.innerWidth * 0.25, window.innerHeight * 0.3, 30);
+      spawnConfettiBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 30);
+      showToast(currentLang === 'hi' ? 'जय जिनेन्द्र! आपके स्नेहपूर्ण पुष्प आशीर्वाद के लिए धन्यवाद।' : 'Jai Jinendra! Thank you for showering your blessings.');
+    });
+  }
+
+  function renderReceptionPalette() {
+    const el = $('#reception-palette-row');
+    if (!el || !FEATURE_FLAGS.enableDressColorSwatches) return;
+    el.innerHTML = parsePaletteStr(EXTRA_DATA.paletteReception).map((c) => `
+      <button type="button" class="palette-chip" data-shade-name="${escapeHTML(c.name)}" data-shade-hex="${escapeHTML(c.hex)}" style="background:${escapeHTML(c.hex)};" title="${escapeHTML(c.name)} (${escapeHTML(c.hex)})" aria-label="${escapeHTML(c.name)}"></button>
+    `).join('');
+  }
+
+  function renderStayWeather() {
+    const el = $('#stay-weather-grid');
+    if (!el || !FEATURE_FLAGS.enableStayWeather) return;
+    const isHi = currentLang === 'hi';
+    const hotelCards = EXTRA_DATA.hotels.map((h, i) => `
+      <article class="stay-card">
+        <p class="family-card-eyebrow">${isHi ? `सुझावित होटल ${i + 1}` : `Recommended Stay ${i + 1}`}</p>
+        <h3>${escapeHTML(h.name)}</h3>
+        <p class="stay-meta">${escapeHTML(h.distance)}</p>
+        <p>${escapeHTML(h.note)}</p>
+      </article>
+    `).join('');
+    const weatherCard = `
+      <article class="stay-card">
+        <p class="family-card-eyebrow">${isHi ? 'मौसम एवं पैकिंग टिप' : 'Weather & Packing'}</p>
+        <div class="weather-temp">${escapeHTML(EXTRA_DATA.weatherTemp)}</div>
+        <p class="stay-meta">${escapeHTML(EXTRA_DATA.weatherSummary)}</p>
+        <p>${escapeHTML(EXTRA_DATA.weatherTip)}</p>
+      </article>
+    `;
+    el.innerHTML = hotelCards + weatherCard;
+  }
+
+  function renderHelpDesk() {
+    const el = $('#help-desk-grid');
+    if (!el || !FEATURE_FLAGS.enableHelpDesk) return;
+    const isHi = currentLang === 'hi';
+    el.innerHTML = EXTRA_DATA.coords.map((c) => {
+      const digits = c.phone.replace(/\D/g, '');
+      return `
+        <article class="coord-card">
+          <p class="family-card-eyebrow">${escapeHTML(c.role)}</p>
+          <h3>${escapeHTML(c.name)}</h3>
+          <div class="coord-actions">
+            ${digits ? `<a href="tel:+${escapeHTML(digits)}" class="btn btn-outline-crimson btn-sm">${isHi ? 'कॉल करें' : 'Call'}</a>` : ''}
+            ${digits ? `<a href="https://wa.me/${escapeHTML(digits)}" target="_blank" rel="noopener noreferrer" class="btn btn-crimson-pill btn-sm">WhatsApp</a>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderCoupleQuiz() {
+    const el = $('#quiz-card');
+    if (!el || !FEATURE_FLAGS.enableCoupleQuiz || !EXTRA_DATA.quiz.length) return;
+    const isHi = currentLang === 'hi';
+
+    if (quizIndex >= EXTRA_DATA.quiz.length) {
+      el.innerHTML = `
+        <p class="quiz-progress">${isHi ? 'परिणाम' : 'Quiz Complete'}</p>
+        <div class="quiz-score-num">${quizScore} / ${EXTRA_DATA.quiz.length}</div>
+        <p style="color:var(--text-secondary); margin:0 0 1.25rem;">
+          ${quizScore === EXTRA_DATA.quiz.length
+            ? (isHi ? 'वाह! आप तो अरिहंत और मोहिनी को सबसे बेहतर जानते हैं!' : 'Perfect score! You know Arihant & Mohini inside out!')
+            : (isHi ? 'शानदार कोशिश! शादी में मिलकर और मस्ती करेंगे!' : 'Awesome try! Come celebrate and make more memories together!')}
+        </p>
+        <button type="button" id="quiz-replay-btn" class="btn btn-crimson-pill">${isHi ? 'फिर से खेलें' : 'Play Again'}</button>
+      `;
+      $('#quiz-replay-btn').addEventListener('click', () => {
+        quizIndex = 0; quizScore = 0; quizAnswered = false;
+        renderCoupleQuiz();
+      });
+      return;
+    }
+
+    const item = EXTRA_DATA.quiz[quizIndex];
+    el.innerHTML = `
+      <p class="quiz-progress">${isHi ? `प्रश्न ${quizIndex + 1} / ${EXTRA_DATA.quiz.length}` : `Question ${quizIndex + 1} of ${EXTRA_DATA.quiz.length}`}</p>
+      <h3 class="quiz-question">${escapeHTML(item.q)}</h3>
+      <div class="quiz-options">
+        ${item.opts.map((opt, idx) => `<button type="button" class="quiz-opt-btn" data-qopt="${idx}">${escapeHTML(opt)}</button>`).join('')}
+      </div>
+    `;
+
+    $$('[data-qopt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const chosen = Number(btn.getAttribute('data-qopt'));
+        const correct = chosen === item.ans;
+        if (correct) {
+          quizScore += 1;
+          btn.classList.add('is-correct');
+          const r = btn.getBoundingClientRect();
+          spawnConfettiBurst(r.left + r.width / 2, r.top, 26);
+        } else {
+          btn.classList.add('is-wrong');
+          const rightBtn = $(`[data-qopt="${item.ans}"]`);
+          if (rightBtn) rightBtn.classList.add('is-correct');
+        }
+        $$('[data-qopt]').forEach((b) => { b.disabled = true; });
+        window.setTimeout(() => {
+          quizIndex += 1;
+          quizAnswered = false;
+          renderCoupleQuiz();
+          if (quizIndex >= EXTRA_DATA.quiz.length) {
+            spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 52);
+          }
+        }, 900);
+      });
+    });
+  }
+
+  function renderFaq() {
+    const el = $('#faq-list');
+    if (!el || !FEATURE_FLAGS.enableFaq) return;
+    el.innerHTML = EXTRA_DATA.faqs.map((item, idx) => `
+      <div class="faq-item ${idx === 0 ? 'is-open' : ''}">
+        <button type="button" class="faq-q" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+          <span>${escapeHTML(item.q)}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" style="${idx === 0 ? 'max-height:240px;' : ''}">
+          <p>${escapeHTML(item.a)}</p>
+        </div>
+      </div>
+    `).join('');
+
+    $$('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const ans = item.querySelector('.faq-a');
+        const opening = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', opening);
+        btn.setAttribute('aria-expanded', String(opening));
+        ans.style.maxHeight = opening ? `${ans.scrollHeight + 16}px` : '0px';
+      });
+    });
+  }
+
+  function renderQrKeepsake() {
+    const img = $('#qr-code-img');
+    if (!img || !FEATURE_FLAGS.enableQrKeepsake) return;
+    const target = (EXTRA_DATA.qrTargetURL || DEFAULT_QR_URL).trim();
+    if (target && target !== DEFAULT_QR_URL) {
+      img.setAttribute('src', `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=6d102a&bgcolor=fffaf4&data=${encodeURIComponent(target)}`);
+    } else {
+      img.setAttribute('src', 'assets/invite-qr.png');
+    }
+  }
+
+  function renderPostWeddingBanner() {
+    const titleEl = $('#post-wedding-title');
+    const msgEl = $('#post-wedding-message');
+    const albumEl = $('#post-album-link');
+    const filmEl = $('#post-film-link');
+    if (titleEl) titleEl.textContent = EXTRA_DATA.postWeddingTitle;
+    if (msgEl) msgEl.textContent = EXTRA_DATA.postWeddingMessage;
+    if (albumEl) albumEl.setAttribute('href', EXTRA_DATA.weddingAlbumURL);
+    if (filmEl) filmEl.setAttribute('href', EXTRA_DATA.weddingFilmURL);
+  }
+
+  async function loadSharedBlessingsOnce() {
+    if (sharedWallLoaded || !FEATURE_FLAGS.enableSharedBlessings || !EXTRA_DATA.sharedBlessingsEndpoint) return;
+    sharedWallLoaded = true;
+    const sub = $('#wall-sub-text');
+    if (sub) {
+      sub.textContent = currentLang === 'hi'
+        ? 'सभी अतिथियों के साझा आशीर्वाद एवं शुभकामनाएँ।'
+        : 'Shared live blessings from family & friends everywhere.';
+    }
+    try {
+      const res = await fetch(EXTRA_DATA.sharedBlessingsEndpoint, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rows = Array.isArray(data) ? data : (Array.isArray(data.blessings) ? data.blessings : []);
+      if (rows.length) {
+        blessings = rows.map((r) => ({
+          name: r.name || 'Guest',
+          relation: r.relation || 'Well-wisher',
+          message: r.message || ''
+        })).filter((r) => r.message);
+        renderBlessings();
+      }
+    } catch (_) {
+      // Fall back silently to local Ashirwad Wall
+    }
+  }
+
+  onRsvpSharedBlessing = (entry) => {
+    if (!FEATURE_FLAGS.enableSharedBlessings || !EXTRA_DATA.sharedBlessingsEndpoint || !entry) return;
+    fetch(EXTRA_DATA.sharedBlessingsEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    }).catch(() => {});
+  };
+
+  renderAllExtraFeatures = () => {
+    applyFeatureVisibility();
+    renderGuestGreeting();
+    renderStoryTimeline();
+    renderPhotoGallery();
+    renderHashtagAndAlbum();
+    updatePushpBadge();
+    renderReceptionPalette();
+    renderStayWeather();
+    renderHelpDesk();
+    renderCoupleQuiz();
+    renderFaq();
+    renderQrKeepsake();
+    renderPostWeddingBanner();
+    loadSharedBlessingsOnce();
+  };
+
   async function loadPropertiesFile() {
     if (window.location.protocol === 'file:' || typeof fetch !== 'function') {
       loadYouTubeAPI();
@@ -2037,6 +2655,7 @@
         const text = await res.text();
         const parsed = parseProperties(text);
         applyFamilyAndKidsProps(parsed);
+        applyExtraProps(parsed);
         applyPropertiesMap(parsed);
         applyLanguage(currentLang, false);
       }

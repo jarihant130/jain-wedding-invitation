@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arihant &amp; Mohini — Jain Wedding Invitation | जय जिनेन्द्र</title>
+  <!-- Rich WhatsApp / Social Link Preview (OG Tags) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arihant &amp; Mohini — Jain Wedding Invitation | जय जिनेन्द्र" />
+  <meta property="og:description" content="Tap to open the sacred Jain wedding invitation of Arihant Jain &amp; Mohini Jain. Pull the silk tassel to reveal the date, explore festivities, view venue directions, and RSVP on WhatsApp." />
+  <meta property="og:url" content="https://jarihant130.github.io/jain-wedding-invitation/" />
+  <meta property="og:image" content="https://jarihant130.github.io/jain-wedding-invitation/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta
     name="description"
     content="Tap to open the sacred Jain wedding invitation of Arihant Jain and Mohini Jain. Pull the silk tassel to reveal the date, swipe through festivities, view venue directions, and RSVP on WhatsApp."
@@ -14,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="book-closed">
   <!-- Ambient Bokeh & Drifting Rose/Jasmine Petals Layer -->
@@ -115,6 +124,7 @@
               <img src="assets/lotus-crest.jpg" alt="Sacred Jain blooming lotus emblem" class="cover-lotus-img" />
             </div>
 
+            <p id="cover-guest-pill" class="guest-greeting-pill cover-guest-pill" style="display:none;"></p>
             <p class="cover-eyebrow" data-i18n="coverEyebrow">Shubh Vivaah</p>
             <p class="cover-sub-eyebrow" data-i18n="coverSub">A Jain Wedding Invitation</p>
             <div class="cover-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
@@ -181,6 +191,7 @@
               <img src="assets/lotus-crest.jpg" alt="Sacred Lotus Crest" class="arch-crest" />
             </div>
             <p class="arch-deva deva">॥ जय जिनेन्द्र ॥</p>
+            <p id="hero-guest-pill" class="guest-greeting-pill hero-guest-pill" style="display:none;"></p>
             <p class="eyebrow" data-i18n="heroTogether">Together with their families</p>
 
             <h1 class="arch-name" data-bind="groomFirst">Arihant</h1>
@@ -267,6 +278,17 @@
           </button>
         </div>
 
+        <!-- Post-Wedding Thank You Banner (shown when postWeddingMode = true) -->
+        <div id="post-wedding-banner" class="post-wedding-banner reveal" style="display:none;">
+          <p class="eyebrow" style="color:#fff4dc;">Forever Begins · जय जिनेन्द्र</p>
+          <h3 id="post-wedding-title">Happily Married · Thank You!</h3>
+          <p id="post-wedding-message">Our hearts are overflowing with gratitude for your love, laughter, and sacred blessings.</p>
+          <div class="post-wedding-actions">
+            <a id="post-album-link" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-gold-pill" data-i18n="viewAlbumBtn">View Wedding Album</a>
+            <a id="post-film-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="watchFilmBtn">Watch Wedding Film</a>
+          </div>
+        </div>
+
         <!-- Live Countdown + Add to Google Calendar Pill -->
         <div class="countdown-block reveal">
           <p class="countdown-heading"><span data-i18n="countdownPrefix">See you on</span> <span data-bind="muhuratDateLabel">Saturday, 20 February 2027</span></p>
@@ -305,6 +327,11 @@
               </svg>
               <span data-i18n="addGcal">Add to Google Calendar</span>
             </a>
+            <button id="pushp-varsha-btn" type="button" class="btn btn-crimson-pill pushp-btn">
+              <span aria-hidden="true">🌸</span>
+              <span data-i18n="pushpBtn">Send Blessings · पुष्प वर्षा</span>
+              <span id="pushp-count-badge" class="pushp-count">108</span>
+            </button>
           </div>
         </div>
       </div>
@@ -355,6 +382,45 @@
     </section>
 
     <!-- =========================================================
+         SECTION 4B: OUR STORY / JOURNEY TIMELINE
+         ========================================================= -->
+    <section id="our-story" class="section story-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="storyEyebrow">How Forever Began</p>
+          <h2 class="section-title" data-i18n="storyTitle">Our Journey · हमारी कहानी</h2>
+        </div>
+        <div id="story-timeline" class="story-timeline reveal"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4C: PHOTO GALLERY & HASHTAG / SHARED ALBUM
+         ========================================================= -->
+    <section id="gallery" class="section gallery-section section-blush-soft">
+      <div class="container">
+        <div id="gallery-block">
+          <div class="section-header reveal">
+            <p class="eyebrow" data-i18n="galEyebrow">Cherished Moments</p>
+            <h2 class="section-title" data-i18n="galTitle">Photo Gallery · यादों की झलक</h2>
+            <p class="section-subtitle" data-i18n="galSub">Tap any photo to view it closer.</p>
+          </div>
+          <div id="photo-gallery-grid" class="photo-gallery-grid reveal"></div>
+        </div>
+
+        <div id="hashtag-album-card" class="hashtag-album-card reveal">
+          <p class="eyebrow" data-i18n="hashEyebrow">Capture &amp; Share the Joy</p>
+          <h3 id="wedding-hashtag-text" class="hashtag-display">#ArihantWedsMohini</h3>
+          <p class="hashtag-sub" data-i18n="hashSub">Tag your wedding photos &amp; reels, or upload them directly to our shared family album.</p>
+          <div class="hashtag-actions">
+            <button id="copy-hashtag-btn" type="button" class="btn btn-outline-crimson btn-sm" data-i18n="copyHashtag">Copy Hashtag</button>
+            <a id="shared-album-link" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-crimson-pill btn-sm" data-i18n="uploadAlbumBtn">Upload Wedding Photos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          SECTION 5: "WEDDING FESTIVITIES" 3D COVERFLOW CAROUSEL
          ========================================================= -->
     <section id="events" class="section festivities-section">
@@ -401,6 +467,7 @@
               <span class="swatch-dot" style="background:#f3e5cc;"></span>
               <span data-bind="receptionAttireLabel">DRESS CODE: Formal Ethnic &amp; Festive Heritage</span>
             </div>
+            <div id="reception-palette-row" class="palette-row palette-row-light" aria-label="Suggested reception outfit colors"></div>
             <div class="reception-actions">
               <a
                 id="reception-gcal-btn"
@@ -559,6 +626,57 @@
     </section>
 
     <!-- =========================================================
+         SECTION 6D: STAY, WEATHER & HELP DESK COORDINATORS
+         ========================================================= -->
+    <section id="guest-info" class="section guest-info-section section-blush-soft">
+      <div class="container">
+        <div id="stay-weather-block">
+          <div class="section-header reveal">
+            <p class="eyebrow" data-i18n="stayEyebrow">Comfort &amp; Planning</p>
+            <h2 class="section-title" data-i18n="stayTitle">Stay &amp; Weather Notes</h2>
+          </div>
+          <div id="stay-weather-grid" class="stay-weather-grid reveal"></div>
+        </div>
+
+        <div id="help-desk-block" style="margin-top:3.25rem;">
+          <div class="section-header reveal">
+            <p class="eyebrow" data-i18n="deskEyebrow">Quick Assistance</p>
+            <h2 class="section-title" data-i18n="deskTitle">Guest Help Desk · संपर्क सूत्र</h2>
+            <p class="section-subtitle" data-i18n="deskSub">Tap to call or message our family coordinators anytime.</p>
+          </div>
+          <div id="help-desk-grid" class="help-desk-grid reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6E: FUN COUPLE MINI-QUIZ
+         ========================================================= -->
+    <section id="couple-quiz" class="section quiz-section">
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="quizEyebrow">Play &amp; Smile</p>
+          <h2 class="section-title" data-i18n="quizTitle">How Well Do You Know Us?</h2>
+          <p class="section-subtitle" data-i18n="quizSub">A playful 4-question mini-quiz while you count down to the wedding!</p>
+        </div>
+        <div id="quiz-card" class="quiz-card reveal"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6F: FREQUENTLY ASKED QUESTIONS (FAQ)
+         ========================================================= -->
+    <section id="faq" class="section faq-section section-blush-soft">
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="faqEyebrow">Good to Know</p>
+          <h2 class="section-title" data-i18n="faqTitle">FAQ · अक्सर पूछे जाने वाले प्रश्न</h2>
+        </div>
+        <div id="faq-list" class="faq-list reveal"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          SECTION 7: RSVP ("WILL YOU JOIN US?") & WHATSAPP FLOW
          ========================================================= -->
     <section id="rsvp" class="section rsvp-section">
@@ -676,7 +794,7 @@
 
           <aside class="guestbook-panel reveal">
             <h3 data-i18n="wallTitle">Ashirwad Wall · शुभकामनाएँ</h3>
-            <p class="guestbook-sub" data-i18n="wallSub">Heartfelt wishes &amp; blessings from loved ones (saved locally on this device).</p>
+            <p id="wall-sub-text" class="guestbook-sub" data-i18n="wallSub">Heartfelt wishes &amp; blessings from loved ones (saved locally on this device).</p>
             <div id="blessings-list" class="blessings-list"></div>
           </aside>
         </div>
@@ -696,6 +814,13 @@
         <button id="print-invite-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="printBtn">Print Keepsake</button>
         <button id="reopen-book-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="replayBtn">Replay Book Cover</button>
         <a href="#couple-hero" class="btn btn-outline-crimson btn-sm" data-i18n="backTop">Back to Top ↑</a>
+      </div>
+      <div id="qr-keepsake" class="qr-keepsake">
+        <img id="qr-code-img" src="assets/invite-qr.png" alt="QR code to open the digital wedding invitation" width="132" height="132" />
+        <div>
+          <span class="eyebrow" style="margin:0 0 0.2rem;" data-i18n="qrEyebrow">Scan to Open Invite</span>
+          <p class="qr-note" data-i18n="qrNote">Print or scan this QR code for instant access to maps, schedule &amp; RSVP.</p>
+        </div>
       </div>
       <p class="footer-copy">
         <span data-bind="groomFirst">Arihant</span> &amp; <span data-bind="brideFirst">Mohini</span> · <span data-bind="dateRange">February 19 – 20, 2027</span>
@@ -729,8 +854,15 @@
     <span class="sr-only" id="audio-label">Music Off</span>
   </button>
 
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo preview" style="display:none;">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
