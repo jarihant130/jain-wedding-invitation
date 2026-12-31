@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="book-closed">
   <!-- Ambient Bokeh & Drifting Rose/Jasmine Petals Layer -->
@@ -132,7 +132,7 @@
           <div class="book-sheen" aria-hidden="true"></div>
         </div>
       </button>
-      <p class="book-footer-hint">जय जिनेन्द्र · Includes festive wedding music</p>
+      <p class="book-footer-hint">जय जिनेन्द्र · Includes Navkar Mantra instrumental &amp; interactive sounds</p>
     </div>
   </div>
 
@@ -664,14 +664,25 @@
     </div>
   </footer>
 
+  <!-- Official YouTube IFrame Player Host (Track 1: Navkar Mantra Instrumental) -->
+  <div id="yt-player-host" class="yt-player-host" aria-hidden="true"></div>
+  <a
+    id="yt-fallback-link"
+    class="yt-fallback-pill"
+    href="https://www.youtube.com/watch?v=mHrVUBHBnLs"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="display:none;"
+  >Listen on YouTube ↗</a>
+
   <!-- Floating Circular Music Visualizer Button (Bottom-Right, like the reel!) -->
   <button
     id="audio-toggle-btn"
     class="floating-audio-btn"
     type="button"
     aria-pressed="false"
-    aria-label="Toggle serene Jain temple music"
-    title="Toggle serene Jain temple music"
+    aria-label="Toggle Navkar Mantra instrumental background music"
+    title="Navkar Mantra (Santoor, Shehnai &amp; Sitar) — Click to toggle music"
   >
     <span class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
@@ -681,6 +692,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

@@ -1645,6 +1645,45 @@ main { position: relative; z-index: 5; }
 /* ============================================================
    FLOATING CIRCULAR AUDIO VISUALIZER BUTTON (Bottom-Right)
    ============================================================ */
+/* Official YouTube IFrame host (kept minimal and non-intrusive) */
+.yt-player-host {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  right: -9999px;
+  bottom: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yt-fallback-pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.15rem;
+  z-index: 180;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  background: var(--surface);
+  color: var(--crimson);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.yt-fallback-pill:hover {
+  background: var(--crimson);
+  color: #fff8f2;
+  transform: translateY(-1px);
+}
+
 .floating-audio-btn {
   position: fixed;
   right: 1.25rem;
