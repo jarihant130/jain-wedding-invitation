@@ -316,6 +316,20 @@
   let scrollRevealed = false;
   let lastWhatsAppMessage = '';
   let burstParticles = [];
+  let currentLang = 'en';
+  let getSymbolBlessing = (item) => item.blessing;
+  let getCardCopy = (ev) => ({
+    title: ev.title,
+    deva: ev.deva,
+    dateLabel: ev.dateLabel,
+    time: ev.time,
+    venue: ev.venue,
+    attire: ev.attire,
+    desc: ev.desc
+  });
+  let translateWeekday = (d) => d;
+  let translateMonth = (m) => m;
+  let applyLanguage = () => {};
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -442,19 +456,26 @@
     const cityState = extractCityState(config.venueAddress);
     const shortDate = String(config.dateRange || '').replace('February', 'Feb').replace('September', 'Sep');
 
+    const isHi = currentLang === 'hi';
     const map = {
       ...config,
+      muhuratDayName: isHi ? translateWeekday(config.muhuratDayName) : config.muhuratDayName,
+      muhuratMonth: isHi ? translateMonth(config.muhuratMonth) : config.muhuratMonth,
       monogram: initials,
       dateCity: city ? `${shortDate} · ${city}` : shortDate,
       venueCity: cityState ? `${config.venueName} · ${cityState}` : config.venueName,
       venueFullLine: fullVenueLine,
-      receptionEyebrow: RECEPTION_EVENT.eyebrow,
-      receptionTitle: RECEPTION_EVENT.title,
+      receptionEyebrow: isHi ? 'स्वामीवात्सल्य एवं आशीर्वाद समारोह' : RECEPTION_EVENT.eyebrow,
+      receptionTitle: isHi ? 'भव्य प्रीतिभोज (रिसेप्शन)' : RECEPTION_EVENT.title,
       receptionDeva: RECEPTION_EVENT.deva,
       receptionMeta: `${RECEPTION_EVENT.dateLabel}  ·  ${RECEPTION_EVENT.time}`,
       receptionVenue: `${RECEPTION_EVENT.venue} · ${config.venueName}`,
-      receptionDesc: RECEPTION_EVENT.desc,
-      receptionAttireLabel: `DRESS CODE: ${RECEPTION_EVENT.attire}`
+      receptionDesc: isHi
+        ? 'परिवार और मित्रों के साथ 100% शुद्ध जैन सात्विक भोजन (बिना प्याज़, लहसुन व जड़ सब्ज़ियों के) का आनंदमय समारोह।'
+        : RECEPTION_EVENT.desc,
+      receptionAttireLabel: isHi
+        ? `परिधान: ${RECEPTION_EVENT.attire}`
+        : `DRESS CODE: ${RECEPTION_EVENT.attire}`
     };
 
     $$('[data-bind]').forEach((el) => {
@@ -464,7 +485,12 @@
 
     const blessingInput = $('#guest-blessing');
     if (blessingInput) {
-      blessingInput.setAttribute('placeholder', `Share a heartfelt blessing for ${config.groomFirst} & ${config.brideFirst}...`);
+      blessingInput.setAttribute(
+        'placeholder',
+        isHi
+          ? `${config.groomFirst} एवं ${config.brideFirst} के लिए अपना आशीर्वाद लिखें...`
+          : `Share a heartfelt blessing for ${config.groomFirst} & ${config.brideFirst}...`
+      );
     }
     const coverBtn = $('#book-cover-btn');
     if (coverBtn) {
@@ -510,7 +536,9 @@
     const recGcal = $('#reception-gcal-btn');
     if (recGcal) recGcal.setAttribute('href', buildGoogleCalendarURL(RECEPTION_EVENT));
 
-    document.title = `${config.groomFirst} & ${config.brideFirst} — Jain Wedding Invitation | जय जिनेन्द्र`;
+    document.title = isHi
+      ? `${config.groomFirst} एवं ${config.brideFirst} — जैन विवाह निमंत्रण | जय जिनेन्द्र`
+      : `${config.groomFirst} & ${config.brideFirst} — Jain Wedding Invitation | जय जिनेन्द्र`;
     updateCountdown();
   }
 
@@ -607,12 +635,17 @@
     scrollWrap.classList.add('is-revealed');
     scrollBody.style.maxHeight = '';
     tasselHandle.setAttribute('aria-expanded', 'true');
-    tasselLabel.textContent = 'Date revealed ✦';
-    if (scrollInstruction) scrollInstruction.textContent = 'With love & blessings, save this auspicious date';
+    const isHi = currentLang === 'hi';
+    tasselLabel.textContent = isHi ? 'तिथि खुल चुकी है ✦' : 'Date revealed ✦';
+    if (scrollInstruction) {
+      scrollInstruction.textContent = isHi
+        ? 'सस्नेह एवं आशीर्वाद सहित इस शुभ तिथि को सुरक्षित रखें'
+        : 'With love & blessings, save this auspicious date';
+    }
     playDateRevealSFX();
     const rect = tasselHandle.getBoundingClientRect();
     spawnConfettiBurst(rect.left + rect.width / 2, Math.max(120, rect.top - 40), 52);
-    showToast(`Shubh Muhurat revealed — ${config.muhuratDateLabel}`);
+    showToast(isHi ? `शुभ मुहूर्त खुल चुका है — ${config.muhuratDateLabel}` : `Shubh Muhurat revealed — ${config.muhuratDateLabel}`);
   }
 
   let dragStartY = null;
@@ -708,7 +741,7 @@
     const active = ASHTAMANGALA.find((s) => s.id === selectedSymbolId) || ASHTAMANGALA[0];
     $('#symbol-detail-panel').innerHTML = `
       <h3>${escapeHTML(active.name)} <span class="deva" style="font-size:1.05rem; color:var(--gold); font-weight:400;">· ${escapeHTML(active.deva)}</span></h3>
-      <p>${escapeHTML(active.blessing)}</p>
+      <p>${escapeHTML(getSymbolBlessing(active))}</p>
     `;
 
     $$('[data-symbol-id]').forEach((btn) => {
@@ -727,25 +760,27 @@
   const cfDots = $('#cf-dots');
 
   function renderCoverflowCards() {
+    const isHi = currentLang === 'hi';
     cfTrack.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => {
+      const copy = getCardCopy(ev);
       const gcalURL = buildGoogleCalendarURL(ev);
       return `
-        <article class="cf-card ${ev.theme}" data-cf-index="${idx}" aria-label="${escapeHTML(ev.title)}">
+        <article class="cf-card ${ev.theme}" data-cf-index="${idx}" aria-label="${escapeHTML(copy.title)}">
           <div>
             <div class="cf-icon-badge" aria-hidden="true">${ev.icon}</div>
-            <p class="cf-date">${escapeHTML(ev.dateLabel)} · ${escapeHTML(ev.time)}</p>
-            <h3 class="cf-title">${escapeHTML(ev.title)}</h3>
-            <p class="cf-deva">${escapeHTML(ev.deva)}</p>
-            <p class="cf-meta">${escapeHTML(ev.venue)}</p>
-            <p class="cf-desc">${escapeHTML(ev.desc)}</p>
+            <p class="cf-date">${escapeHTML(copy.dateLabel)} · ${escapeHTML(copy.time)}</p>
+            <h3 class="cf-title">${escapeHTML(copy.title)}</h3>
+            <p class="cf-deva">${escapeHTML(copy.deva)}</p>
+            <p class="cf-meta">${escapeHTML(copy.venue)}</p>
+            <p class="cf-desc">${escapeHTML(copy.desc)}</p>
           </div>
           <div>
             <div class="cf-dress-chip">
               <span class="swatch-dot" style="background:${ev.swatch};"></span>
-              <span>DRESS CODE: ${escapeHTML(ev.attire)}</span>
+              <span>${isHi ? 'परिधान' : 'DRESS CODE'}: ${escapeHTML(copy.attire)}</span>
             </div>
             <div class="cf-actions">
-              <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">+ Google Calendar</a>
+              <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">${isHi ? '+ गूगल कैलेंडर' : '+ Google Calendar'}</a>
               <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
             </div>
           </div>
@@ -1615,47 +1650,48 @@
   function renderFamilySection() {
     const grid = $('#family-grid');
     if (!grid) return;
+    const isHi = currentLang === 'hi';
 
     const cards = [
       {
-        eyebrow: 'Groom’s Family',
-        title: `${config.groomFirst}’s Parivar`,
+        eyebrow: isHi ? 'वर पक्ष' : 'Groom’s Family',
+        title: isHi ? `${config.groomFirst} का परिवार` : `${config.groomFirst}’s Parivar`,
         deva: 'वर पक्ष',
         entries: [
-          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.groomGrandparents },
-          { role: 'Parents', text: config.groomParentsLine },
-          { role: 'Siblings', text: FAMILY_DETAILS.groomSiblings },
-          { role: 'From', text: FAMILY_DETAILS.groomFamilyCity }
+          { role: isHi ? 'दादा–दादी' : 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.groomGrandparents },
+          { role: isHi ? 'माता–पिता' : 'Parents', text: config.groomParentsLine },
+          { role: isHi ? 'भाई–बहन' : 'Siblings', text: FAMILY_DETAILS.groomSiblings },
+          { role: isHi ? 'निवास' : 'From', text: FAMILY_DETAILS.groomFamilyCity }
         ]
       },
       {
-        eyebrow: 'Bride’s Family',
-        title: `${config.brideFirst}’s Parivar`,
+        eyebrow: isHi ? 'वधू पक्ष' : 'Bride’s Family',
+        title: isHi ? `${config.brideFirst} का परिवार` : `${config.brideFirst}’s Parivar`,
         deva: 'वधू पक्ष',
         entries: [
-          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.brideGrandparents },
-          { role: 'Parents', text: config.brideParentsLine },
-          { role: 'Siblings', text: FAMILY_DETAILS.brideSiblings },
-          { role: 'From', text: FAMILY_DETAILS.brideFamilyCity }
+          { role: isHi ? 'दादा–दादी' : 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.brideGrandparents },
+          { role: isHi ? 'माता–पिता' : 'Parents', text: config.brideParentsLine },
+          { role: isHi ? 'भाई–बहन' : 'Siblings', text: FAMILY_DETAILS.brideSiblings },
+          { role: isHi ? 'निवास' : 'From', text: FAMILY_DETAILS.brideFamilyCity }
         ]
       },
       {
-        eyebrow: 'With Warm Regards',
-        title: 'Darshnabhilashi & Naniyal',
+        eyebrow: isHi ? 'सादर निवेदक' : 'With Warm Regards',
+        title: isHi ? 'दर्शनाभिलाषी एवं ननिहाल' : 'Darshnabhilashi & Naniyal',
         deva: 'दर्शनाभिलाषी एवं ननिहाल पक्ष',
         entries: [
-          { role: 'Darshnabhilashi (Eagerly Awaiting)', text: FAMILY_DETAILS.darshnabhilashi },
-          { role: 'Naniyal Paksh (Maternal Family)', text: FAMILY_DETAILS.naniyalPaksh }
+          { role: isHi ? 'दर्शनाभिलाषी' : 'Darshnabhilashi (Eagerly Awaiting)', text: FAMILY_DETAILS.darshnabhilashi },
+          { role: isHi ? 'ननिहाल पक्ष' : 'Naniyal Paksh (Maternal Family)', text: FAMILY_DETAILS.naniyalPaksh }
         ]
       },
       {
-        eyebrow: 'At Your Service',
-        title: 'Swagat Karta & Vineet',
+        eyebrow: isHi ? 'आपकी सेवा में' : 'At Your Service',
+        title: isHi ? 'स्वागतकर्ता एवं विनीत' : 'Swagat Karta & Vineet',
         deva: 'स्वागतकर्ता, विनीत एवं प्रतिष्ठान',
         entries: [
-          { role: 'Swagat Karta (Welcoming Hosts)', text: FAMILY_DETAILS.swagatKarta },
-          { role: 'Vineet / Contact', text: FAMILY_DETAILS.vineet },
-          { role: 'Pratishthan (Family Firm)', text: FAMILY_DETAILS.pratishthan }
+          { role: isHi ? 'स्वागतकर्ता' : 'Swagat Karta (Welcoming Hosts)', text: FAMILY_DETAILS.swagatKarta },
+          { role: isHi ? 'विनीत / संपर्क' : 'Vineet / Contact', text: FAMILY_DETAILS.vineet },
+          { role: isHi ? 'प्रतिष्ठान' : 'Pratishthan (Family Firm)', text: FAMILY_DETAILS.pratishthan }
         ]
       }
     ];
@@ -1725,6 +1761,271 @@
     if (parsedKids.length) KIDS_QUOTES = parsedKids;
   }
 
+  /* -------------------------------------------------------------------------
+     English <-> Hindi Language Converter (Zero-Reload & Persistent)
+     ------------------------------------------------------------------------- */
+  const STORAGE_KEY_LANG = 'jain_wedding_lang_v1';
+
+  const WEEKDAYS_HI = {
+    sunday: 'रविवार', monday: 'सोमवार', tuesday: 'मंगलवार',
+    wednesday: 'बुधवार', thursday: 'गुरुवार', friday: 'शुक्रवार', saturday: 'शनिवार'
+  };
+  const MONTHS_HI = {
+    january: 'जनवरी', february: 'फ़रवरी', march: 'मार्च', april: 'अप्रैल',
+    may: 'मई', june: 'जून', july: 'जुलाई', august: 'अगस्त',
+    september: 'सितंबर', october: 'अक्टूबर', november: 'नवंबर', december: 'दिसंबर'
+  };
+
+  translateWeekday = (d) => WEEKDAYS_HI[String(d || '').trim().toLowerCase()] || d;
+  translateMonth = (m) => MONTHS_HI[String(m || '').trim().toLowerCase()] || m;
+
+  const ASHTAMANGALA_HI = {
+    swastika: 'चारों गतियों में सुख-समृद्धि का प्रतीक, जिसके शीर्ष पर रत्नत्रय के तीन बिंदु और सिद्धशिला का अर्धचंद्र विराजमान है।',
+    shrivatsa: 'तीर्थंकर प्रभु के हृदय पर स्थित यह पावन चिह्न केवल ज्ञान, करुणा और अंतःकरण की शुद्धता का प्रतीक है।',
+    nandyavarta: 'नौ कोनों वाला यह मांगलिक चिह्न निरंतरता, आध्यात्मिक स्थिरता और घर में असीम शांति का संदेश देता है।',
+    vardhamanaka: 'यह पारंपरिक मिट्टी का पात्र सद्गुणों, पारिवारिक सौहार्द और आध्यात्मिक समृद्धि में निरंतर वृद्धि का प्रतीक है।',
+    bhadrasana: 'समता का यह पावन आसन परिवार में मर्यादा, आपसी सम्मान और अडिग शांति का प्रतीक है।',
+    kalasha: 'पत्तों और श्रीफल से सुसज्जित यह मंगल कलश प्रचुरता, हृदय की पवित्रता और दोनों परिवारों के आत्मीय स्वागत का प्रतीक है।',
+    minayugala: 'शांत जल में विचरण करती दो सुंदर मछलियाँ दो आत्माओं के सामंजस्य और आंतरिक विजय का प्रतीक हैं।',
+    darpana: 'स्वच्छ दर्पण सत्य को स्पष्ट रूप से दर्शाता है, जो दंपति को ईमानदारी, आत्मचिंतन और निश्छल प्रेम की प्रेरणा देता है।'
+  };
+  getSymbolBlessing = (item) => (currentLang === 'hi' && ASHTAMANGALA_HI[item.id]) ? ASHTAMANGALA_HI[item.id] : item.blessing;
+
+  const EVENT_HI = {
+    'vinayak-vidhan': {
+      title: 'विनायक स्थापना एवं मांगलिक',
+      desc: 'नवकार मंत्र जाप, जिनेंद्र वंदना और बड़े-बुजुर्गों के आशीर्वाद के साथ शुभ कार्यक्रमों का मंगल शुभारंभ।'
+    },
+    'lagan-mehendi': {
+      title: 'लग्न लेखन एवं मेहंदी उत्सव',
+      desc: 'पावन लग्न पत्रिका लेखन, आनंदमय मेहंदी की रस्म और शुद्ध सात्विक जलपान।'
+    },
+    'bhakti-sandhya': {
+      title: 'भक्ति संध्या एवं संगीत उत्सव',
+      desc: 'मधुर जैन स्तवन, भक्तिमय संगीत और पारिवारिक उत्सव। चौविहार सायं 5:30 बजे।'
+    },
+    'snatra-pooja': {
+      title: 'शांतिधारा एवं स्नात्र पूजा',
+      desc: 'विश्व शांति, सौहार्द और समस्त जीवों के कल्याण हेतु पावन प्रातःकालीन पूजा-अर्चना।'
+    },
+    'haldi-bhaat': {
+      title: 'पीठी (हल्दी) एवं मामेरा',
+      desc: 'शुभ हल्दी के मंगल आशीर्वाद और ननिहाल पक्ष का स्नेहपूर्ण मामेरा (भात) समारोह।'
+    },
+    'vivah-sanskar': {
+      title: 'पावन जैन विवाह संस्कार एवं फेरे',
+      desc: 'वरमाला, कन्यादान, हस्तमेलाप और अहिंसा व समता के पावन संकल्पों के साथ सात फेरे।'
+    }
+  };
+  getCardCopy = (ev) => {
+    const hi = currentLang === 'hi' ? EVENT_HI[ev.id] : null;
+    if (!hi) {
+      return { title: ev.title, deva: ev.deva, dateLabel: ev.dateLabel, time: ev.time, venue: ev.venue, attire: ev.attire, desc: ev.desc };
+    }
+    return {
+      title: hi.title,
+      deva: ev.deva,
+      dateLabel: ev.dateLabel,
+      time: ev.time,
+      venue: ev.venue,
+      attire: ev.attire,
+      desc: hi.desc
+    };
+  };
+
+  const I18N_HI = {
+    coverEyebrow: 'शुभ विवाह',
+    coverSub: 'जैन विवाह निमंत्रण पत्रिका',
+    coverTap: 'पत्रिका खोलने के लिए टैप करें',
+    coverHint: 'जय जिनेन्द्र · पृष्ठभूमि संगीत एवं इंटरैक्टिव ध्वनियों सहित',
+    bookOpening: 'आपका पावन निमंत्रण खुल रहा है…',
+    navDate: 'शुभ तिथि',
+    navMantra: 'मंत्र',
+    navFestivities: 'कार्यक्रम',
+    navVenue: 'स्थल',
+    navFamily: 'परिवार',
+    navRsvp: 'उपस्थिति',
+    heroTogether: 'सपरिवार सादर निमंत्रण',
+    heroSonOf: 'सुपुत्र',
+    heroDaughterOf: 'सुपुत्री',
+    heroInviteLine: 'के पावन जैन विवाह समारोह में आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है',
+    scrollCue: 'नीचे देखें',
+    stdEyebrow: 'शुभ तिथि सुरक्षित करें',
+    stdTitle: 'तिथि देखने हेतु खींचें',
+    stdInstruction: 'शुभ विवाह तिथि देखने के लिए रेशमी लटकन को नीचे खींचें या टैप करें',
+    scrollDetailPrefix: 'फेरे एवं शुभ मुहूर्त:',
+    tasselPull: 'खोलने हेतु खींचें',
+    countdownPrefix: 'मिलते हैं',
+    cdDays: 'दिन',
+    cdHrs: 'घंटे',
+    cdMin: 'मिनट',
+    cdSec: 'सेकंड',
+    addGcal: 'गूगल कैलेंडर में जोड़ें',
+    mantraEyebrow: 'परम पावन नवकार महामंत्र',
+    mantraMeaning: 'अरिहंतों को नमस्कार, सिद्धों को नमस्कार, आचार्यों को नमस्कार, उपाध्यायों को नमस्कार, और विश्व के सभी साधुओं को नमस्कार।',
+    ashtaEyebrow: 'पावन जैन प्रतीक',
+    ashtaTitle: 'अष्टमंगल · आठ शुभ प्रतीक',
+    ashtaSub: 'वर-वधू के लिए मंगल आशीर्वाद पढ़ने हेतु किसी भी प्रतीक पर टैप करें।',
+    festEyebrow: 'उत्सवों की झलक',
+    festTitle: 'वैवाहिक मांगलिक कार्यक्रम',
+    festHint: 'सभी कार्यक्रम और परिधान देखने हेतु स्वाइप करें या तीर पर क्लिक करें',
+    saveGcal: '+ गूगल कैलेंडर में सहेजें',
+    locEyebrow: 'विवाह स्थल',
+    locTitle: 'कैसे पहुँचें',
+    venueBadge: 'शुद्ध सात्विक विवाह स्थल',
+    mapPinLabel: 'गूगल मैप्स लोकेशन पिन',
+    openMaps: 'मैप्स में खोलें →',
+    getDirections: 'दिशा-निर्देश देखें',
+    copyAddress: 'पता कॉपी करें',
+    kitchenTitle: 'शुद्ध जैन सात्विक रसोई',
+    kitchenItem2Label: 'चौविहार (सूर्यास्त पूर्व भोजन):',
+    kitchenItem2Before: 'प्रतिदिन सायं',
+    kitchenItem2After: 'से विशेष व्यवस्था उपलब्ध है।',
+    travelTitle: 'यात्रा एवं परिधान सूचना',
+    venueAddrLabel: 'स्थल का पता:',
+    viewMaps: 'गूगल मैप्स पर देखें',
+    byAirLabel: 'हवाई मार्ग द्वारा:',
+    byRailLabel: 'रेल मार्ग द्वारा:',
+    famEyebrow: 'स्नेह एवं आशीर्वाद सहित',
+    famTitle: 'सपरिवार निमंत्रण',
+    famSubBefore: 'दोनों परिवार आपको',
+    famSubAfter: 'को आशीर्वाद देने हेतु सस्नेह आमंत्रित करते हैं।',
+    kidsEyebrow: 'नन्हे मेहमानों की पुकार',
+    kidsTitle: 'बाल मनुहार',
+    kidsSub: 'नाच, मिठाई और बिना होमवर्क के उत्सव के लिए नन्हे-मुन्नों की प्यारी गुज़ारिश!',
+    rsvpEyebrow: 'कृपया सूचित करें',
+    rsvpTitle: 'क्या आप पधार रहे हैं?',
+    rsvpSubBefore: 'कृपया',
+    rsvpSubAfter: 'तक अपनी उपस्थिति की पुष्टि करें, ताकि हम आपके आवास और सात्विक भोजन की उत्तम व्यवस्था कर सकें।',
+    rsvpNameLabel: 'पूरा नाम / परिवार का नाम *',
+    rsvpContactLabel: 'ईमेल या मोबाइल नंबर *',
+    rsvpCountLabel: 'अतिथियों की संख्या',
+    opt1Guest: '1 अतिथि',
+    opt2Guests: '2 अतिथि',
+    opt3Guests: '3 अतिथि',
+    opt4Guests: '4 अतिथि',
+    opt5Guests: '5+ परिवार सदस्य',
+    rsvpAttendLabel: 'क्या आप समारोह में सम्मिलित होंगे?',
+    optYes: 'सपरिवार हर्ष सहित पधार रहे हैं',
+    optNo: 'दूर से हार्दिक आशीर्वाद भेज रहे हैं',
+    rsvpCeremoniesLabel: 'वे कार्यक्रम जिनमें आप पधारेंगे',
+    evPill1: 'मांगलिक एवं मेहंदी',
+    evPill2: 'भक्ति संध्या',
+    evPill3: 'स्नात्र पूजा',
+    evPill4: 'विवाह एवं रिसेप्शन',
+    rsvpDiningLabel: 'जैन भोजन एवं नियम प्राथमिकता',
+    dineOpt1: 'शुद्ध जैन सात्विक (बिना प्याज़ / लहसुन / ज़मीकंद)',
+    dineOpt2: 'चौविहार / सूर्यास्त पूर्व भोजन (सायं 5:30 बजे)',
+    dineOpt3: 'उपवास व्यवस्था (गर्म उबला जल)',
+    dineOpt4: 'बिना जड़ सब्ज़ी + वीगन / डेयरी-मुक्त',
+    rsvpBlessingLabel: 'आपका आशीर्वाद / शुभकामना संदेश',
+    rsvpSubmit: 'व्हाट्सएप RSVP पर आगे बढ़ें',
+    confThanks: 'धन्यवाद',
+    waReadyLabel: 'व्हाट्सएप पर भेजने के लिए तैयार',
+    waSendBtn: 'व्हाट्सएप पर RSVP भेजें',
+    copyMsg: 'संदेश कॉपी करें',
+    submitAnother: 'एक और उत्तर भरें',
+    wallTitle: 'आशीर्वाद दीवार · शुभकामनाएँ',
+    wallSub: 'प्रियजनों के स्नेहपूर्ण आशीर्वाद एवं शुभकामनाएँ (इसी डिवाइस पर सुरक्षित)।',
+    printBtn: 'प्रिंट करें',
+    replayBtn: 'कवर फिर से देखें',
+    backTop: 'ऊपर जाएँ ↑'
+  };
+
+  const I18N_HTML_HI = {
+    mantraQuote: '“सभी आत्माएँ एक-दूसरे की सेवा करती हैं।” — <em>तत्त्वार्थ सूत्र</em>',
+    kitchenItem1: '<strong>100% शुद्ध जैन शाकाहारी:</strong> बिना प्याज़, लहसुन और जड़ सब्ज़ियों के शुद्ध रूप से निर्मित।',
+    kitchenItem3: '<strong>उपवास एवं तपस्या व्यवस्था:</strong> गर्म उबला जल एवं सात्विक फलाहार अनुरोध पर उपलब्ध।',
+    kitchenItem4: '<strong>जीवदया एवं सादगीपूर्ण सजावट:</strong> प्राकृतिक पुष्प, न्यूनतम प्लास्टिक एवं करुणामय आतिथ्य।',
+    templeEtiquette: '<strong>मंदिर मर्यादा:</strong> प्रातःकालीन <em>स्नात्र पूजा</em> के समय मर्यादित पारंपरिक परिधान अपेक्षित हैं।',
+    waHint: 'ऊपर टैप करने पर व्हाट्सएप संदेश पहले से भरा हुआ खुलेगा—कृपया पुष्टि हेतु <strong>Send</strong> दबाएँ।',
+    footerNote: 'आपकी उपस्थिति और हार्दिक आशीर्वाद ही हमारे लिए सबसे बड़ा उपहार है। कृपया उपहार न लाएँ; <em>जीवदया</em> के निमित्त एक छोटा योगदान सराहनीय रहेगा।'
+  };
+
+  const I18N_PLACEHOLDER_HI = {
+    rsvpNamePh: 'उदा., श्री अमित एवं कविता शाह'
+  };
+
+  // Capture original English strings losslessly once on boot
+  const I18N_EN = {};
+  const I18N_HTML_EN = {};
+  const I18N_PLACEHOLDER_EN = {};
+  $$('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N_EN[key] === undefined) I18N_EN[key] = el.textContent;
+  });
+  $$('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (I18N_HTML_EN[key] === undefined) I18N_HTML_EN[key] = el.innerHTML;
+  });
+  $$('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (I18N_PLACEHOLDER_EN[key] === undefined) I18N_PLACEHOLDER_EN[key] = el.getAttribute('placeholder') || '';
+  });
+
+  applyLanguage = (lang, announce) => {
+    currentLang = lang === 'hi' ? 'hi' : 'en';
+    const isHi = currentLang === 'hi';
+    document.documentElement.lang = currentLang;
+    document.body.classList.toggle('lang-hi', isHi);
+
+    try { localStorage.setItem(STORAGE_KEY_LANG, currentLang); } catch (_) {}
+
+    // Sync active pill highlights on both book & nav toggles
+    $$('[data-lang-opt]').forEach((opt) => {
+      opt.classList.toggle('is-active', opt.getAttribute('data-lang-opt') === currentLang);
+    });
+
+    $$('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      const next = isHi ? (I18N_HI[key] ?? I18N_EN[key]) : I18N_EN[key];
+      if (next !== undefined) el.textContent = next;
+    });
+
+    $$('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      const next = isHi ? (I18N_HTML_HI[key] ?? I18N_HTML_EN[key]) : I18N_HTML_EN[key];
+      if (next !== undefined) el.innerHTML = next;
+    });
+
+    $$('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const next = isHi ? (I18N_PLACEHOLDER_HI[key] ?? I18N_PLACEHOLDER_EN[key]) : I18N_PLACEHOLDER_EN[key];
+      if (next !== undefined) el.setAttribute('placeholder', next);
+    });
+
+    if (scrollRevealed) {
+      if (tasselLabel) tasselLabel.textContent = isHi ? 'तिथि खुल चुकी है ✦' : 'Date revealed ✦';
+      if (scrollInstruction) {
+        scrollInstruction.textContent = isHi
+          ? 'सस्नेह एवं आशीर्वाद सहित इस शुभ तिथि को सुरक्षित रखें'
+          : 'With love & blessings, save this auspicious date';
+      }
+    }
+
+    applyConfigToDOM();
+    renderAshtamangala();
+    renderCoverflowCards();
+    renderFamilySection();
+    renderKidsQuotes();
+
+    if (announce) {
+      showToast(isHi ? 'भाषा हिंदी में बदल गई है' : 'Language switched to English');
+    }
+  };
+
+  $$('[data-lang-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'hi' ? 'en' : 'hi', true);
+    });
+  });
+
+  // Restore guest's last selected language if saved
+  try {
+    const savedLang = localStorage.getItem(STORAGE_KEY_LANG);
+    if (savedLang === 'hi') currentLang = 'hi';
+  } catch (_) {}
+
   async function loadPropertiesFile() {
     if (window.location.protocol === 'file:' || typeof fetch !== 'function') {
       loadYouTubeAPI();
@@ -1737,6 +2038,7 @@
         const parsed = parseProperties(text);
         applyFamilyAndKidsProps(parsed);
         applyPropertiesMap(parsed);
+        applyLanguage(currentLang, false);
       }
     } catch (_) {
       // Offline / standalone fallback uses built-in defaults
@@ -1749,9 +2051,7 @@
     }
   }
 
-  // Initialize dynamic config bindings immediately, then sync wedding.properties
-  applyConfigToDOM();
-  renderFamilySection();
-  renderKidsQuotes();
+  // Initialize dynamic config bindings immediately, apply saved language, then sync wedding.properties
+  applyLanguage(currentLang, false);
   loadPropertiesFile();
 })();
