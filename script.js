@@ -16,10 +16,10 @@
   // Changing venueName or venueAddress automatically updates Scroll, Reception,
   // Google Maps links & embed, Copy Address, Google Calendar locations, and Travel notes.
   const INVITATION_CONFIG = {
-    groomFirst: 'Aarav',
-    groomFull: 'Aarav Doshi',
-    brideFirst: 'Ananya',
-    brideFull: 'Ananya Kothari',
+    groomFirst: 'Arihant',
+    groomFull: 'Arihant Jain',
+    brideFirst: 'Mohini',
+    brideFull: 'Mohini Jain',
     groomParentsLine: 'Smt. Meera & Shri Rajesh Doshi',
     brideParentsLine: 'Smt. Sunita & Shri Vikram Kothari',
     grandparents: 'With the eternal blessings of Late Shri Chandrakantbhai & Smt. Shantaben Doshi',
@@ -46,7 +46,7 @@
     {
       name: 'Shri Pravin & Rekha Sanghvi',
       relation: 'Mumbai · Family Elders',
-      message: 'Jai Jinendra! May Arihant Bhagwan shower endless peace, right faith, and joyful harmony upon Aarav and Ananya as they walk this sacred path together.'
+      message: 'Jai Jinendra! May Arihant Bhagwan shower endless peace, right faith, and joyful harmony upon Arihant and Mohini as they walk this sacred path together.'
     },
     {
       name: 'Dr. Kavita & Nilesh Jain',
