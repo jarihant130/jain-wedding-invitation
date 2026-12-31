@@ -2588,6 +2588,214 @@ body.lang-hi .nav-links {
   color: var(--text-secondary);
 }
 
+/* Optional Shagun / Jivdaya UPI Card */
+.upi-section {
+  scroll-margin-top: 72px;
+}
+
+.upi-optional-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  background: rgba(152, 24, 60, 0.07);
+  color: var(--crimson);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.upi-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.upi-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(189, 143, 62, 0.2);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.upi-qr-col {
+  text-align: center;
+}
+
+.upi-qr-frame {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 0.65rem;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fffaf4;
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 10px 26px rgba(104, 15, 42, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upi-qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.upi-qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 0.5rem;
+  color: var(--text-muted);
+}
+
+.upi-qr-placeholder span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(152, 24, 60, 0.09);
+  color: var(--crimson);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.upi-qr-placeholder strong {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--crimson);
+}
+
+.upi-qr-placeholder small {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.upi-scan-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.upi-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.upi-payee-box strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--crimson);
+}
+
+.upi-id-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  background: #fff9f2;
+  border: 1px dashed rgba(189, 143, 62, 0.55);
+}
+
+.upi-id-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.upi-amount-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: 0.2rem;
+}
+
+.upi-amt-chip {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  background: #fffaf4;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.upi-amt-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--crimson);
+}
+
+.upi-amt-chip.is-active {
+  background: linear-gradient(145deg, #98183c 0%, #680b26 100%);
+  border-color: #680b26;
+  color: #fff6e0;
+}
+
+.upi-pay-btn {
+  text-align: center;
+  justify-content: center;
+}
+
+.upi-soft-note {
+  margin: -0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.rsvp-upi-nudge {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.rsvp-upi-nudge a {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .upi-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.2rem;
+    gap: 1.35rem;
+  }
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
@@ -3403,6 +3611,7 @@ body.lang-hi .nav-links {
                   <span data-i18n="waSendBtn">Send RSVP on WhatsApp</span>
                 </a>
                 <p class="wa-hint" data-i18n-html="waHint">Tapping above opens WhatsApp with your details pre-filled—please press <strong>Send</strong> to complete your RSVP.</p>
+                <p id="rsvp-upi-nudge" class="rsvp-upi-nudge" style="display:none;"><a href="#shagun-upi" data-i18n="rsvpUpiNudge">Sending blessings from afar? Optional Shagun / Jivdaya via UPI ↓</a></p>
                 <div class="wa-secondary-row">
                   <button id="copy-rsvp-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="copyMsg">Copy Message</button>
                   <button id="rsvp-edit-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="submitAnother">Submit Another Response</button>
@@ -3416,6 +3625,66 @@ body.lang-hi .nav-links {
             <p id="wall-sub-text" class="guestbook-sub" data-i18n="wallSub">Heartfelt wishes &amp; blessings from loved ones (saved locally on this device).</p>
             <div id="blessings-list" class="blessings-list"></div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: OPTIONAL SHAGUN / JIVDAYA (UPI & QR CODE)
+         ========================================================= -->
+    <section id="shagun-upi" class="section upi-section section-blush-soft">
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <span class="upi-optional-badge" data-i18n="upiBadge">Optional · Sending Blessings from Afar</span>
+          <h2 class="section-title" data-i18n="upiTitle">Shagun &amp; Jivdaya · शगुन एवं जीवदया</h2>
+          <p class="section-subtitle" data-i18n="upiSub">
+            Your presence and sincere blessings are the greatest gift. If you are unable to attend in person and still wish to send shagun or contribute toward Jivdaya, you may use the optional UPI details below.
+          </p>
+        </div>
+
+        <div class="upi-card reveal">
+          <div class="upi-qr-col">
+            <div class="upi-qr-frame">
+              <img id="upi-qr-img" src="" alt="UPI QR code for optional shagun or Jivdaya blessing" style="display:none;" />
+              <div id="upi-qr-placeholder" class="upi-qr-placeholder">
+                <span aria-hidden="true">₹</span>
+                <strong data-i18n="upiQrPlaceholderTitle">UPI QR Ready</strong>
+                <small data-i18n="upiQrPlaceholderSub">Set upiId or upload assets/upi-qr.png in wedding.properties</small>
+              </div>
+            </div>
+            <p class="upi-scan-note" data-i18n="upiScanNote">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+          </div>
+
+          <div class="upi-info-col">
+            <div class="upi-payee-box">
+              <span class="family-role" data-i18n="upiPayeeLabel">Payee Name</span>
+              <strong id="upi-payee-name">Arihant Jain</strong>
+            </div>
+
+            <div class="upi-id-box">
+              <div>
+                <span class="family-role" data-i18n="upiIdLabel">UPI ID</span>
+                <code id="upi-id-text" class="upi-id-code">YOUR_UPI_ID@upi</code>
+              </div>
+              <button id="copy-upi-btn" type="button" class="btn btn-outline-crimson btn-sm" data-i18n="copyUpiBtn">Copy UPI ID</button>
+            </div>
+
+            <div class="upi-amount-wrap">
+              <span class="family-role" data-i18n="upiAmountLabel">Optional Amount (INR)</span>
+              <div class="upi-amount-chips" role="group" aria-label="Optional shagun amount">
+                <button type="button" class="upi-amt-chip is-active" data-upi-amt="" data-i18n="upiAmtAny">Any</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="501">₹501</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="1100">₹1,100</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="2100">₹2,100</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="5100">₹5,100</button>
+              </div>
+            </div>
+
+            <a id="upi-pay-link" href="#shagun-upi" class="btn btn-crimson-pill btn-full upi-pay-btn">
+              <span data-i18n="upiPayBtn">Pay via UPI App</span>
+            </a>
+            <p class="upi-soft-note" data-i18n="upiSoftNote">100% optional — your prayers and warm wishes mean everything to our families.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -3818,6 +4087,7 @@ body.lang-hi .nav-links {
   let renderPaletteChips = () => '';
   let onRsvpSharedBlessing = () => {};
   let renderAllExtraFeatures = () => {};
+  let isUpiEnabledHook = () => true;
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -4462,6 +4732,8 @@ body.lang-hi .nav-links {
       : `Thank you for your heartfelt blessings from afar. Tap below to share your note on WhatsApp.`;
     $('#wa-message-preview').textContent = lastWhatsAppMessage;
     $('#whatsapp-rsvp-link').setAttribute('href', waURL);
+    const upiNudge = $('#rsvp-upi-nudge');
+    if (upiNudge) upiNudge.style.display = (!attending && isUpiEnabledHook()) ? 'block' : 'none';
 
     rsvpForm.style.display = 'none';
     confirmation.style.display = 'block';
@@ -5443,7 +5715,21 @@ body.lang-hi .nav-links {
     faqEyebrow: 'महत्वपूर्ण जानकारी',
     faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
     qrEyebrow: 'स्कैन करके पत्रिका खोलें',
-    qrNote: 'लोकेशन मैप, कार्यक्रम व RSVP के लिए यह QR कोड प्रिंट या स्कैन करें।'
+    qrNote: 'लोकेशन मैप, कार्यक्रम व RSVP के लिए यह QR कोड प्रिंट या स्कैन करें।',
+    upiBadge: 'ऐच्छिक · दूर से आशीर्वाद भेजें',
+    upiTitle: 'शगुन एवं जीवदया',
+    upiSub: 'आपकी उपस्थिति और हार्दिक आशीर्वाद ही सबसे बड़ा उपहार है। यदि आप किसी कारणवश पधार नहीं पा रहे हैं और फिर भी शगुन या जीवदया में सहयोग करना चाहते हैं, तो नीचे दिए गए ऐच्छिक UPI विवरण का उपयोग कर सकते हैं।',
+    upiQrPlaceholderTitle: 'UPI QR तैयार',
+    upiQrPlaceholderSub: 'wedding.properties में upiId लिखें या assets/upi-qr.png अपलोड करें',
+    upiScanNote: 'GPay, PhonePe, Paytm या BHIM से स्कैन करें',
+    upiPayeeLabel: 'प्राप्तकर्ता का नाम',
+    upiIdLabel: 'UPI आईडी',
+    copyUpiBtn: 'UPI कॉपी करें',
+    upiAmountLabel: 'ऐच्छिक राशि (₹)',
+    upiAmtAny: 'कोई भी',
+    upiPayBtn: 'UPI ऐप से भेजें',
+    upiSoftNote: 'पूर्णतः ऐच्छिक — आपकी दुआएँ और आशीर्वाद हमारे लिए सर्वोपरि हैं।',
+    rsvpUpiNudge: 'दूर से आशीर्वाद भेज रहे हैं? ऐच्छिक शगुन / जीवदया (UPI) ↓'
   };
 
   const I18N_HTML_HI = {
@@ -5559,6 +5845,7 @@ body.lang-hi .nav-links {
     enableQrKeepsake: true,
     enableFamilySection: true,
     enableBalManuhar: true,
+    enableUpiShagun: true,
     enableSharedBlessings: false,
     postWeddingMode: false
   };
@@ -5573,6 +5860,10 @@ body.lang-hi .nav-links {
     qrTargetURL: 'https://jarihant130.github.io/jain-wedding-invitation/',
     ogImageURL: 'https://jarihant130.github.io/jain-wedding-invitation/assets/og-preview.jpg',
     sharedBlessingsEndpoint: '',
+    upiId: 'YOUR_UPI_ID@upi',
+    upiPayeeName: 'Arihant Jain',
+    upiNote: 'Shagun / Jivdaya Blessings - Arihant & Mohini Wedding',
+    upiQrImage: '',
     postWeddingTitle: 'Happily Married · Thank You!',
     postWeddingMessage: 'Our hearts are overflowing with gratitude for your love, laughter, and sacred blessings. Relive our favorite moments below!',
     weddingAlbumURL: 'https://photos.google.com/',
@@ -5685,9 +5976,10 @@ body.lang-hi .nav-links {
 
     ['guestGreetingPrefix', 'guestGreetingPrefixHi', 'weddingHashtag', 'sharedAlbumURL', 'sharedAlbumLabel',
      'qrTargetURL', 'ogImageURL', 'sharedBlessingsEndpoint', 'postWeddingTitle', 'postWeddingMessage',
-     'weddingAlbumURL', 'weddingFilmURL', 'weatherTemp', 'weatherSummary', 'weatherTip', 'paletteReception'
+     'weddingAlbumURL', 'weddingFilmURL', 'weatherTemp', 'weatherSummary', 'weatherTip', 'paletteReception',
+     'upiId', 'upiPayeeName', 'upiNote', 'upiQrImage'
     ].forEach((k) => {
-      if (props[k] !== undefined && (k === 'sharedBlessingsEndpoint' || props[k] !== '')) {
+      if (props[k] !== undefined && (k === 'sharedBlessingsEndpoint' || k === 'upiQrImage' || props[k] !== '')) {
         EXTRA_DATA[k] = props[k];
       }
     });
@@ -5781,6 +6073,8 @@ body.lang-hi .nav-links {
       famNav.parentElement.style.display = FEATURE_FLAGS.enableFamilySection ? '' : 'none';
     }
     showEl('#bal-manuhar', FEATURE_FLAGS.enableBalManuhar);
+    showEl('#shagun-upi', FEATURE_FLAGS.enableUpiShagun);
+    if (!FEATURE_FLAGS.enableUpiShagun) showEl('#rsvp-upi-nudge', false);
 
     // Post-Wedding Thank You Mode toggles countdown <-> banner
     showEl('#post-wedding-banner', FEATURE_FLAGS.postWeddingMode, 'block');
@@ -6112,6 +6406,108 @@ body.lang-hi .nav-links {
     }).catch(() => {});
   };
 
+
+  isUpiEnabledHook = () => Boolean(FEATURE_FLAGS.enableUpiShagun);
+  let selectedUpiAmount = '';
+
+  function isRealUpiId(id) {
+    const clean = String(id || '').trim();
+    return Boolean(clean) && !/YOUR_UPI_ID/i.test(clean) && /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/.test(clean);
+  }
+
+  function buildUpiURI() {
+    const params = new URLSearchParams({
+      pa: String(EXTRA_DATA.upiId || '').trim(),
+      pn: String(EXTRA_DATA.upiPayeeName || config.groomFull || 'Arihant Jain').trim(),
+      tn: String(EXTRA_DATA.upiNote || 'Wedding Blessings').trim(),
+      cu: 'INR'
+    });
+    if (selectedUpiAmount) params.set('am', selectedUpiAmount);
+    return `upi://pay?${params.toString()}`;
+  }
+
+  function renderUpiShagun() {
+    if (!FEATURE_FLAGS.enableUpiShagun) return;
+    const payeeEl = $('#upi-payee-name');
+    const idEl = $('#upi-id-text');
+    const qrImg = $('#upi-qr-img');
+    const qrPh = $('#upi-qr-placeholder');
+    const payLink = $('#upi-pay-link');
+    const upiId = String(EXTRA_DATA.upiId || '').trim();
+    const customQr = String(EXTRA_DATA.upiQrImage || '').trim();
+    const hasValidUpi = isRealUpiId(upiId);
+
+    if (payeeEl) payeeEl.textContent = EXTRA_DATA.upiPayeeName || config.groomFull;
+    if (idEl) idEl.textContent = upiId || 'YOUR_UPI_ID@upi';
+
+    if (payLink) {
+      if (hasValidUpi) {
+        payLink.setAttribute('href', buildUpiURI());
+      } else {
+        payLink.setAttribute('href', '#shagun-upi');
+      }
+    }
+
+    if (qrImg && qrPh) {
+      if (customQr) {
+        qrImg.setAttribute('src', customQr);
+        qrImg.style.display = 'block';
+        qrPh.style.display = 'none';
+      } else if (hasValidUpi) {
+        const upiUri = buildUpiURI();
+        qrImg.setAttribute(
+          'src',
+          `https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=6d102a&bgcolor=fffaf4&data=${encodeURIComponent(upiUri)}`
+        );
+        qrImg.style.display = 'block';
+        qrPh.style.display = 'none';
+      } else {
+        qrImg.removeAttribute('src');
+        qrImg.style.display = 'none';
+        qrPh.style.display = 'flex';
+      }
+    }
+  }
+
+  $$('.upi-amt-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectedUpiAmount = chip.getAttribute('data-upi-amt') || '';
+      $$('.upi-amt-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+      renderUpiShagun();
+    });
+  });
+
+  const copyUpiBtn = $('#copy-upi-btn');
+  if (copyUpiBtn) {
+    copyUpiBtn.addEventListener('click', async () => {
+      const upiId = String(EXTRA_DATA.upiId || '').trim();
+      if (!isRealUpiId(upiId)) {
+        showToast(currentLang === 'hi'
+          ? 'कृपया पहले wedding.properties में अपना असली UPI ID जोड़ें।'
+          : 'Please set your real upiId in wedding.properties first.');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(upiId);
+        showToast(currentLang === 'hi' ? `UPI ID कॉपी हुआ: ${upiId}` : `Copied UPI ID: ${upiId}`);
+      } catch (_) {
+        showToast(upiId);
+      }
+    });
+  }
+
+  const upiPayLink = $('#upi-pay-link');
+  if (upiPayLink) {
+    upiPayLink.addEventListener('click', (e) => {
+      if (!isRealUpiId(EXTRA_DATA.upiId)) {
+        e.preventDefault();
+        showToast(currentLang === 'hi'
+          ? 'कृपया पहले wedding.properties में अपना असली UPI ID सेट करें।'
+          : 'Please update upiId in wedding.properties to enable instant UPI apps.');
+      }
+    });
+  }
+
   renderAllExtraFeatures = () => {
     applyFeatureVisibility();
     renderGuestGreeting();
@@ -6126,6 +6522,7 @@ body.lang-hi .nav-links {
     renderFaq();
     renderQrKeepsake();
     renderPostWeddingBanner();
+    renderUpiShagun();
     loadSharedBlessingsOnce();
   };
 

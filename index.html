@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body class="book-closed">
   <!-- Ambient Bokeh & Drifting Rose/Jasmine Petals Layer -->
@@ -784,6 +784,7 @@
                   <span data-i18n="waSendBtn">Send RSVP on WhatsApp</span>
                 </a>
                 <p class="wa-hint" data-i18n-html="waHint">Tapping above opens WhatsApp with your details pre-filled—please press <strong>Send</strong> to complete your RSVP.</p>
+                <p id="rsvp-upi-nudge" class="rsvp-upi-nudge" style="display:none;"><a href="#shagun-upi" data-i18n="rsvpUpiNudge">Sending blessings from afar? Optional Shagun / Jivdaya via UPI ↓</a></p>
                 <div class="wa-secondary-row">
                   <button id="copy-rsvp-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="copyMsg">Copy Message</button>
                   <button id="rsvp-edit-btn" class="btn btn-outline-crimson btn-sm" type="button" data-i18n="submitAnother">Submit Another Response</button>
@@ -797,6 +798,66 @@
             <p id="wall-sub-text" class="guestbook-sub" data-i18n="wallSub">Heartfelt wishes &amp; blessings from loved ones (saved locally on this device).</p>
             <div id="blessings-list" class="blessings-list"></div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: OPTIONAL SHAGUN / JIVDAYA (UPI & QR CODE)
+         ========================================================= -->
+    <section id="shagun-upi" class="section upi-section section-blush-soft">
+      <div class="container-narrow">
+        <div class="section-header reveal">
+          <span class="upi-optional-badge" data-i18n="upiBadge">Optional · Sending Blessings from Afar</span>
+          <h2 class="section-title" data-i18n="upiTitle">Shagun &amp; Jivdaya · शगुन एवं जीवदया</h2>
+          <p class="section-subtitle" data-i18n="upiSub">
+            Your presence and sincere blessings are the greatest gift. If you are unable to attend in person and still wish to send shagun or contribute toward Jivdaya, you may use the optional UPI details below.
+          </p>
+        </div>
+
+        <div class="upi-card reveal">
+          <div class="upi-qr-col">
+            <div class="upi-qr-frame">
+              <img id="upi-qr-img" src="" alt="UPI QR code for optional shagun or Jivdaya blessing" style="display:none;" />
+              <div id="upi-qr-placeholder" class="upi-qr-placeholder">
+                <span aria-hidden="true">₹</span>
+                <strong data-i18n="upiQrPlaceholderTitle">UPI QR Ready</strong>
+                <small data-i18n="upiQrPlaceholderSub">Set upiId or upload assets/upi-qr.png in wedding.properties</small>
+              </div>
+            </div>
+            <p class="upi-scan-note" data-i18n="upiScanNote">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+          </div>
+
+          <div class="upi-info-col">
+            <div class="upi-payee-box">
+              <span class="family-role" data-i18n="upiPayeeLabel">Payee Name</span>
+              <strong id="upi-payee-name">Arihant Jain</strong>
+            </div>
+
+            <div class="upi-id-box">
+              <div>
+                <span class="family-role" data-i18n="upiIdLabel">UPI ID</span>
+                <code id="upi-id-text" class="upi-id-code">YOUR_UPI_ID@upi</code>
+              </div>
+              <button id="copy-upi-btn" type="button" class="btn btn-outline-crimson btn-sm" data-i18n="copyUpiBtn">Copy UPI ID</button>
+            </div>
+
+            <div class="upi-amount-wrap">
+              <span class="family-role" data-i18n="upiAmountLabel">Optional Amount (INR)</span>
+              <div class="upi-amount-chips" role="group" aria-label="Optional shagun amount">
+                <button type="button" class="upi-amt-chip is-active" data-upi-amt="" data-i18n="upiAmtAny">Any</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="501">₹501</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="1100">₹1,100</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="2100">₹2,100</button>
+                <button type="button" class="upi-amt-chip" data-upi-amt="5100">₹5,100</button>
+              </div>
+            </div>
+
+            <a id="upi-pay-link" href="#shagun-upi" class="btn btn-crimson-pill btn-full upi-pay-btn">
+              <span data-i18n="upiPayBtn">Pay via UPI App</span>
+            </a>
+            <p class="upi-soft-note" data-i18n="upiSoftNote">100% optional — your prayers and warm wishes mean everything to our families.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -863,6 +924,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

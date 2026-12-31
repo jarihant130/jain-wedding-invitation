@@ -2566,6 +2566,214 @@ body.lang-hi .nav-links {
   color: var(--text-secondary);
 }
 
+/* Optional Shagun / Jivdaya UPI Card */
+.upi-section {
+  scroll-margin-top: 72px;
+}
+
+.upi-optional-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  background: rgba(152, 24, 60, 0.07);
+  color: var(--crimson);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.upi-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.upi-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(189, 143, 62, 0.2);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.upi-qr-col {
+  text-align: center;
+}
+
+.upi-qr-frame {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 0.65rem;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fffaf4;
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 10px 26px rgba(104, 15, 42, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upi-qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.upi-qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 0.5rem;
+  color: var(--text-muted);
+}
+
+.upi-qr-placeholder span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(152, 24, 60, 0.09);
+  color: var(--crimson);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.upi-qr-placeholder strong {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--crimson);
+}
+
+.upi-qr-placeholder small {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.upi-scan-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.upi-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.upi-payee-box strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--crimson);
+}
+
+.upi-id-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  background: #fff9f2;
+  border: 1px dashed rgba(189, 143, 62, 0.55);
+}
+
+.upi-id-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.upi-amount-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: 0.2rem;
+}
+
+.upi-amt-chip {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  background: #fffaf4;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.upi-amt-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--crimson);
+}
+
+.upi-amt-chip.is-active {
+  background: linear-gradient(145deg, #98183c 0%, #680b26 100%);
+  border-color: #680b26;
+  color: #fff6e0;
+}
+
+.upi-pay-btn {
+  text-align: center;
+  justify-content: center;
+}
+
+.upi-soft-note {
+  margin: -0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.rsvp-upi-nudge {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.rsvp-upi-nudge a {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .upi-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.2rem;
+    gap: 1.35rem;
+  }
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
