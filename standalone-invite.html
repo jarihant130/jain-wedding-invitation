@@ -1787,10 +1787,204 @@ main { position: relative; z-index: 5; }
 @keyframes eqBounce { 0%, 100% { height: 5px; } 50% { height: 17px; } }
 
 /* ============================================================
+   FULL FAMILY DETAILS (PARIVAR) & BAL MANUHAR (KIDS' CORNER)
+   ============================================================ */
+.family-section,
+.kids-section {
+  scroll-margin-top: 72px;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.family-card {
+  background: var(--surface);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 20px;
+  padding: 1.7rem 1.6rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: transform 0.3s var(--ease-silk), box-shadow 0.3s ease;
+}
+
+.family-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(189, 143, 62, 0.2);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.family-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(104, 15, 42, 0.12);
+}
+
+.family-card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.28rem;
+}
+
+.family-card-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--crimson);
+  margin: 0 0 0.15rem;
+  line-height: 1.25;
+}
+
+.family-card-deva {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin: 0 0 1.05rem;
+}
+
+.family-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.family-entry {
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(189, 143, 62, 0.3);
+}
+
+.family-entry:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.family-role {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.18rem;
+}
+
+.family-names {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.kids-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.kid-quote-card {
+  background: linear-gradient(165deg, #fffdf9 0%, #fff4f7 100%);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 22px;
+  padding: 1.65rem 1.45rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.3s var(--ease-silk), box-shadow 0.3s ease;
+}
+
+.kid-quote-card:hover {
+  transform: translateY(-5px) rotate(-0.4deg);
+  box-shadow: 0 22px 44px rgba(132, 20, 54, 0.13);
+}
+
+.kid-lang-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(152, 24, 60, 0.08);
+  border: 1px solid rgba(152, 24, 60, 0.2);
+  color: var(--crimson);
+  font-family: var(--font-sans);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.kid-quote-text {
+  margin: 0 0 1.1rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.kid-quote-text.is-hindi {
+  font-style: normal;
+  font-family: var(--font-deva);
+  font-size: 1.04rem;
+}
+
+.kid-quote-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(189, 143, 62, 0.35);
+}
+
+.kid-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3d796, #d9a441);
+  color: #5a1226;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.kid-author strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--crimson);
+}
+
+.kid-author span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 900px) {
-  .hospitality-grid, .rsvp-layout { grid-template-columns: 1fr; }
+  .hospitality-grid, .rsvp-layout, .family-grid { grid-template-columns: 1fr; }
+  .kids-grid { grid-template-columns: 1fr; }
   .ashtamangala-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1955,7 +2149,7 @@ main { position: relative; z-index: 5; }
           <div class="book-sheen" aria-hidden="true"></div>
         </div>
       </button>
-      <p class="book-footer-hint">जय जिनेन्द्र · Includes Navkar Mantra instrumental &amp; interactive sounds</p>
+      <p class="book-footer-hint">जय जिनेन्द्र · Tap to open with background wedding music</p>
     </div>
   </div>
 
@@ -1970,6 +2164,7 @@ main { position: relative; z-index: 5; }
         <li><a href="#blessings">Mantra</a></li>
         <li><a href="#events">Festivities</a></li>
         <li><a href="#hospitality">Venue</a></li>
+        <li><a href="#family">Family</a></li>
         <li><a href="#rsvp">RSVP</a></li>
       </ul>
       <button id="nav-menu-toggle" class="nav-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -2339,6 +2534,40 @@ main { position: relative; z-index: 5; }
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6B: FULL FAMILY DETAILS (PARIVAR)
+         ========================================================= -->
+    <section id="family" class="section family-section section-blush-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">With Blessings &amp; Love</p>
+          <h2 class="section-title">The Family · सपरिवार निमंत्रण</h2>
+          <p class="section-subtitle">
+            Both families warmly invite you to join us and bless <span data-bind="groomFirst">Arihant</span> &amp; <span data-bind="brideFirst">Mohini</span> as they begin their lifelong journey together.
+          </p>
+        </div>
+
+        <div id="family-grid" class="family-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6C: BAL MANUHAR (KIDS' CORNER)
+         ========================================================= -->
+    <section id="bal-manuhar" class="section kids-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Little Invitations · नन्हे मेहमान</p>
+          <h2 class="section-title">Bal Manuhar · बाल मनुहार</h2>
+          <p class="section-subtitle">
+            A few tiny voices with very big demands for dancing, mithai, and zero homework!
+          </p>
+        </div>
+
+        <div id="kids-quotes-grid" class="kids-grid reveal"></div>
       </div>
     </section>
 
@@ -3489,7 +3718,7 @@ main { position: relative; z-index: 5; }
   let youtubeVideoId = 'mHrVUBHBnLs';
   let customAudioUrl = '';
   let musicVolume = 0.7;
-  let interactiveSoundsEnabled = true;
+  let interactiveSoundsEnabled = false;
 
   let customAudioEl = null;
   let customAudioFailed = false;
@@ -3793,7 +4022,7 @@ main { position: relative; z-index: 5; }
   window.onYouTubeIframeAPIReady = () => initYouTubePlayer();
 
   function startMusic(silent) {
-    ensureSFXContext();
+    if (interactiveSoundsEnabled) ensureSFXContext();
     audioOn = true;
     updateAudioUI();
 
@@ -3812,6 +4041,7 @@ main { position: relative; z-index: 5; }
           }
         });
       }
+      customAudioEl.muted = false;
       customAudioEl.volume = musicVolume;
       if (ytFallbackLink) ytFallbackLink.style.display = 'none';
       customAudioEl.play().catch(() => {});
@@ -3843,12 +4073,17 @@ main { position: relative; z-index: 5; }
     updateAudioUI();
 
     if (customAudioEl) {
+      customAudioEl.muted = true;
       customAudioEl.pause();
     }
-    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-      try { ytPlayer.pauseVideo(); } catch (_) {}
+    if (ytReady && ytPlayer) {
+      try { ytPlayer.mute(); } catch (_) {}
+      try { if (typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
     }
-    showToast('Music & sounds muted');
+    if (sfxCtx && sfxCtx.state === 'running') {
+      sfxCtx.suspend().catch(() => {});
+    }
+    showToast('Music muted');
   }
 
   startAudioSafe = () => { if (!userManuallyMuted) startMusic(true); };
@@ -4078,11 +4313,165 @@ main { position: relative; z-index: 5; }
 
     applyConfigToDOM();
     renderCoverflowCards();
+    renderFamilySection();
+    renderKidsQuotes();
 
     // Update fallback link href immediately if YouTube fallback ID changed
     if (ytFallbackLink && youtubeVideoId) {
       ytFallbackLink.setAttribute('href', `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeVideoId)}`);
     }
+  }
+
+  /* -------------------------------------------------------------------------
+     Full Family Details (Parivar) & Bal Manuhar (Kids' Corner)
+     All placeholders are driven live from wedding.properties.
+     ------------------------------------------------------------------------- */
+  const FAMILY_DETAILS = {
+    groomGrandparents: 'Late Shri [Grandfather Name] & Smt. [Grandmother Name] Jain',
+    groomSiblings: '[Brother / Sister Name] & [Spouse / Family Name]',
+    groomFamilyCity: '[City, State]',
+    brideGrandparents: 'Late Shri [Grandfather Name] & Smt. [Grandmother Name] Jain',
+    brideSiblings: '[Brother / Sister Name] & [Spouse / Family Name]',
+    brideFamilyCity: '[City, State]',
+    darshnabhilashi: '[Uncle & Aunt Name], [Uncle & Aunt Name], [Cousins & Entire Jain Parivar]',
+    naniyalPaksh: '[Nana-Nani Name], [Mama-Mami Name], [Maternal Family & City]',
+    swagatKarta: '[Elder / Host Name], [Host Name] & Entire Parivar',
+    vineet: '[Primary Host / Brother Name] · [Phone Number]',
+    pratishthan: '[Family Firm / Business Name, City]'
+  };
+
+  let KIDS_QUOTES = [
+    {
+      lang: 'Hindi',
+      quote: 'मम्मी-पापा तो बस बहाना हैं, असली मिशन तो शादी में रसगुल्ले उड़ाना है! मेरे अरिहंत भैया की शादी में जलूल-जलूल आना, वरना मेरी पक्की वाली कट्टी!',
+      name: '[Kid 1 Name]',
+      relation: 'Chhota Bhai / Little Nephew'
+    },
+    {
+      lang: 'Hinglish',
+      quote: 'School ka homework gaya vacation par, kyunki ghar mein chal rahi hai grand shaadi! Dance floor pe entry meri reserved hai — jaldi aana aur cheering loud rakhna!',
+      name: '[Kid 2 Name]',
+      relation: 'Cute Niece / Little Sister'
+    },
+    {
+      lang: 'English',
+      quote: 'Pure Jain food, unlimited smiles, and early 5:30 PM Chauvihar — which means double time for games and dessert! Come bless Arihant & Mohini (and bring chocolates).',
+      name: '[Kid 3 Name]',
+      relation: 'Little Cousin / Squad Captain'
+    }
+  ];
+
+  function renderFamilySection() {
+    const grid = $('#family-grid');
+    if (!grid) return;
+
+    const cards = [
+      {
+        eyebrow: 'Groom’s Family',
+        title: `${config.groomFirst}’s Parivar`,
+        deva: 'वर पक्ष',
+        entries: [
+          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.groomGrandparents },
+          { role: 'Parents', text: config.groomParentsLine },
+          { role: 'Siblings', text: FAMILY_DETAILS.groomSiblings },
+          { role: 'From', text: FAMILY_DETAILS.groomFamilyCity }
+        ]
+      },
+      {
+        eyebrow: 'Bride’s Family',
+        title: `${config.brideFirst}’s Parivar`,
+        deva: 'वधू पक्ष',
+        entries: [
+          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.brideGrandparents },
+          { role: 'Parents', text: config.brideParentsLine },
+          { role: 'Siblings', text: FAMILY_DETAILS.brideSiblings },
+          { role: 'From', text: FAMILY_DETAILS.brideFamilyCity }
+        ]
+      },
+      {
+        eyebrow: 'With Warm Regards',
+        title: 'Darshnabhilashi & Naniyal',
+        deva: 'दर्शनाभिलाषी एवं ननिहाल पक्ष',
+        entries: [
+          { role: 'Darshnabhilashi (Eagerly Awaiting)', text: FAMILY_DETAILS.darshnabhilashi },
+          { role: 'Naniyal Paksh (Maternal Family)', text: FAMILY_DETAILS.naniyalPaksh }
+        ]
+      },
+      {
+        eyebrow: 'At Your Service',
+        title: 'Swagat Karta & Vineet',
+        deva: 'स्वागतकर्ता, विनीत एवं प्रतिष्ठान',
+        entries: [
+          { role: 'Swagat Karta (Welcoming Hosts)', text: FAMILY_DETAILS.swagatKarta },
+          { role: 'Vineet / Contact', text: FAMILY_DETAILS.vineet },
+          { role: 'Pratishthan (Family Firm)', text: FAMILY_DETAILS.pratishthan }
+        ]
+      }
+    ];
+
+    grid.innerHTML = cards.map((card) => `
+      <article class="family-card">
+        <p class="family-card-eyebrow">${escapeHTML(card.eyebrow)}</p>
+        <h3 class="family-card-title">${escapeHTML(card.title)}</h3>
+        <p class="family-card-deva deva">${escapeHTML(card.deva)}</p>
+        <div class="family-entry-list">
+          ${card.entries.filter((e) => e.text).map((e) => `
+            <div class="family-entry">
+              <span class="family-role">${escapeHTML(e.role)}</span>
+              <p class="family-names">${escapeHTML(e.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderKidsQuotes() {
+    const grid = $('#kids-quotes-grid');
+    if (!grid) return;
+
+    grid.innerHTML = KIDS_QUOTES.map((item, idx) => {
+      const isHindi = /^hindi$/i.test(item.lang);
+      const isPlaceholder = String(item.name || '').trim().startsWith('[');
+      const cleanInitial = isPlaceholder
+        ? String(idx + 1)
+        : ((item.name || '').replace(/[^A-Za-zअ-ह]/g, '').charAt(0).toUpperCase() || String(idx + 1));
+      return `
+        <article class="kid-quote-card">
+          <div>
+            <span class="kid-lang-badge">✦ ${escapeHTML(item.lang || 'Quote')}</span>
+            <p class="kid-quote-text ${isHindi ? 'is-hindi' : ''}">“${escapeHTML(item.quote)}”</p>
+          </div>
+          <div class="kid-quote-footer">
+            <span class="kid-avatar" aria-hidden="true">${escapeHTML(cleanInitial)}</span>
+            <div class="kid-author">
+              <strong>${escapeHTML(item.name)}</strong>
+              <span>${escapeHTML(item.relation)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function applyFamilyAndKidsProps(props) {
+    Object.keys(FAMILY_DETAILS).forEach((k) => {
+      if (props[k] !== undefined && props[k] !== '') {
+        FAMILY_DETAILS[k] = props[k];
+      }
+    });
+    const parsedKids = [];
+    for (let i = 1; i <= 6; i++) {
+      const quote = props[`kid${i}Quote`];
+      if (!quote) continue;
+      parsedKids.push({
+        lang: props[`kid${i}Lang`] || 'Fun Note',
+        quote,
+        name: props[`kid${i}Name`] || `Kid ${i}`,
+        relation: props[`kid${i}Relation`] || 'Little Star'
+      });
+    }
+    if (parsedKids.length) KIDS_QUOTES = parsedKids;
   }
 
   async function loadPropertiesFile() {
@@ -4094,7 +4483,9 @@ main { position: relative; z-index: 5; }
       const res = await fetch(`wedding.properties?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         const text = await res.text();
-        applyPropertiesMap(parseProperties(text));
+        const parsed = parseProperties(text);
+        applyFamilyAndKidsProps(parsed);
+        applyPropertiesMap(parsed);
       }
     } catch (_) {
       // Offline / standalone fallback uses built-in defaults
@@ -4109,6 +4500,8 @@ main { position: relative; z-index: 5; }
 
   // Initialize dynamic config bindings immediately, then sync wedding.properties
   applyConfigToDOM();
+  renderFamilySection();
+  renderKidsQuotes();
   loadPropertiesFile();
 })();
 

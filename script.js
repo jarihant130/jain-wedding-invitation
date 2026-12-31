@@ -971,7 +971,7 @@
   let youtubeVideoId = 'mHrVUBHBnLs';
   let customAudioUrl = '';
   let musicVolume = 0.7;
-  let interactiveSoundsEnabled = true;
+  let interactiveSoundsEnabled = false;
 
   let customAudioEl = null;
   let customAudioFailed = false;
@@ -1275,7 +1275,7 @@
   window.onYouTubeIframeAPIReady = () => initYouTubePlayer();
 
   function startMusic(silent) {
-    ensureSFXContext();
+    if (interactiveSoundsEnabled) ensureSFXContext();
     audioOn = true;
     updateAudioUI();
 
@@ -1294,6 +1294,7 @@
           }
         });
       }
+      customAudioEl.muted = false;
       customAudioEl.volume = musicVolume;
       if (ytFallbackLink) ytFallbackLink.style.display = 'none';
       customAudioEl.play().catch(() => {});
@@ -1325,12 +1326,17 @@
     updateAudioUI();
 
     if (customAudioEl) {
+      customAudioEl.muted = true;
       customAudioEl.pause();
     }
-    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-      try { ytPlayer.pauseVideo(); } catch (_) {}
+    if (ytReady && ytPlayer) {
+      try { ytPlayer.mute(); } catch (_) {}
+      try { if (typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
     }
-    showToast('Music & sounds muted');
+    if (sfxCtx && sfxCtx.state === 'running') {
+      sfxCtx.suspend().catch(() => {});
+    }
+    showToast('Music muted');
   }
 
   startAudioSafe = () => { if (!userManuallyMuted) startMusic(true); };
@@ -1560,11 +1566,165 @@
 
     applyConfigToDOM();
     renderCoverflowCards();
+    renderFamilySection();
+    renderKidsQuotes();
 
     // Update fallback link href immediately if YouTube fallback ID changed
     if (ytFallbackLink && youtubeVideoId) {
       ytFallbackLink.setAttribute('href', `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeVideoId)}`);
     }
+  }
+
+  /* -------------------------------------------------------------------------
+     Full Family Details (Parivar) & Bal Manuhar (Kids' Corner)
+     All placeholders are driven live from wedding.properties.
+     ------------------------------------------------------------------------- */
+  const FAMILY_DETAILS = {
+    groomGrandparents: 'Late Shri [Grandfather Name] & Smt. [Grandmother Name] Jain',
+    groomSiblings: '[Brother / Sister Name] & [Spouse / Family Name]',
+    groomFamilyCity: '[City, State]',
+    brideGrandparents: 'Late Shri [Grandfather Name] & Smt. [Grandmother Name] Jain',
+    brideSiblings: '[Brother / Sister Name] & [Spouse / Family Name]',
+    brideFamilyCity: '[City, State]',
+    darshnabhilashi: '[Uncle & Aunt Name], [Uncle & Aunt Name], [Cousins & Entire Jain Parivar]',
+    naniyalPaksh: '[Nana-Nani Name], [Mama-Mami Name], [Maternal Family & City]',
+    swagatKarta: '[Elder / Host Name], [Host Name] & Entire Parivar',
+    vineet: '[Primary Host / Brother Name] · [Phone Number]',
+    pratishthan: '[Family Firm / Business Name, City]'
+  };
+
+  let KIDS_QUOTES = [
+    {
+      lang: 'Hindi',
+      quote: 'मम्मी-पापा तो बस बहाना हैं, असली मिशन तो शादी में रसगुल्ले उड़ाना है! मेरे अरिहंत भैया की शादी में जलूल-जलूल आना, वरना मेरी पक्की वाली कट्टी!',
+      name: '[Kid 1 Name]',
+      relation: 'Chhota Bhai / Little Nephew'
+    },
+    {
+      lang: 'Hinglish',
+      quote: 'School ka homework gaya vacation par, kyunki ghar mein chal rahi hai grand shaadi! Dance floor pe entry meri reserved hai — jaldi aana aur cheering loud rakhna!',
+      name: '[Kid 2 Name]',
+      relation: 'Cute Niece / Little Sister'
+    },
+    {
+      lang: 'English',
+      quote: 'Pure Jain food, unlimited smiles, and early 5:30 PM Chauvihar — which means double time for games and dessert! Come bless Arihant & Mohini (and bring chocolates).',
+      name: '[Kid 3 Name]',
+      relation: 'Little Cousin / Squad Captain'
+    }
+  ];
+
+  function renderFamilySection() {
+    const grid = $('#family-grid');
+    if (!grid) return;
+
+    const cards = [
+      {
+        eyebrow: 'Groom’s Family',
+        title: `${config.groomFirst}’s Parivar`,
+        deva: 'वर पक्ष',
+        entries: [
+          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.groomGrandparents },
+          { role: 'Parents', text: config.groomParentsLine },
+          { role: 'Siblings', text: FAMILY_DETAILS.groomSiblings },
+          { role: 'From', text: FAMILY_DETAILS.groomFamilyCity }
+        ]
+      },
+      {
+        eyebrow: 'Bride’s Family',
+        title: `${config.brideFirst}’s Parivar`,
+        deva: 'वधू पक्ष',
+        entries: [
+          { role: 'Grandparents (Dada–Dadi)', text: FAMILY_DETAILS.brideGrandparents },
+          { role: 'Parents', text: config.brideParentsLine },
+          { role: 'Siblings', text: FAMILY_DETAILS.brideSiblings },
+          { role: 'From', text: FAMILY_DETAILS.brideFamilyCity }
+        ]
+      },
+      {
+        eyebrow: 'With Warm Regards',
+        title: 'Darshnabhilashi & Naniyal',
+        deva: 'दर्शनाभिलाषी एवं ननिहाल पक्ष',
+        entries: [
+          { role: 'Darshnabhilashi (Eagerly Awaiting)', text: FAMILY_DETAILS.darshnabhilashi },
+          { role: 'Naniyal Paksh (Maternal Family)', text: FAMILY_DETAILS.naniyalPaksh }
+        ]
+      },
+      {
+        eyebrow: 'At Your Service',
+        title: 'Swagat Karta & Vineet',
+        deva: 'स्वागतकर्ता, विनीत एवं प्रतिष्ठान',
+        entries: [
+          { role: 'Swagat Karta (Welcoming Hosts)', text: FAMILY_DETAILS.swagatKarta },
+          { role: 'Vineet / Contact', text: FAMILY_DETAILS.vineet },
+          { role: 'Pratishthan (Family Firm)', text: FAMILY_DETAILS.pratishthan }
+        ]
+      }
+    ];
+
+    grid.innerHTML = cards.map((card) => `
+      <article class="family-card">
+        <p class="family-card-eyebrow">${escapeHTML(card.eyebrow)}</p>
+        <h3 class="family-card-title">${escapeHTML(card.title)}</h3>
+        <p class="family-card-deva deva">${escapeHTML(card.deva)}</p>
+        <div class="family-entry-list">
+          ${card.entries.filter((e) => e.text).map((e) => `
+            <div class="family-entry">
+              <span class="family-role">${escapeHTML(e.role)}</span>
+              <p class="family-names">${escapeHTML(e.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderKidsQuotes() {
+    const grid = $('#kids-quotes-grid');
+    if (!grid) return;
+
+    grid.innerHTML = KIDS_QUOTES.map((item, idx) => {
+      const isHindi = /^hindi$/i.test(item.lang);
+      const isPlaceholder = String(item.name || '').trim().startsWith('[');
+      const cleanInitial = isPlaceholder
+        ? String(idx + 1)
+        : ((item.name || '').replace(/[^A-Za-zअ-ह]/g, '').charAt(0).toUpperCase() || String(idx + 1));
+      return `
+        <article class="kid-quote-card">
+          <div>
+            <span class="kid-lang-badge">✦ ${escapeHTML(item.lang || 'Quote')}</span>
+            <p class="kid-quote-text ${isHindi ? 'is-hindi' : ''}">“${escapeHTML(item.quote)}”</p>
+          </div>
+          <div class="kid-quote-footer">
+            <span class="kid-avatar" aria-hidden="true">${escapeHTML(cleanInitial)}</span>
+            <div class="kid-author">
+              <strong>${escapeHTML(item.name)}</strong>
+              <span>${escapeHTML(item.relation)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function applyFamilyAndKidsProps(props) {
+    Object.keys(FAMILY_DETAILS).forEach((k) => {
+      if (props[k] !== undefined && props[k] !== '') {
+        FAMILY_DETAILS[k] = props[k];
+      }
+    });
+    const parsedKids = [];
+    for (let i = 1; i <= 6; i++) {
+      const quote = props[`kid${i}Quote`];
+      if (!quote) continue;
+      parsedKids.push({
+        lang: props[`kid${i}Lang`] || 'Fun Note',
+        quote,
+        name: props[`kid${i}Name`] || `Kid ${i}`,
+        relation: props[`kid${i}Relation`] || 'Little Star'
+      });
+    }
+    if (parsedKids.length) KIDS_QUOTES = parsedKids;
   }
 
   async function loadPropertiesFile() {
@@ -1576,7 +1736,9 @@
       const res = await fetch(`wedding.properties?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         const text = await res.text();
-        applyPropertiesMap(parseProperties(text));
+        const parsed = parseProperties(text);
+        applyFamilyAndKidsProps(parsed);
+        applyPropertiesMap(parsed);
       }
     } catch (_) {
       // Offline / standalone fallback uses built-in defaults
@@ -1591,5 +1753,7 @@
 
   // Initialize dynamic config bindings immediately, then sync wedding.properties
   applyConfigToDOM();
+  renderFamilySection();
+  renderKidsQuotes();
   loadPropertiesFile();
 })();
