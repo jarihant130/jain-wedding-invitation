@@ -6,6 +6,7 @@
       ".firebaserc",
       ".gitignore",
       "README.md",
+      "google-sheets-ashirwad-wall.gs",
       "standalone-invite.html",
       "**/.*",
       "**/node_modules/**"

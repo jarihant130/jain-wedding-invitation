@@ -6853,14 +6853,15 @@ body.lang-hi .nav-links {
   }
 
   async function loadSharedBlessingsOnce() {
-    if (sharedWallLoaded || !FEATURE_FLAGS.enableSharedBlessings || !EXTRA_DATA.sharedBlessingsEndpoint) return;
-    sharedWallLoaded = true;
+    if (!FEATURE_FLAGS.enableSharedBlessings || !EXTRA_DATA.sharedBlessingsEndpoint) return;
     const sub = $('#wall-sub-text');
     if (sub) {
       sub.textContent = currentLang === 'hi'
-        ? 'सभी अतिथियों के साझा आशीर्वाद एवं शुभकामनाएँ।'
+        ? 'सभी अतिथियों के साझा आशीर्वाद एवं शुभकामनाएँ (लाइव सिंक)।'
         : 'Shared live blessings from family & friends everywhere.';
     }
+    if (sharedWallLoaded) return;
+    sharedWallLoaded = true;
     try {
       const res = await fetch(EXTRA_DATA.sharedBlessingsEndpoint, { cache: 'no-store' });
       if (!res.ok) return;
@@ -6881,9 +6882,10 @@ body.lang-hi .nav-links {
 
   onRsvpSharedBlessing = (entry) => {
     if (!FEATURE_FLAGS.enableSharedBlessings || !EXTRA_DATA.sharedBlessingsEndpoint || !entry) return;
+    // text/plain avoids CORS preflight OPTIONS so Google Apps Script Web Apps accept POSTs directly
     fetch(EXTRA_DATA.sharedBlessingsEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(entry)
     }).catch(() => {});
   };
