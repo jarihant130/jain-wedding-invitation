@@ -1,75 +1,143 @@
-# Jain Wedding Invitation Website
+# Arihant & Mohini — Jain Wedding Invitation Website
 
-A serene, luxury static wedding invitation website inspired by **Jain religious heritage** and the carved white Makrana marble architecture of Ranakpur and Dilwara temples.
+A luxury, interactive static wedding invitation website celebrating **Arihant Jain & Mohini Jain**, designed with **authentic Jain religious heritage**, royal crimson/blush/ivory/antique-gold stationery aesthetics, and rich handcrafted animations.
+
+- **Live Website (GitHub Pages):** https://jarihant130.github.io/jain-wedding-invitation/
+- **Personalized Guest Link Example:** `https://jarihant130.github.io/jain-wedding-invitation/?guest=Sharma+Parivar`
+
+> Every edit you commit to `main` — especially in **`wedding.properties`** or **`assets/`** — updates the live website automatically within ~30–60 seconds!
+
+---
 
 ## Features
 
-- **Sacred Temple Door Welcome Gate:** Ornate carved jali doors with pulsing golden seam glow, counter-rotating mandala rings around a lotus crest, flickering brass diyas, drifting jasmine/rose petals & golden sparkles, and a radiant opening reveal.
-- **Navkar Mantra Background Music & Interactive Sound Effects:** Streams *Navkar Mantra (Instrumental — Santoor, Shehnai & Sitar)* via the official YouTube IFrame API (`mHrVUBHBnLs`) with a graceful fallback link and optional `CUSTOM_AUDIO_URL` MP3 override in `script.js`. Includes crisp Web Audio UI sounds on book opening (page flip + ascending santoor chord), button clicks, silk tassel drag ticks, date scroll reveal fanfare, carousel card flicks, and RSVP confirmation chime—all controlled by the floating circular equalizer button.
-- **Navkar Mantra & Family Blessings:** Full sacred *Navkar Mantra* in Devanagari with transliteration, translation, and family invitation text.
-- **The Couple & Jain Guiding Values:** Custom watercolor portrait illustration, *Ratnatraya* (Right Faith, Knowledge, Conduct), and *Parasparopagraho Jivanam*.
-- **Interactive Ashtamangala Gallery:** All eight auspicious Jain symbols (*Swastika*, *Shrivatsa*, *Nandyavarta*, *Vardhamanaka*, *Bhadrasana*, *Kalasha*, *Minayugala*, *Darpana*) rendered in antique gold line-art SVG with click-to-read blessings.
-- **Ceremonies Timeline & Google Calendar:** Filterable by day (`All`, `Day 1`, `Day 2`) with one-click **+ Save to Google Calendar** links (IST timezone) plus `.ics` downloads for Apple/Outlook.
-- **Google Maps & Auto-Synced Sattvic Hospitality:** Embedded Google Maps pin, **Open in Google Maps / Get Directions** links, pure Jain vegetarian dining (zero onion, garlic, or root vegetables), early sunset (*Chauvihar*) 5:30 PM seating, *Upvas* care, and **Travel & Attire Notes** that update automatically whenever `venueName` or `venueAddress` changes.
-- **Single-Host WhatsApp RSVP (Read-Only Invitation):** Guests cannot edit any invitation details. Submitting the RSVP form generates a reference code, updates the local *Ashirwad* wall, previews the formatted message, and provides a one-tap **Send RSVP on WhatsApp** button (`https://wa.me/...`) plus a **Copy Message** fallback.
+- **3D Flipping Royal Crimson Book Cover:** Interactive hardcover book with golden light-ray bloom, mandala crest, flickering brass diyas, ambient blush/gold bokeh & drifting petals, and a personalized guest greeting pill (`?guest=...`).
+- **Instant English ↔ हिंदी Language Converter:** Synced `EN | हिंदी` toggle on both the book cover and top navbar. Translates the entire invitation with zero reload, remembers each guest's choice, and preserves custom values from `wedding.properties`.
+- **Interactive "Pull to Reveal" Date Scroll:** Drag the silk tassel down (or tap it) to unroll the Shubh Muhurat parchment scroll with confetti burst, live countdown timer, and one-click **Add to Google Calendar** (`Asia/Kolkata`).
+- **Post-Wedding "Thank You" Mode:** One switch (`postWeddingMode = true`) replaces the countdown with a royal crimson **Thank You** banner featuring links to your wedding album and film.
+- **Background Music + Independent Interactive Soundtrack:**
+  - Streams your uploaded `.mp3` from `assets/` (or falls back automatically to *Navkar Mantra Instrumental — Santoor, Shehnai & Sitar* via the official YouTube IFrame API, `mHrVUBHBnLs`).
+  - Bottom-right circular equalizer button mutes/unmutes **only the background music**.
+  - Crisp Web Audio UI sound effects (book open sweep + santoor flourish, button clicks, rising-pitch tassel drag ticks, scroll reveal chord, carousel flicks, RSVP chime) stay **enabled independently even when music is muted** (configurable via `enableInteractiveSounds`).
+- **Navkar Mantra & Interactive Ashtamangala:** Full sacred *Navkar Mantra*, *Tattvartha Sutra* quote, and all 8 auspicious Jain symbols (*Swastika*, *Shrivatsa*, *Nandyavarta*, *Vardhamanaka*, *Bhadrasana*, *Kalasha*, *Minayugala*, *Darpana*) with English & Hindi blessings.
+- **Our Journey Timeline (`हमारी कहानी`):** 4 milestone chapters connected by an animated antique-gold timeline spine and diamond nodes.
+- **Photo Gallery & Lightbox (`यादों की झलक`) + Hashtag Card:** Alternating tilted Polaroid museum-print frames with click-to-zoom lightbox (`Escape` / backdrop close), copyable wedding hashtag (`#ArihantWedsMohini`), and shared album link.
+- **3D Coverflow Festivities Carousel & Grand Reception:** 6 color-coded Jain ceremony cards + full-width Royal Crimson **Grand Reception / Swamivatsalya** card, each with clickable **outfit color palette swatches**, **+ Google Calendar** button, and `.ics` download.
+- **Google Maps & Auto-Synced Sattvic Hospitality:** Embedded Google Maps pin, **Get Directions**, **Copy Address**, pure Jain vegetarian kitchen details (zero onion, garlic, or root vegetables; early sunset *Chauvihar* seating; *Upvas* care), **Stay & Weather** notes, **Guest Help Desk** (one-tap Call & WhatsApp), and **FAQ Accordion**. Changing `venueName` or `venueAddress` automatically updates Maps, Calendar locations, and *By Air / By Rail* travel notes.
+- **Full Family Details & Bal Manuhar (Kids' Corner):** 4 royal *Parivar* cards (`Var Paksh`, `Vadhu Paksh`, `Darshnabhilashi & Naniyal`, `Swagat Karta & Vineet`) plus playful Hindi/Hinglish/English speech-bubble kids' quotes with twinkling stars.
+- **Single-Host WhatsApp RSVP (Read-Only Invitation):** Guests cannot edit any invitation details. Submitting the form generates a reference code, previews the formatted RSVP, and gives a one-tap **Send RSVP on WhatsApp** button (`https://wa.me/919685790871`) + **Copy Message**.
+- **Shared Live Ashirwad Wall (Optional):** Local storage by default, or connect the included free Google Sheets Apps Script (`google-sheets-ashirwad-wall.gs`) so all guests see each other's wishes in real time.
+- **Optional Shagun / Jivdaya (UPI & QR):** Graceful optional section below RSVP with copyable UPI ID, optional amount chips (`Any`, `₹501`, `₹1,100`, `₹2,100`, `₹5,100`), live auto-generated UPI QR or uploaded `assets/upi-qr.png`, and one-tap `upi://pay` app link.
+- **Rich WhatsApp Link Preview & Printable QR Keepsake:** Bespoke `1200×630` Open Graph preview card (`assets/og-preview.jpg`) plus scannable QR code (`assets/invite-qr.png`) in the footer/print view.
+- **Luxury Motion Choreography:** Self-drawing SVG lotus dividers, cotton-paper texture & rotating mandala watermarks, active navbar underline spy, staggered silk card entrances, scroll-linked parallax, metallic foil button sheen, breathing **Pushp Varsha** flower shower button, and touch/click gold dust sparkles (respecting `prefers-reduced-motion`).
 
-## Files
+---
 
-- `index.html` — Main web page
-- `styles.css` — Responsive design system, animations, and print stylesheet
-- `wedding.properties` — **Master properties file** (edit couple names, parents, dates, venue, WhatsApp number, music file, SFX toggle, reception, all 6 ceremonies, and starter blessings — auto-reflects on the hosted site!)
-- `script.js` — Reads `wedding.properties` automatically, drives animations, audio/SFX engine, dynamic Travel/Maps sync, Google Calendar URLs, and WhatsApp RSVP logic
-- `assets/` — Custom generated images (and where you upload your `.mp3` wedding track!)
-- `standalone-invite.html` — Single self-contained offline snapshot with CSS, JS, and images inlined as base64
-- `firebase.json`, `.firebaserc` — Firebase Hosting configuration and project ID placeholder
-- `.github/workflows/` — GitHub Actions workflows for automatic live deploys on `main` and PR preview URLs
+## Project Files
 
-## How to Edit Everything (No Coding Needed!)
+| File / Folder | Purpose |
+| :--- | :--- |
+| **`wedding.properties`** | **Master control file** — edit names, family details, dates, venue, WhatsApp number, music file, UPI ID, quotes, ceremonies, and toggle every feature `true`/`false`. |
+| `index.html` | Main web page structure & Open Graph preview tags |
+| `styles.css` | Royal blush/ivory/crimson/gold design system, responsive layouts, animations & print CSS |
+| `script.js` | Live `wedding.properties` loader, `EN`/`हिंदी` engine, audio/SFX separation, dynamic Maps/Travel/Calendar sync, interactive features & WhatsApp RSVP |
+| `assets/` | Artwork (`couple-illustration.jpg`, `hero-archway.jpg`, `mandap-venue.jpg`, `lotus-crest.jpg`), `og-preview.jpg`, `invite-qr.png`, and where you upload your `.mp3` / `upi-qr.png` |
+| `google-sheets-ashirwad-wall.gs` | Ready-to-paste free Google Sheets Apps Script backend for the Shared Live Ashirwad Wall |
+| `standalone-invite.html` | Self-contained single-file offline snapshot (CSS, JS & assets inlined as base64) |
+| `firebase.json`, `.firebaserc` | Optional Firebase Hosting configuration with `no-cache` headers for `wedding.properties` |
+| `.github/workflows/` | Optional GitHub Actions workflows for automatic Firebase Hosting deploys (safely skip until secrets are added) |
 
-Open **`wedding.properties`** right on GitHub and click the pencil icon (Edit):
+---
 
-- **Host WhatsApp Number:** `hostWhatsAppNumber = 919685790871` (digits only with country code)
-- **Couple, Parents, Dates & Scroll:** `groomFirst`, `brideFirst`, `dateRange`, `muhuratDayName`, `muhuratDayNumber`, `muhuratMonth`, `muhuratYear`, `muhuratTimeLabel`, `muhuratISO`, `rsvpDeadline`
-- **Venue & Auto-Synced Travel/Maps:** Changing `venueName` or `venueAddress` automatically updates the Scroll venue, Reception venue, **Google Maps embed & Directions links**, **Copy Address**, **Google Calendar locations**, and **Travel & Attire Notes (By Air / By Rail)**.
-- **Upload Your Own Wedding Music MP3:**
-  1. Upload your `.mp3` file into the `assets/` folder on GitHub (e.g., `assets/navkar-mantra.mp3`).
-  2. Set `backgroundMusicFile = assets/navkar-mantra.mp3` in `wedding.properties` and commit.
-  3. If left blank (or if the file is missing), it automatically falls back to `youtubeFallbackId`.
-- **Interactive Sound Effects:** Enabled independently (`enableInteractiveSounds = true`) — button clicks, tassel drag ticks, scroll reveal, and card swipes always play even when background music is muted. Set to `false` only if you want them completely off.
-- **Master Feature Toggles (On/Off):** Flip any flag (`enableGuestGreeting`, `enableStoryTimeline`, `enablePhotoGallery`, `enableHashtagAlbum`, `enablePushpVarsha`, `enableCoupleQuiz`, `enableDressColorSwatches`, `enableOgPreview`, `enableHelpDesk`, `enableStayWeather`, `enableFaq`, `enableQrKeepsake`, `enableFamilySection`, `enableBalManuhar`, `enableUpiShagun`, `enableSharedBlessings`, `postWeddingMode`) between `true` and `false` right at the top of `wedding.properties`.
-- **Optional Shagun / Jivdaya UPI & QR:** Set `upiId` (e.g., `name@okaxis`) in `wedding.properties` to auto-generate a scannable UPI QR and deep link, or upload your own QR screenshot to `assets/upi-qr.png` and set `upiQrImage = assets/upi-qr.png`. Set `enableUpiShagun = false` to hide completely.
-- **Personalized Guest Greeting Link:** Append `?guest=Sharma+Parivar` to your live URL when sharing on WhatsApp!
-- **All 6 Ceremonies & Reception:** Edit `reception*` and `event1*`–`event6*` lines directly.
+## How to Customize Everything (No Coding Needed)
 
-> Note: `wedding.properties` loads automatically whenever the site is hosted on **Firebase Hosting**, **GitHub Pages**, or any HTTP server. Opening `standalone-invite.html` directly from your computer uses the built-in snapshot defaults.
+Open **`wedding.properties`** on GitHub and click the **pencil icon (Edit)**. Change any value after `=` and click **Commit changes**.
 
-## Auto-Deploy to Firebase Hosting (Free Spark Plan)
+### 1. Master Feature Toggles (Section 0 of `wedding.properties`)
 
-This repository is already pre-configured so **every push to `main` automatically updates your live Firebase site** once you connect a Firebase project. Until the two secrets below are added, the workflow safely skips deployment with no errors.
+Flip any flag between `true` (show) and `false` (hide):
 
-### 1. Create a Free Firebase Project
-1. Go to the [Firebase Console](https://console.firebase.google.com/) and click **Create a project** (free Spark plan is plenty).
-2. Note your **Project ID** (e.g., `jain-wedding-12345`).
-3. In the left sidebar, go to **Build → Hosting → Get started** to enable Firebase Hosting.
+| Toggle Flag | Default | Controls |
+| :--- | :---: | :--- |
+| `enableGuestGreeting` | `true` | Personalized `?guest=...` greeting pill on book cover & hero arch |
+| `enableStoryTimeline` | `true` | **Our Journey · हमारी कहानी** timeline |
+| `enablePhotoGallery` | `true` | Polaroid **Photo Gallery** + zoom lightbox |
+| `enableHashtagAlbum` | `true` | Wedding hashtag copy card & shared photo album link |
+| `enablePushpVarsha` | `true` | Interactive **Send Blessings · पुष्प वर्षा** petal burst & counter |
+| `enableCoupleQuiz` | `true` | 4-question **How Well Do You Know Us?** mini-quiz |
+| `enableDressColorSwatches` | `true` | Clickable outfit color palette circles on ceremony & reception cards |
+| `enableOgPreview` | `true` | Rich WhatsApp preview card meta tags (`assets/og-preview.jpg`) |
+| `enableHelpDesk` | `true` | Coordinator cards with Call & WhatsApp buttons |
+| `enableStayWeather` | `true` | Recommended hotels + weather & packing tips |
+| `enableFaq` | `true` | Collapsible FAQ accordion |
+| `enableQrKeepsake` | `true` | Scannable footer QR code card |
+| `enableFamilySection` | `true` | Full Family Details section & `Family` navbar link |
+| `enableBalManuhar` | `true` | Kids' Corner quotes |
+| `enableUpiShagun` | `true` | Optional Shagun / Jivdaya UPI & QR section + RSVP afar nudge |
+| `enableSparkleTrail` | `true` | Touch / click gold dust sparkle burst |
+| `enableParallaxMotion` | `true` | Subtle scroll-linked parallax on Hero photo & bell garlands |
+| `enableAmbientPetals` | `true` | Drifting ambient rose petals & golden flecks canvas |
+| `enableInteractiveSounds` | `true` | Independent click/drag/reveal UI sounds (plays even if music is muted) |
+| `enableSharedBlessings` | `false` | Live shared Ashirwad Wall via Google Sheets / REST endpoint |
+| `postWeddingMode` | `false` | Switches countdown into the post-wedding **Thank You** banner |
 
-### 2. Connect GitHub Auto-Deploy (Choose Either Option)
+### 2. Upload Your Own Wedding Music MP3
+1. Open the **`assets/`** folder on GitHub → **Add file → Upload files**.
+2. Upload your `.mp3` file (avoid spaces in the filename, e.g., `navkar-mantra.mp3`).
+3. In `wedding.properties`, set:
+   ```properties
+   backgroundMusicFile = assets/navkar-mantra.mp3
+   ```
+4. Commit — if left blank or unavailable, the site automatically falls back to `youtubeFallbackId`.
 
-**Option A — Quick CLI setup (recommended):**
-Run inside your cloned repo:
-```bash
-npm install -g firebase-tools
-firebase login
-firebase init hosting:github
+### 3. Activate Optional Shagun / Jivdaya UPI
+In `wedding.properties`, either:
+- Replace `YOUR_UPI_ID@upi` with your real UPI ID (auto-generates a live scannable UPI QR and app link), **and/or**
+- Upload your GPay/PhonePe/Paytm QR screenshot as `assets/upi-qr.png` and set `upiQrImage = assets/upi-qr.png`.
+- Or set `enableUpiShagun = false` to hide it completely.
+
+### 4. Turn On the Free Shared Live Ashirwad Wall
+1. Create a Google Sheet with Row 1 headers: `timestamp | name | relation | message`.
+2. Open **Extensions → Apps Script**, paste **`google-sheets-ashirwad-wall.gs`**, and click **Save**.
+3. Click **Deploy → New deployment → Web app** (*Execute as:* **Me**, *Who has access:* **Anyone**) and copy the `/exec` URL.
+4. In `wedding.properties`, set:
+   ```properties
+   enableSharedBlessings = true
+   sharedBlessingsEndpoint = https://script.google.com/macros/s/YOUR_ID/exec
+   ```
+
+### 5. Activate Post-Wedding "Thank You" Mode
+After the wedding, update `wedding.properties`:
+```properties
+postWeddingMode = true
+postWeddingTitle = Happily Married · Thank You!
+postWeddingMessage = Your custom thank-you note here
+weddingAlbumURL = https://your-google-photos-link
+weddingFilmURL = https://your-youtube-video-link
 ```
-When asked, use `.` as the public directory, say **No** to overwriting `index.html`, and let the CLI automatically generate your service account secret in GitHub.
 
-**Option B — Manual setup in GitHub Settings:**
-1. In **Firebase Console → Project settings → Service accounts**, click **Generate new private key** to download a JSON file.
-2. In your GitHub repo, open **Settings → Secrets and variables → Actions → New repository secret** and add:
-   - `FIREBASE_PROJECT_ID` → your Firebase Project ID
-   - `FIREBASE_SERVICE_ACCOUNT` → the entire contents of the downloaded JSON file
-3. Update `.firebaserc` with your real Project ID (replace `YOUR_FIREBASE_PROJECT_ID`).
-4. Push any change to `main` (or trigger **Actions → Deploy to Firebase Hosting on merge → Run workflow**) to publish live!
+### 6. Personalized Guest Links & WhatsApp Link Previews
+- Send `https://jarihant130.github.io/jain-wedding-invitation/?guest=Amit+Ji+and+Family` to greet each family personally on the cover and hero arch.
+- WhatsApp's link crawler reads the static `<title>`, `<meta name="description">`, and `<meta property="og:...">` tags directly from `index.html` (without running JS), so update those tags in `index.html` whenever you finalize couple names or date details.
 
-> **Alternative (Zero Setup):** You can also publish this exact repo directly with **GitHub Pages** (`Settings → Pages → Source: main / root`), which auto-deploys on every push with no secrets needed.
+> **Note:** Live reading of `wedding.properties` requires HTTP/HTTPS hosting (GitHub Pages, Firebase Hosting, or a local server). Opening `standalone-invite.html` offline (`file://`) uses the built-in snapshot defaults.
 
+---
+
+## Hosting & Deployment
+
+### GitHub Pages (Active — Zero Setup)
+This repository is already live on **GitHub Pages** (`main` branch, `/` root):
+- **Live URL:** https://jarihant130.github.io/jain-wedding-invitation/
+- To find it anytime on GitHub: open **Settings → Pages** (top banner: *"Your site is live at..."*).
+- Tip: Click the gear icon next to **About** on the repo homepage and check **"Use your GitHub Pages website"** to pin the link on your repo's front page.
+
+### Optional: Auto-Deploy to Firebase Hosting (Free Spark Plan)
+This repo also includes `firebase.json`, `.firebaserc`, and `.github/workflows/` ready for Firebase Hosting. Until secrets are added, the GitHub Actions workflow safely skips deployment with zero errors.
+1. Create a free Spark project in the [Firebase Console](https://console.firebase.google.com/) and enable **Hosting**.
+2. Replace `YOUR_FIREBASE_PROJECT_ID` in `.firebaserc` with your real Project ID.
+3. Add GitHub Actions secrets (**Settings → Secrets and variables → Actions**):
+   - `FIREBASE_PROJECT_ID`
+   - `FIREBASE_SERVICE_ACCOUNT` (service account JSON from Firebase Console → Project settings → Service accounts)
+   *(Or run `firebase init hosting:github` via Firebase CLI.)*
+4. Push to `main` to deploy automatically.
