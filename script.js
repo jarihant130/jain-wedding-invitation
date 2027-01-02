@@ -569,7 +569,7 @@
     window.setTimeout(() => {
       bookGate.classList.add('is-open');
       document.body.classList.remove('book-closed');
-    }, 680);
+    }, 820);
   }
 
   function closeBook() {
@@ -758,93 +758,137 @@
   renderAshtamangala();
 
   /* -------------------------------------------------------------------------
-     3. 3D Coverflow Festivities Carousel
+     3. Velvet Farman Scroll Timeline (Sacred Festivities) & Legacy Guard
      ------------------------------------------------------------------------- */
   const cfTrack = $('#coverflow-track');
   const cfDots = $('#cf-dots');
+  const velvetTimeline = $('#festivities-timeline');
 
   function renderCoverflowCards() {
     const isHi = currentLang === 'hi';
-    cfTrack.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => {
-      const copy = getCardCopy(ev);
-      const gcalURL = buildGoogleCalendarURL(ev);
-      return `
-        <article class="cf-card ${ev.theme}" data-cf-index="${idx}" aria-label="${escapeHTML(copy.title)}">
-          <div>
-            <div class="cf-icon-badge" aria-hidden="true">${ev.icon}</div>
-            <p class="cf-date">${escapeHTML(copy.dateLabel)} · ${escapeHTML(copy.time)}</p>
-            <h3 class="cf-title">${escapeHTML(copy.title)}</h3>
-            <p class="cf-deva">${escapeHTML(copy.deva)}</p>
-            <p class="cf-meta">${escapeHTML(copy.venue)}</p>
-            <p class="cf-desc">${escapeHTML(copy.desc)}</p>
-          </div>
-          <div>
-            <div class="cf-dress-chip">
-              <span class="swatch-dot" style="background:${ev.swatch};"></span>
-              <span>${isHi ? 'परिधान' : 'DRESS CODE'}: ${escapeHTML(copy.attire)}</span>
-            </div>
-            ${renderPaletteChips(idx)}
-            <div class="cf-actions">
-              <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">${isHi ? '+ गूगल कैलेंडर' : '+ Google Calendar'}</a>
-              <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
 
-    cfDots.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => `
-      <button type="button" class="cf-dot" data-dot-index="${idx}" aria-label="View ${escapeHTML(ev.title)}"></button>
-    `).join('');
+    // Render authentic Vertical Royal-Crimson Velvet Farman Scroll Timeline
+    if (velvetTimeline) {
+      velvetTimeline.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => {
+        const copy = getCardCopy(ev);
+        const gcalURL = buildGoogleCalendarURL(ev);
+        const sideClass = idx % 2 === 0 ? 'is-left' : 'is-right';
+        const toneClass = ev.id === 'snatra-pooja' ? 'vt-row-cobalt' : '';
+        return `
+          <div class="vt-row ${sideClass} ${toneClass}" data-vt-index="${idx}">
+            <article class="vt-scroll-card" aria-label="${escapeHTML(copy.title)}">
+              <div class="vt-rod" aria-hidden="true"></div>
+              <div class="vt-scroll-body">
+                <div class="vt-scroll-inner">
+                  <h3 class="vt-scroll-title">${escapeHTML(copy.title)}</h3>
+                  <p class="vt-scroll-deva">${escapeHTML(copy.deva)}</p>
+                  <p class="vt-scroll-venue">✦ ${escapeHTML(copy.venue)}</p>
+                  <p class="vt-scroll-desc">${escapeHTML(copy.desc)}</p>
+                  <div class="cf-dress-chip">
+                    <span class="swatch-dot" style="background:${ev.swatch};"></span>
+                    <span>${isHi ? 'परिधान' : 'DRESS CODE'}: ${escapeHTML(copy.attire)}</span>
+                  </div>
+                  ${renderPaletteChips(idx)}
+                  <div class="cf-actions">
+                    <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">${isHi ? '+ गूगल कैलेंडर' : '+ Google Calendar'}</a>
+                    <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
+                  </div>
+                </div>
+              </div>
+              <div class="vt-rod" aria-hidden="true"></div>
+              <div class="vt-tassel-drop" aria-hidden="true"></div>
+            </article>
 
-    $$('[data-cf-index]').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        const idx = Number(card.getAttribute('data-cf-index'));
-        if (idx !== activeCardIndex) setActiveCard(idx);
+            <div class="vt-node" aria-hidden="true">
+              <span class="vt-diya-badge">${ev.icon}</span>
+            </div>
+
+            <div class="vt-date-side">
+              <p class="vt-date-day">${escapeHTML(copy.dateLabel)}</p>
+              <p class="vt-date-time">${escapeHTML(copy.time)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Legacy 3D coverflow fallback guard (only runs if #coverflow-track exists)
+    if (cfTrack && cfDots) {
+      cfTrack.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => {
+        const copy = getCardCopy(ev);
+        const gcalURL = buildGoogleCalendarURL(ev);
+        return `
+          <article class="cf-card ${ev.theme}" data-cf-index="${idx}" aria-label="${escapeHTML(copy.title)}">
+            <div>
+              <div class="cf-icon-badge" aria-hidden="true">${ev.icon}</div>
+              <p class="cf-date">${escapeHTML(copy.dateLabel)} · ${escapeHTML(copy.time)}</p>
+              <h3 class="cf-title">${escapeHTML(copy.title)}</h3>
+              <p class="cf-deva">${escapeHTML(copy.deva)}</p>
+              <p class="cf-meta">${escapeHTML(copy.venue)}</p>
+              <p class="cf-desc">${escapeHTML(copy.desc)}</p>
+            </div>
+            <div>
+              <div class="cf-dress-chip">
+                <span class="swatch-dot" style="background:${ev.swatch};"></span>
+                <span>${isHi ? 'परिधान' : 'DRESS CODE'}: ${escapeHTML(copy.attire)}</span>
+              </div>
+              ${renderPaletteChips(idx)}
+              <div class="cf-actions">
+                <a href="${escapeHTML(gcalURL)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-gcal-id="${ev.id}">${isHi ? '+ गूगल कैलेंडर' : '+ Google Calendar'}</a>
+                <button type="button" class="btn btn-sm" data-ics-id="${ev.id}" title="Download .ics file">.ics</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      cfDots.innerHTML = CAROUSEL_EVENTS.map((ev, idx) => `
+        <button type="button" class="cf-dot" data-dot-index="${idx}" aria-label="View ${escapeHTML(ev.title)}"></button>
+      `).join('');
+      $$('[data-cf-index]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          const idx = Number(card.getAttribute('data-cf-index'));
+          if (idx !== activeCardIndex) setActiveCard(idx);
+        });
       });
-    });
+      $$('[data-dot-index]').forEach((dot) => {
+        dot.addEventListener('click', () => setActiveCard(Number(dot.getAttribute('data-dot-index'))));
+      });
+      setActiveCard(activeCardIndex);
+    }
 
-    $$('[data-dot-index]').forEach((dot) => {
-      dot.addEventListener('click', () => setActiveCard(Number(dot.getAttribute('data-dot-index'))));
-    });
-
+    // Bind .ics download buttons across timeline or carousel
     $$('[data-ics-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = CAROUSEL_EVENTS.find((ev) => ev.id === btn.getAttribute('data-ics-id'));
         if (item) downloadICS(item);
       });
     });
-
-    setActiveCard(activeCardIndex);
   }
 
   function setActiveCard(index) {
+    if (!cfTrack) return;
     const n = CAROUSEL_EVENTS.length;
     activeCardIndex = ((index % n) + n) % n;
     const isNarrow = window.innerWidth < 680;
     const stepX = isNarrow ? 115 : 235;
-
     $$('[data-cf-index]').forEach((card) => {
       const idx = Number(card.getAttribute('data-cf-index'));
       let offset = idx - activeCardIndex;
       if (offset > n / 2) offset -= n;
       if (offset < -n / 2) offset += n;
-
       const abs = Math.abs(offset);
       const tx = offset * stepX;
       const scale = abs === 0 ? 1 : (abs === 1 ? 0.85 : 0.72);
       const rotY = offset * (isNarrow ? -12 : -22);
       const opacity = abs === 0 ? 1 : (abs === 1 ? 0.88 : (abs === 2 ? 0.48 : 0));
       const z = 10 - abs;
-
       card.style.transform = `translate(-50%, -50%) translateX(${tx}px) scale(${scale}) rotateY(${rotY}deg)`;
       card.style.opacity = String(opacity);
       card.style.zIndex = String(z);
       card.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
       card.style.filter = abs === 0 ? 'none' : 'brightness(0.95)';
     });
-
     $$('[data-dot-index]').forEach((dot) => {
       const active = Number(dot.getAttribute('data-dot-index')) === activeCardIndex;
       dot.classList.toggle('is-active', active);
@@ -852,32 +896,177 @@
     });
   }
 
-  $('#cf-prev-btn').addEventListener('click', () => { playCardSwipeSFX(); setActiveCard(activeCardIndex - 1); });
-  $('#cf-next-btn').addEventListener('click', () => { playCardSwipeSFX(); setActiveCard(activeCardIndex + 1); });
-  $('#reception-ics-btn').addEventListener('click', () => downloadICS(RECEPTION_EVENT));
+  const cfPrevBtn = $('#cf-prev-btn');
+  const cfNextBtn = $('#cf-next-btn');
+  if (cfPrevBtn) cfPrevBtn.addEventListener('click', () => { playCardSwipeSFX(); setActiveCard(activeCardIndex - 1); });
+  if (cfNextBtn) cfNextBtn.addEventListener('click', () => { playCardSwipeSFX(); setActiveCard(activeCardIndex + 1); });
+  const recIcsBtn = $('#reception-ics-btn');
+  if (recIcsBtn) recIcsBtn.addEventListener('click', () => downloadICS(RECEPTION_EVENT));
 
-  // Touch / Mouse swipe on coverflow track
-  let swipeStartX = null;
-  cfTrack.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a, button')) return;
-    swipeStartX = e.clientX;
-  });
-  cfTrack.addEventListener('pointerup', (e) => {
-    if (swipeStartX === null) return;
-    const dx = e.clientX - swipeStartX;
-    swipeStartX = null;
-    if (Math.abs(dx) > 42) {
-      playCardSwipeSFX();
-      setActiveCard(activeCardIndex + (dx < 0 ? 1 : -1));
-    }
-  });
-  cfTrack.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { playCardSwipeSFX(); setActiveCard(activeCardIndex + 1); }
-    if (e.key === 'ArrowLeft') { playCardSwipeSFX(); setActiveCard(activeCardIndex - 1); }
-  });
-
-  window.addEventListener('resize', () => setActiveCard(activeCardIndex), { passive: true });
+  if (cfTrack) {
+    let swipeStartX = null;
+    cfTrack.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
+      swipeStartX = e.clientX;
+    });
+    cfTrack.addEventListener('pointerup', (e) => {
+      if (swipeStartX === null) return;
+      const dx = e.clientX - swipeStartX;
+      swipeStartX = null;
+      if (Math.abs(dx) > 42) {
+        playCardSwipeSFX();
+        setActiveCard(activeCardIndex + (dx < 0 ? 1 : -1));
+      }
+    });
+    cfTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { playCardSwipeSFX(); setActiveCard(activeCardIndex + 1); }
+      if (e.key === 'ArrowLeft') { playCardSwipeSFX(); setActiveCard(activeCardIndex - 1); }
+    });
+    window.addEventListener('resize', () => setActiveCard(activeCardIndex), { passive: true });
+  }
   renderCoverflowCards();
+
+  /* -------------------------------------------------------------------------
+     3B. Interactive HTML5 Canvas Golden Foil Scratch-Off Card
+     ------------------------------------------------------------------------- */
+  const scratchWrap = $('#scratch-wrap');
+  const scratchCanvas = $('#scratch-canvas');
+  const scratchResetBtn = $('#scratch-reset-btn');
+  const scratchHint = $('#scratch-hint');
+  let scratchCleared = false;
+  let scratchDrawing = false;
+  let scratchStrokeCount = 0;
+
+  function drawScratchFoil() {
+    if (!scratchCanvas) return;
+    const ctx = scratchCanvas.getContext('2d');
+    if (!ctx) return;
+    const w = scratchCanvas.width;
+    const h = scratchCanvas.height;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+
+    // Rich brushed metallic antique-gold foil gradient
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#c8942e');
+    grad.addColorStop(0.28, '#f6dc90');
+    grad.addColorStop(0.52, '#d4a13c');
+    grad.addColorStop(0.76, '#fae4a4');
+    grad.addColorStop(1, '#a9731d');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle metallic foil shimmer flecks
+    for (let i = 0; i < 160; i++) {
+      const fx = Math.random() * w;
+      const fy = Math.random() * h;
+      const fr = Math.random() * 1.9 + 0.5;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,250,232,0.42)' : 'rgba(122,78,12,0.2)';
+      ctx.beginPath();
+      ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Fine inner decorative border
+    ctx.strokeStyle = 'rgba(102, 13, 23, 0.34)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+
+    // Centered crisp prompt typography
+    const isHi = currentLang === 'hi';
+    ctx.fillStyle = '#5c0e17';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(isHi ? '✦ शुभ तिथि देखने हेतु खुरचें ✦' : '✦ SCRATCH TO REVEAL ✦', w / 2, h / 2 - 12);
+    ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = 'rgba(92, 14, 23, 0.8)';
+    ctx.fillText(isHi ? 'अरिहंत एवं मोहिनी · शुभ विवाह' : 'ARIHANT & MOHINI · SHUBH VIVAAH', w / 2, h / 2 + 18);
+
+    scratchCleared = false;
+    scratchStrokeCount = 0;
+    if (scratchWrap) scratchWrap.classList.remove('is-cleared');
+    if (scratchHint) {
+      scratchHint.textContent = isHi
+        ? 'तिथि देखने के लिए सुनहरी परत पर उँगली या माउस फेरें!'
+        : 'Rub across the golden foil with your finger or cursor to reveal the date!';
+    }
+  }
+
+  function checkScratchProgress() {
+    if (!scratchCanvas || scratchCleared) return;
+    const ctx = scratchCanvas.getContext('2d');
+    if (!ctx) return;
+    const { width, height } = scratchCanvas;
+    const imgData = ctx.getImageData(0, 0, width, height).data;
+    let cleared = 0;
+    let total = 0;
+    // Sample every 16th pixel for fast mobile performance
+    for (let i = 3; i < imgData.length; i += 64) {
+      total++;
+      if (imgData[i] < 128) cleared++;
+    }
+    const pct = total ? cleared / total : 0;
+    if (pct >= 0.36) {
+      scratchCleared = true;
+      if (scratchWrap) scratchWrap.classList.add('is-cleared');
+      const isHi = currentLang === 'hi';
+      if (scratchHint) {
+        scratchHint.textContent = isHi
+          ? 'शुभ मुहूर्त खुल चुका है ✦ ऊपर या नीचे से कैलेंडर में जोड़ें!'
+          : 'Shubh Muhurat revealed ✦ Save the date to your Google Calendar!';
+      }
+      playDateRevealSFX();
+      const rect = scratchCanvas.getBoundingClientRect();
+      spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 44);
+      showToast(isHi ? `शुभ तिथि: ${config.muhuratDateLabel}` : `Save the Date: ${config.muhuratDateLabel}`);
+    }
+  }
+
+  function eraseScratchAt(clientX, clientY) {
+    if (!scratchCanvas || scratchCleared) return;
+    const ctx = scratchCanvas.getContext('2d');
+    if (!ctx) return;
+    const rect = scratchCanvas.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+    const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.fill();
+    scratchStrokeCount++;
+    if (scratchStrokeCount % 6 === 0) playDragTickSFX(Math.min(1, scratchStrokeCount / 36));
+    if (scratchStrokeCount % 10 === 0) checkScratchProgress();
+  }
+
+  if (scratchCanvas) {
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      if (scratchCleared) return;
+      scratchDrawing = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      eraseScratchAt(e.clientX, e.clientY);
+    });
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!scratchDrawing || scratchCleared) return;
+      eraseScratchAt(e.clientX, e.clientY);
+    });
+    const stopScratch = () => {
+      if (!scratchDrawing) return;
+      scratchDrawing = false;
+      checkScratchProgress();
+    };
+    scratchCanvas.addEventListener('pointerup', stopScratch);
+    scratchCanvas.addEventListener('pointercancel', stopScratch);
+    drawScratchFoil();
+  }
+
+  if (scratchResetBtn) {
+    scratchResetBtn.addEventListener('click', () => {
+      drawScratchFoil();
+      showToast(currentLang === 'hi' ? 'सुनहरी परत फिर से तैयार है' : 'Golden foil reset — scratch again!');
+    });
+  }
 
   /* -------------------------------------------------------------------------
      Copy Address & Print
@@ -1607,6 +1796,7 @@
 
     applyConfigToDOM();
     renderCoverflowCards();
+    if (typeof drawScratchFoil === 'function' && !scratchCleared) drawScratchFoil();
     renderFamilySection();
     renderKidsQuotes();
 
@@ -1844,7 +2034,14 @@
   const I18N_HI = {
     coverEyebrow: 'शुभ विवाह',
     coverSub: 'जैन विवाह निमंत्रण पत्रिका',
-    coverTap: 'पत्रिका खोलने के लिए टैप करें',
+    coverTap: 'खोलने हेतु टैप करें',
+    mangalParinay: 'मंगल परिणय',
+    theGroom: 'वर',
+    theBride: 'वधू',
+    scratchEyebrow: 'स्वर्ण फॉइल स्मृति कार्ड',
+    scratchReset: 'फिर से खुरचें',
+    scratchHint: 'तिथि देखने के लिए सुनहरी परत पर उँगली या माउस फेरें!',
+    festTimelineHint: 'स्वर्णिम धागे के साथ हर पावन कार्यक्रम, परिधान एवं कैलेंडर लिंक देखें',
     coverHint: 'जय जिनेन्द्र · पृष्ठभूमि संगीत एवं इंटरैक्टिव ध्वनियों सहित',
     bookOpening: 'आपका पावन निमंत्रण खुल रहा है…',
     navDate: 'शुभ तिथि',
@@ -2777,6 +2974,7 @@
 
   function applyStaggeredEntrances() {
     const selectors = [
+      '#festivities-timeline .vt-scroll-card',
       '#story-timeline .story-card',
       '#photo-gallery-grid .gallery-tile',
       '#family-grid .family-card',
